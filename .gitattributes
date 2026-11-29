@@ -1,0 +1,13 @@
+# Normalise to LF in the repository. Without this, committing from Windows
+# stores CRLF and the whole tree reads as modified when checked out anywhere
+# else — the warnings git prints on `add` are exactly that happening.
+* text=auto eol=lf
+
+# Binaries git must never try to normalise or diff as text.
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.webp binary
+*.ico  binary
+*.woff  binary
+*.woff2 binary

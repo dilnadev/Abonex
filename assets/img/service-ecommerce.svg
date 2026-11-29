@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 230" width="360" height="230" fill="none" aria-hidden="true">
+  <!-- eCommerce tile art: floating product cards and a checkout chip.
+       Drawn in the brand navy + cyan only, on transparent, so it sits on
+       either the white or the pale-cyan card without a seam. -->
+
+  <defs>
+    <linearGradient id="ec-shot" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2BC6DE"/>
+      <stop offset="100%" stop-color="#0C6E80"/>
+    </linearGradient>
+    <linearGradient id="ec-shot2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8FDCE8"/>
+      <stop offset="100%" stop-color="#1FB4CC"/>
+    </linearGradient>
+    <filter id="ec-sh" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#101D2B" flood-opacity=".16"/>
+    </filter>
+  </defs>
+
+  <!-- back card, offset for depth -->
+  <g filter="url(#ec-sh)" opacity=".55">
+    <rect x="34" y="40" width="118" height="146" rx="13" fill="#fff" stroke="#101D2B" stroke-opacity=".10"/>
+  </g>
+  <rect x="48" y="56" width="90" height="62" rx="7" fill="url(#ec-shot2)" opacity=".5"/>
+  <rect x="48" y="130" width="62" height="7" rx="3.5" fill="#101D2B" opacity=".22"/>
+  <rect x="48" y="146" width="40" height="7" rx="3.5" fill="#101D2B" opacity=".12"/>
+
+  <!-- front product card -->
+  <g filter="url(#ec-sh)">
+    <rect x="112" y="18" width="134" height="168" rx="14" fill="#fff" stroke="#101D2B" stroke-opacity=".12"/>
+  </g>
+  <rect x="128" y="34" width="102" height="76" rx="8" fill="url(#ec-shot)"/>
+  <!-- a simple product silhouette on the shot -->
+  <path d="M152 92 L170 66 L186 88 L198 74 L212 92 Z" fill="#fff" opacity=".4"/>
+  <circle cx="202" cy="54" r="7" fill="#fff" opacity=".45"/>
+  <rect x="128" y="122" width="76" height="8" rx="4" fill="#101D2B" opacity=".80"/>
+  <rect x="128" y="138" width="52" height="7" rx="3.5" fill="#101D2B" opacity=".28"/>
+  <!-- price + add control -->
+  <rect x="128" y="158" width="44" height="14" rx="7" fill="#0C6E80"/>
+  <rect x="180" y="156" width="50" height="18" rx="9" fill="#101D2B"/>
+  <path d="M196 165h18M205 158v14" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- floating checkout chip -->
+  <g filter="url(#ec-sh)">
+    <rect x="214" y="104" width="124" height="60" rx="14" fill="#fff" stroke="#101D2B" stroke-opacity=".12"/>
+  </g>
+  <g stroke="#0C6E80" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M232 122h5l4.4 20h20.6l4.8-14.6H240"/>
+    <circle cx="243" cy="150" r="2.4"/>
+    <circle cx="258" cy="150" r="2.4"/>
+  </g>
+  <rect x="276" y="121" width="46" height="7" rx="3.5" fill="#101D2B" opacity=".72"/>
+  <rect x="276" y="135" width="32" height="6" rx="3" fill="#101D2B" opacity=".24"/>
+  <circle cx="330" cy="112" r="9" fill="#1FB4CC"/>
+  <path d="M326.5 112l2.6 2.6 4.6-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- connecting cyan accents -->
+  <g stroke="#1FB4CC" stroke-width="1.6" stroke-linecap="round">
+    <path d="M18 196h44" opacity=".55"/>
+    <path d="M250 198h52" opacity=".4"/>
+  </g>
+  <circle cx="74" cy="196" r="4" fill="#1FB4CC" opacity=".7"/>
+</svg>

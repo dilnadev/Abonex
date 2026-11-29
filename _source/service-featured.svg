@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" width="520" height="300" fill="none" aria-hidden="true">
+  <!-- Featured service mockup. Drawn for a navy card: ivory surfaces, cyan
+       accents, soft perspective. Vector so it stays crisp at any card size. -->
+
+  <defs>
+    <linearGradient id="sf-screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2BC6DE"/>
+      <stop offset="55%" stop-color="#1FB4CC"/>
+      <stop offset="100%" stop-color="#0E7D91"/>
+    </linearGradient>
+    <linearGradient id="sf-glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".16"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity=".04"/>
+    </linearGradient>
+    <filter id="sf-shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#000" flood-opacity=".45"/>
+    </filter>
+  </defs>
+
+  <!-- back panel, slightly offset for depth -->
+  <g opacity=".5">
+    <rect x="148" y="38" width="296" height="186" rx="12" fill="#FAF9F6" opacity=".10"/>
+    <rect x="148" y="38" width="296" height="186" rx="12" stroke="#FAF9F6" stroke-opacity=".16"/>
+  </g>
+
+  <!-- main browser window -->
+  <g filter="url(#sf-shadow)">
+    <rect x="96" y="58" width="300" height="196" rx="13" fill="#F7F5F1"/>
+  </g>
+  <rect x="96" y="58" width="300" height="196" rx="13" stroke="#FAF9F6" stroke-opacity=".22"/>
+
+  <!-- chrome bar -->
+  <path d="M96 71a13 13 0 0 1 13-13h274a13 13 0 0 1 13 13v17H96Z" fill="#E7E3DC"/>
+  <circle cx="113" cy="73" r="3.4" fill="#CFC9BE"/>
+  <circle cx="125" cy="73" r="3.4" fill="#CFC9BE"/>
+  <circle cx="137" cy="73" r="3.4" fill="#CFC9BE"/>
+  <rect x="152" y="68" width="118" height="10" rx="5" fill="#D8D3CA"/>
+
+  <!-- hero block inside the mockup -->
+  <rect x="112" y="102" width="150" height="86" rx="7" fill="url(#sf-screen)"/>
+  <rect x="126" y="160" width="62" height="7" rx="3.5" fill="#0A141E" opacity=".30"/>
+
+  <!-- headline + body bars -->
+  <rect x="276" y="104" width="104" height="11" rx="3" fill="#101D2B" opacity=".84"/>
+  <rect x="276" y="123" width="82" height="11" rx="3" fill="#101D2B" opacity=".84"/>
+  <rect x="276" y="148" width="104" height="6" rx="3" fill="#C9C3B8"/>
+  <rect x="276" y="160" width="92" height="6" rx="3" fill="#C9C3B8"/>
+  <rect x="276" y="178" width="58" height="18" rx="9" fill="#101D2B"/>
+
+  <!-- three-up row -->
+  <path d="M112 208h268" stroke="#DFDAD1"/>
+  <g>
+    <rect x="112" y="220" width="82" height="22" rx="5" fill="#EFECE5"/>
+    <rect x="205" y="220" width="82" height="22" rx="5" fill="#EFECE5"/>
+    <rect x="298" y="220" width="82" height="22" rx="5" fill="#EFECE5"/>
+    <rect x="122" y="229" width="22" height="4" rx="2" fill="#1FB4CC"/>
+    <rect x="215" y="229" width="22" height="4" rx="2" fill="#1FB4CC"/>
+    <rect x="308" y="229" width="22" height="4" rx="2" fill="#1FB4CC"/>
+  </g>
+
+  <!-- phone, overlapping bottom-right -->
+  <g filter="url(#sf-shadow)">
+    <rect x="364" y="128" width="88" height="152" rx="16" fill="#101D2B"/>
+  </g>
+  <rect x="364" y="128" width="88" height="152" rx="16" stroke="#FAF9F6" stroke-opacity=".26"/>
+  <rect x="370" y="134" width="76" height="140" rx="12" fill="#F7F5F1"/>
+  <rect x="370" y="134" width="76" height="34" rx="12" fill="#101D2B"/>
+  <rect x="382" y="148" width="30" height="5" rx="2.5" fill="#1FB4CC"/>
+  <rect x="380" y="180" width="56" height="34" rx="6" fill="url(#sf-screen)" opacity=".85"/>
+  <rect x="380" y="224" width="56" height="5" rx="2.5" fill="#101D2B" opacity=".55"/>
+  <rect x="380" y="235" width="40" height="5" rx="2.5" fill="#C9C3B8"/>
+  <rect x="380" y="252" width="44" height="14" rx="7" fill="#101D2B"/>
+  <rect x="396" y="139" width="24" height="3" rx="1.5" fill="#FAF9F6" opacity=".3"/>
+
+  <!-- cyan accent marks, same language as the Work frames -->
+  <g stroke="#1FB4CC" stroke-width="2">
+    <path d="M68 70h-14M54 70v14"/>
+    <path d="M470 246h14M484 246v-14"/>
+  </g>
+  <circle cx="60" cy="232" r="5" fill="#1FB4CC" opacity=".75"/>
+  <path d="M40 180a44 44 0 0 1 36-52" stroke="#1FB4CC" stroke-opacity=".5" stroke-width="1.6"/>
+</svg>

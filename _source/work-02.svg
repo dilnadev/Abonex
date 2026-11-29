@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 680" width="760" height="680" fill="none">
+  <title>Verda Supply — product-led storefront concept</title>
+  <rect width="760" height="680" fill="#FDFCFA"/>
+
+  <!-- top bar with cart -->
+  <rect width="760" height="56" fill="#FDFCFA"/>
+  <path d="M0 56 H760" stroke="#E3DFD6"/>
+  <rect x="48" y="20" width="24" height="24" rx="6" fill="#101D2B"/>
+  <path d="M60 26 L64.6 37 L62.2 37 L61.1 34.4 L58.9 34.4 L57.8 37 L55.4 37 Z" fill="#1FB4CC"/>
+  <g fill="#D5CFC2">
+    <rect x="86" y="25" width="50" height="7" rx="3.5"/>
+    <rect x="480" y="26" width="34" height="6" rx="3"/>
+    <rect x="528" y="26" width="34" height="6" rx="3"/>
+    <rect x="576" y="26" width="34" height="6" rx="3"/>
+  </g>
+  <g stroke="#101D2B" stroke-width="1.6">
+    <path d="M668 24 h4 l4 16 h16 l4 -12 h-22"/>
+    <circle cx="680" cy="44" r="2.4"/><circle cx="694" cy="44" r="2.4"/>
+  </g>
+  <circle cx="700" cy="22" r="7" fill="#1FB4CC"/>
+
+  <!-- promo strip -->
+  <rect y="56" width="760" height="34" fill="#101D2B"/>
+  <rect x="300" y="69" width="160" height="7" rx="3.5" fill="#1FB4CC"/>
+
+  <!-- category hero -->
+  <rect x="48" y="126" width="36" height="2" fill="#1FB4CC"/>
+  <g fill="#101D2B" opacity="0.88">
+    <rect x="48" y="148" width="250" height="20" rx="4"/>
+  </g>
+  <rect x="48" y="182" width="330" height="7" rx="3.5" fill="#D5CFC2"/>
+
+  <!-- filter chips -->
+  <g fill="#F2F0EA" stroke="#E3DFD6">
+    <rect x="48" y="214" width="74" height="26" rx="13"/>
+    <rect x="132" y="214" width="92" height="26" rx="13"/>
+    <rect x="234" y="214" width="66" height="26" rx="13"/>
+  </g>
+  <rect x="310" y="214" width="80" height="26" rx="13" fill="#101D2B"/>
+
+  <!-- product grid, 4 up x 2 rows -->
+  <g>
+    <!-- row 1 -->
+    <rect x="48" y="272" width="154" height="150" rx="8" fill="#F2F0EA" stroke="#E3DFD6"/>
+    <rect x="86" y="310" width="78" height="78" rx="6" fill="#D5CFC2"/>
+    <rect x="48" y="434" width="96" height="8" rx="4" fill="#101D2B" opacity="0.8"/>
+    <rect x="48" y="450" width="54" height="7" rx="3.5" fill="#1FB4CC"/>
+
+    <rect x="218" y="272" width="154" height="150" rx="8" fill="#F2F0EA" stroke="#E3DFD6"/>
+    <circle cx="295" cy="347" r="42" fill="#D5CFC2"/>
+    <rect x="218" y="434" width="110" height="8" rx="4" fill="#101D2B" opacity="0.8"/>
+    <rect x="218" y="450" width="54" height="7" rx="3.5" fill="#1FB4CC"/>
+
+    <rect x="388" y="272" width="154" height="150" rx="8" fill="#1FB4CC" opacity="0.14"/>
+    <rect x="388" y="272" width="154" height="150" rx="8" stroke="#1FB4CC"/>
+    <rect x="426" y="310" width="78" height="78" rx="39" fill="#1FB4CC" opacity="0.55"/>
+    <rect x="388" y="434" width="88" height="8" rx="4" fill="#101D2B" opacity="0.8"/>
+    <rect x="388" y="450" width="54" height="7" rx="3.5" fill="#1FB4CC"/>
+
+    <rect x="558" y="272" width="154" height="150" rx="8" fill="#F2F0EA" stroke="#E3DFD6"/>
+    <rect x="590" y="304" width="90" height="90" rx="6" fill="#D5CFC2"/>
+    <rect x="558" y="434" width="100" height="8" rx="4" fill="#101D2B" opacity="0.8"/>
+    <rect x="558" y="450" width="54" height="7" rx="3.5" fill="#1FB4CC"/>
+
+    <!-- row 2 -->
+    <rect x="48" y="490" width="154" height="150" rx="8" fill="#F2F0EA" stroke="#E3DFD6"/>
+    <rect x="80" y="522" width="90" height="90" rx="45" fill="#D5CFC2"/>
+
+    <rect x="218" y="490" width="154" height="150" rx="8" fill="#F2F0EA" stroke="#E3DFD6"/>
+    <rect x="256" y="528" width="78" height="78" rx="6" fill="#D5CFC2"/>
+
+    <rect x="388" y="490" width="154" height="150" rx="8" fill="#F2F0EA" stroke="#E3DFD6"/>
+    <path d="M418 596 L458 548 L494 596 Z" fill="#D5CFC2"/>
+    <circle cx="505" cy="528" r="14" fill="#D5CFC2"/>
+
+    <rect x="558" y="490" width="154" height="150" rx="8" fill="#F2F0EA" stroke="#E3DFD6"/>
+    <rect x="596" y="528" width="78" height="78" rx="6" fill="#D5CFC2"/>
+  </g>
+</svg>

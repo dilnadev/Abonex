@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!--
+  ════════════════════════════════════════════════════════════════════════════
+   ABONEX SOLUTIONS — TODO: REPLACE PLACEHOLDER DETAILS BEFORE GOING LIVE
+  ════════════════════════════════════════════════════════════════════════════
+   Every value below is a placeholder. Search this file for "TODO" to find
+   each place it is used. The README has the same list as a checklist.
+
+     domain     : https://abonex.in              [SET]
+     email      : info@abonex.in
+     phone      : +91 99721 10042           [SET]
+     whatsapp   : 919972110042          (digits only, with country code) [SET]
+     location   : Kerala, India
+     instagram  : https://instagram.com/abonexsolutions
+     linkedin   : https://linkedin.com/company/abonexsolutions
+     form key   : assets/js/form.js  ->  WEB3FORMS_KEY
+     work images: assets/img/work-01..04.svg  (swap for real screenshots)
+     og image   : assets/img/og-preview.png   (re-export from og-preview.svg)
+     logo       : assets/img/logo-mark{,-light}.webp, logo-lockup{,-light}.webp
+
+   NOTE ON HONESTY: the four Selected Work items are labelled "Concept
+   project" because they are not real client work. Keep that label until you
+   replace them with genuine projects — presenting concepts as client work
+   would be a false claim. The same applies to the stat row in section 05:
+   those four figures are commitments you can keep, not invented metrics.
+  ════════════════════════════════════════════════════════════════════════════
+-->
+
+<title>ABONEX Solutions — Modern Digital Experiences for Growing Businesses</title>
+<meta name="description" content="ABONEX Solutions designs and builds custom websites for small and medium businesses. Considered design, fast code, full ownership. No templates.">
+<meta name="author" content="ABONEX Solutions">
+<meta name="theme-color" content="#101d2b">
+
+<link rel="canonical" href="https://abonex.in/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ABONEX Solutions">
+<meta property="og:title" content="ABONEX Solutions — Modern Digital Experiences for Growing Businesses">
+<meta property="og:description" content="Custom websites for small and medium businesses. Considered design, fast code, full ownership. No templates.">
+<meta property="og:url" content="https://abonex.in/">
+<meta property="og:image" content="https://abonex.in/assets/img/og-preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ABONEX Solutions — Modern Digital Experiences for Growing Businesses">
+<meta name="twitter:description" content="Custom websites for small and medium businesses. Considered design, fast code, full ownership.">
+<meta name="twitter:image" content="https://abonex.in/assets/img/og-preview.png">
+
+<!-- The .ico is still what some crawlers and older bookmark UIs ask for.
+     apple-touch-icon MUST be a PNG - iOS silently ignores an SVG, which is
+     what the previous single-SVG setup was doing. -->
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<!-- Marks JS as available before first paint. Every hide-then-reveal rule
+     in base.css is gated behind `html.js`, so with scripting off nothing
+     starts invisible. Must stay inline and before the stylesheets. -->
+<script>
+  document.documentElement.classList.add('js', 'nav-intro');
+  // Failsafe: if GSAP or main.js never arrives, reveal the nav anyway.
+  setTimeout(function () { document.documentElement.classList.remove('nav-intro'); }, 900);
+</script>
+
+<link rel="stylesheet" href="assets/css/tokens.css?v=126">
+<link rel="stylesheet" href="assets/css/base.css?v=126">
+<link rel="stylesheet" href="assets/css/layout.css?v=126">
+<link rel="stylesheet" href="assets/css/components.css?v=126">
+<link rel="stylesheet" href="assets/css/sections.css?v=126">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "ABONEX Solutions",
+  "description": "Website design and development studio for small and medium businesses.",
+  "url": "https://abonex.in/",
+  "email": "info@abonex.in",
+  "telephone": "+919972110042",
+  "image": "https://abonex.in/assets/img/og-preview.png",
+  "logo": "https://abonex.in/favicon-512.png",
+  "slogan": "Modern digital experiences for growing businesses.",
+  "areaServed": "Worldwide",
+  "address": { "@type": "PostalAddress", "addressRegion": "Kerala", "addressCountry": "IN" },
+  "sameAs": [
+    "https://instagram.com/abonexsolutions",
+    "https://linkedin.com/company/abonexsolutions"
+  ],
+  "knowsAbout": [
+    "Website design", "Website development", "eCommerce development",
+    "Landing page development", "CMS development", "Responsive web design",
+    "Website redesign", "Website maintenance"
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ══ SVG sprite: every icon on the page, defined once ══ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 10h14M12 5l5 5-5 5"/>
+    </symbol>
+    <symbol id="i-arrow-ne" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 14 14 6M14 6H7.5M14 6v6.5"/>
+    </symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 16V4M5 9l5-5 5 5"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 10.5l4 4 8-9"/>
+    </symbol>
+    <!-- The official WhatsApp mark: handset inside a speech bubble, the
+         bubble drawn as an outline rather than a solid teardrop. The
+         previous path filled the whole bubble, which rendered as a dark
+         blob with the handset knocked out of it. -->
+    <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+    </symbol>
+    <!-- Service illustrations: two-tone line drawings on a 48 box. Navy
+         carries the structure, cyan carries the one element that says which
+         service it is - the single-accent rule, drawn rather than stated.
+         --glyph-accent is set in sections.css and inherits into the shadow
+         tree that <use> builds, so the symbols stay colour-agnostic.
+         Stroke width is CSS-owned too, for the same reason. -->
+    <symbol id="s-design" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <!-- A bezier with its anchors and handles out. Unmistakably a curve
+           being drawn by hand, and the only mark here that is not a frame -
+           three of these would otherwise all be rectangles.
+           (Crop marks were tried first and read as a QR scanner.) -->
+      <path d="M8 38C8 21 21 8 38 8"/>
+      <circle cx="8" cy="38" r="3"/>
+      <circle cx="38" cy="8" r="3"/>
+      <path d="M8 38V27M38 8H27" style="stroke:var(--glyph-accent)"/>
+      <rect x="5" y="21" width="6" height="6" rx="1.5" style="stroke:var(--glyph-accent)"/>
+      <rect x="21" y="5" width="6" height="6" rx="1.5" style="stroke:var(--glyph-accent)"/>
+    </symbol>
+    <symbol id="s-redesign" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <!-- One frame split down the middle: ragged copy on the left, ordered
+           copy under a cyan headline on the right. Before and after. -->
+      <rect x="5" y="9" width="38" height="30" rx="3"/>
+      <path d="M11 18h8M11 24h5M11 30h7"/>
+      <path d="M30 24h7M30 30h7"/>
+      <path d="M24 9v30M30 18h7" style="stroke:var(--glyph-accent)"/>
+    </symbol>
+    <symbol id="s-commerce" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <!-- A carried bag rather than a cart: the finished purchase. -->
+      <path d="M11.5 17h25l-2 19.6a3 3 0 0 1-3 2.7h-15a3 3 0 0 1-3-2.7Z"/>
+      <path d="M19 17v-3.5a5 5 0 0 1 10 0V17" style="stroke:var(--glyph-accent)"/>
+    </symbol>
+    <symbol id="s-landing" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <!-- One tall page, one headline, one cyan action. The whole argument
+           of a landing page in four strokes. -->
+      <rect x="12" y="5" width="24" height="38" rx="3"/>
+      <path d="M18 14h12M18 19h8"/>
+      <rect x="18" y="26" width="12" height="7" rx="2" style="stroke:var(--glyph-accent)"/>
+      <path d="M18 38h12"/>
+    </symbol>
+    <symbol id="s-cms" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <!-- A page with a text caret resting at the end of the copy: content
+           you edit yourself. A database cylinder described the plumbing. -->
+      <rect x="5" y="8" width="38" height="32" rx="3"/>
+      <path d="M5 16h38"/>
+      <path d="M12 24h14M12 31h18"/>
+      <path d="M30 20v15M27 20h6M27 35h6" style="stroke:var(--glyph-accent)"/>
+    </symbol>
+    <symbol id="s-maintain" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <!-- A shield with a live pulse through it: monitoring and uptime,
+           which is what the service actually is. A wrench implied breakage. -->
+      <path d="M24 5 40 10v12c0 9.5-6.6 16.4-16 21-9.4-4.6-16-11.5-16-21V10Z"/>
+      <path d="M14 23h5l3-5 4 10 2.5-5H34" style="stroke:var(--glyph-accent)"/>
+    </symbol>
+    <symbol id="s-responsive" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Desktop and handset sharing one baseline, the phone in cyan: the
+           same layout, landing well on both. -->
+      <rect x="4" y="11" width="26" height="19" rx="2.5"/>
+      <path d="M17 30v5M13 35h8"/>
+      <rect x="33" y="17" width="11" height="18" rx="2.5" style="stroke:var(--glyph-accent)"/>
+      <path d="M36.5 31.5h4" style="stroke:var(--glyph-accent)"/>
+    </symbol>
+
+    <!-- Hero floating tiles: the same 48-box, two-tone contract as the
+         service glyphs above, so they inherit --glyph-accent and the
+         CSS-owned stroke width rather than hard-coding either. These five
+         say what we build with, orbiting the work itself. The ecommerce
+         mark on the left comes from the services set above. -->
+    <symbol id="h-chart" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Three rising bars on an axis, with the trend arrow in cyan:
+           growth, which is what the analytics are for. -->
+      <path d="M7 7v34h34"/>
+      <path d="M15 33v-7M24 33V21M33 33V15"/>
+      <path d="M14 19 23 11l5 4 9-8M30 7h7v7" style="stroke:var(--glyph-accent)"/>
+    </symbol>
+    <symbol id="h-shield" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <!-- A shield with a padlock inside. The outline is the same one
+           s-maintain uses for uptime in the services grid; the lock is what
+           makes this one read as security rather than as monitoring, and at
+           36px it is the only detail that separates the two. -->
+      <path d="M24 5 40 10v12c0 9.5-6.6 16.4-16 21-9.4-4.6-16-11.5-16-21V10Z"/>
+      <rect x="17.5" y="23" width="13" height="10.5" rx="2.5" style="stroke:var(--glyph-accent)"/>
+      <path d="M20.5 23v-3.6a3.5 3.5 0 0 1 7 0V23" style="stroke:var(--glyph-accent)"/>
+    </symbol>
+    <symbol id="h-stack" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <!-- A nucleus inside crossed orbits: component frameworks, drawn
+           rather than borrowed. (React's own mark is their trademark, and
+           claiming it on an agency page claims more than it should.) -->
+      <ellipse cx="24" cy="24" rx="19" ry="7.5"/>
+      <ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(60 24 24)"/>
+      <ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(120 24 24)"/>
+      <circle cx="24" cy="24" r="3.5" style="stroke:var(--glyph-accent)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollbar"></span></div>
+
+<!-- ══════════════════════════════════════════════════════════════ NAV ══ -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="logo" href="#top" aria-label="ABONEX Solutions, back to top">
+      <!-- The supplied lockup, unaltered. Decorative: the <a> carries
+           the accessible name, so the image stays out of the a11y tree. -->
+      <img class="logo__img" src="assets/img/logo.webp" alt=""
+           width="1964" height="320" decoding="async">
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a class="nav__link" href="#about">About</a>
+      <a class="nav__link" href="#services">Services</a>
+      <a class="nav__link" href="#work">Work</a>
+      <a class="nav__link" href="#process">Process</a>
+      <a class="nav__link" href="#faq">FAQ</a>
+      <a class="nav__link" href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav__actions">
+      <a class="btn btn--primary btn--sm nav__cta" href="#contact">
+        Start a project
+        <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+      </a>
+      <button class="nav__toggle" id="navToggle" type="button"
+              aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ══ Mobile menu ══ -->
+<div class="menu" id="mobileMenu" aria-hidden="true">
+  <nav class="menu__links" aria-label="Mobile">
+    <a href="#about"    style="--d:0"><span class="meta">01</span> About</a>
+    <a href="#services" style="--d:1"><span class="meta">02</span> Services</a>
+    <a href="#work"     style="--d:2"><span class="meta">03</span> Work</a>
+    <a href="#process"  style="--d:3"><span class="meta">04</span> Process</a>
+    <a href="#faq"      style="--d:4"><span class="meta">05</span> FAQ</a>
+    <a href="#contact"  style="--d:5"><span class="meta">06</span> Contact</a>
+  </nav>
+  <div class="menu__foot">
+    <a class="btn btn--primary btn--lg" href="#contact">
+      Start a project
+      <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+    </a>
+    <!-- TODO: real email -->
+    <a class="link" href="mailto:info@abonex.in">info@abonex.in</a>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ═══════════════════════════════════════════════════════ 01 · HERO ══ -->
+<section class="hero" id="top">
+  <div class="container">
+    <div class="hero__inner">
+
+      <div class="hero__content">
+        <p class="hero__eyebrow meta">01 — ABONEX Solutions</p>
+
+        <h1 class="hero__title">
+          <span class="sr-only">Modern digital experiences for growing businesses.</span>
+          <span class="line-mask" aria-hidden="true"><span style="--d:0">Modern digital</span></span>
+          <span class="line-mask" aria-hidden="true"><span style="--d:1"><em class="serif">experiences</em></span></span>
+          <span class="line-mask" aria-hidden="true"><span style="--d:2">for growing</span></span>
+          <span class="line-mask" aria-hidden="true"><span style="--d:3">businesses.</span></span>
+        </h1>
+
+        <p class="lead hero__lead reveal" style="--d:5">
+          We design and build websites for small and medium businesses —
+          considered, fast, and built to convert. No templates, no guesswork,
+          and nothing you cannot run yourself afterwards.
+        </p>
+
+        <div class="btn-row hero__actions reveal" style="--d:6">
+          <a class="btn btn--primary btn--lg" href="#contact">
+            Start a project
+            <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </a>
+        </div>
+
+        <ul class="hero__strip reveal" style="--d:7">
+          <li><span class="meta">Custom design only</span></li>
+          <li><span class="meta">Built mobile-first</span></li>
+          <li><span class="meta">You own everything</span></li>
+          <li><span class="meta">48-hour response</span></li>
+        </ul>
+      </div>
+
+      <div class="hero__composition reveal" style="--d:4">
+        <div class="hero__parallax" id="heroParallax">
+          <div class="hero__float" id="heroFloat">
+            <img src="assets/img/home-image.webp"
+                 alt="A property website shown on a laptop and a phone, the same layout working on both"
+                 width="1400" height="895" fetchpriority="high" decoding="async">
+          </div>
+
+          <!-- Decorative tiles orbiting the artwork. Each one's --x/--y centre
+               and --depth live in sections.css against the modifier class,
+               NOT inline here: the security tile sits in a different place on
+               a phone than on a desktop, and an inline custom property cannot
+               be overridden by a media query without !important. Coordinates
+               are percentages of the composition box, so they keep their
+               relation to the devices at every width.
+               GSAP animates them; without it the CSS still lands them in
+               place, visible and still. -->
+          <div class="hero__icons" id="heroIcons" aria-hidden="true">
+            <span class="hero__icon hero__icon--commerce">
+              <span class="hero__icon-tile"><svg><use href="#s-commerce"/></svg></span>
+            </span>
+            <span class="hero__icon hero__icon--chart">
+              <span class="hero__icon-tile"><svg><use href="#h-chart"/></svg></span>
+            </span>
+            <span class="hero__icon hero__icon--stack">
+              <span class="hero__icon-tile"><svg><use href="#h-stack"/></svg></span>
+            </span>
+            <span class="hero__icon hero__icon--shield">
+              <span class="hero__icon-tile"><svg><use href="#h-shield"/></svg></span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ 02 · ABOUT ══ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about">
+
+      <div class="about__copy">
+        <p class="about__eyebrow meta reveal">02 — About ABONEX</p>
+        <h2 class="about__title reveal" style="--d:1">
+          We build websites with <em class="serif">purpose.</em>
+        </h2>
+        <p class="about__lead lead reveal" style="--d:2">
+          At ABONEX, we bring strategy, creativity and technology together to build
+          digital experiences that elevate your brand, engage your audience and
+          support business growth. From the first conversation to the final launch,
+          every detail is designed with your success in mind.
+        </p>
+      </div>
+
+      <figure class="about__visual reveal" style="--d:3">
+        <img src="assets/img/about-visual.webp"
+             alt="Layered website screens showing a site's overview, features and recent work"
+             width="1280" height="1229" loading="lazy" decoding="async">
+      </figure>
+
+      <!-- Why ABONEX, folded in: the reasons and the commitments now sit under
+           the studio intro rather than carrying a section of their own. The
+           `why__*` names are kept because they still describe what this is -
+           the reasons clients stay - and nothing else on the page uses them. -->
+      <ol class="why__reasons">
+        <li class="reason reveal">
+          <span class="reason__num" aria-hidden="true">01</span>
+          <div>
+            <h3 class="reason__title">Designed Around Your Business</h3>
+            <p class="reason__text">No generic templates. We create distinctive digital experiences tailored to your brand, your audience and your business goals.</p>
+          </div>
+        </li>
+        <li class="reason reveal">
+          <span class="reason__num" aria-hidden="true">02</span>
+          <div>
+            <h3 class="reason__title">Performance Meets Design</h3>
+            <p class="reason__text">Beautiful design is only the beginning. We build fast, responsive and intuitive websites engineered for a seamless user experience.</p>
+          </div>
+        </li>
+        <li class="reason reveal">
+          <span class="reason__num" aria-hidden="true">03</span>
+          <div>
+            <h3 class="reason__title">Built for Business Growth</h3>
+            <p class="reason__text">Every layout, interaction and call to action is thoughtfully crafted to build trust, encourage engagement and turn visitors into customers.</p>
+          </div>
+        </li>
+        <li class="reason reveal">
+          <span class="reason__num" aria-hidden="true">04</span>
+          <div>
+            <h3 class="reason__title">Collaboration Without Complexity</h3>
+            <p class="reason__text">Work directly with the people behind your website. We keep communication clear, the process transparent and your vision at the centre of every decision.</p>
+          </div>
+        </li>
+        <li class="reason reveal">
+          <span class="reason__num" aria-hidden="true">05</span>
+          <div>
+            <h3 class="reason__title">Your Website. Your Ownership.</h3>
+            <p class="reason__text">We believe in complete ownership, freedom and flexibility. Your website, code and content remain yours, with a proper handover that gives you confidence moving forward.</p>
+          </div>
+        </li>
+      </ol>
+
+    </div>
+
+
+    <!--
+      TODO: these four are deliberately commitments, not history. If you want
+      client counts or satisfaction figures here, supply real numbers — do not
+      invent them, since they become public claims the moment this ships.
+    -->
+    <dl class="stats reveal">
+      <div class="stat">
+        <dt class="stat__value"><span class="stat__num" data-count="100">100</span><em class="serif">%</em></dt>
+        <dd class="stat__label">Custom-designed experiences</dd>
+      </div>
+      <div class="stat">
+        <dt class="stat__value"><span class="stat__num" data-count="95">95</span><em class="serif">+</em></dt>
+        <dd class="stat__label">Performance score target</dd>
+      </div>
+      <div class="stat">
+        <dt class="stat__value"><span class="stat__num" data-count="100">100</span><em class="serif">%</em></dt>
+        <dd class="stat__label">Complete website ownership</dd>
+      </div>
+      <div class="stat">
+        <dt class="stat__value"><span class="stat__num" data-count="0">0</span></dt>
+        <dd class="stat__label">Generic templates</dd>
+      </div>
+    </dl>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ 03 · SERVICES ══ -->
+<section class="section" id="services">
+  <div class="container">
+
+    <!-- --lead-tall: this lead runs to three or four lines, taller than the
+         headline, so the head aligns to the top rather than the baseline. -->
+    <div class="section__head section__head--lead-tall">
+      <p class="section__eyebrow meta reveal">03 — Services</p>
+      <h2 class="section__title display-l reveal" style="--d:1">
+        What we <em class="serif">do</em>
+      </h2>
+      <p class="section__intro lead reveal" style="--d:2">
+        From your first website to your next digital transformation, we create
+        purposeful web experiences that strengthen your brand, engage your
+        audience and drive business growth.
+      </p>
+    </div>
+
+    <!-- No `.reveal` here: GSAP owns the per-card entrance, and leaving the
+         grid un-hidden means a blocked CDN shows a complete section rather
+         than eight invisible tiles. -->
+    <div class="bento" id="servicesGrid">
+
+      <a class="bento__card bento__card--feature" href="#contact">
+        <!-- The photo lives on its own layer so it can scale on entrance; the
+             card itself is the stagger target. -->
+        <span class="bento__media" aria-hidden="true"></span>
+        <div class="bento__plate">
+          <span class="bento__index meta">01</span>
+          <h3 class="bento__title">Website Design &amp; Development</h3>
+          <p class="bento__desc">
+            Build a powerful digital presence with visually compelling,
+            high-performing websites designed to engage users, build trust and
+            turn visitors into customers.
+          </p>
+        </div>
+        <svg class="bento__arrow" aria-hidden="true"><use href="#i-arrow-ne"></use></svg>
+      </a>
+
+      <a class="bento__card" href="#contact">
+        <span class="bento__index meta">02</span>
+        <span class="bento__glyph" aria-hidden="true"><svg><use href="#s-design"></use></svg></span>
+        <h3 class="bento__title">Custom Website Design</h3>
+        <p class="bento__desc">Stand out with a distinctive website tailored to your brand, business goals and audience. No generic templates, just purposeful design.</p>
+        <svg class="bento__arrow" aria-hidden="true"><use href="#i-arrow-ne"></use></svg>
+      </a>
+      <a class="bento__card" href="#contact">
+        <span class="bento__index meta">03</span>
+        <span class="bento__glyph" aria-hidden="true"><svg><use href="#s-redesign"></use></svg></span>
+        <h3 class="bento__title">Website Redesign</h3>
+        <p class="bento__desc">Transform your outdated website into a modern, intuitive digital experience that enhances usability, performance and brand credibility.</p>
+        <svg class="bento__arrow" aria-hidden="true"><use href="#i-arrow-ne"></use></svg>
+      </a>
+      <a class="bento__card  bento__card--wide" href="#contact">
+        <div class="bento__body">
+          <span class="bento__index meta">04</span>
+          <span class="bento__glyph" aria-hidden="true"><svg><use href="#s-commerce"></use></svg></span>
+          <h3 class="bento__title">eCommerce Development</h3>
+          <p class="bento__desc">Turn browsers into buyers with seamless online shopping experiences, intuitive product discovery and secure, conversion-focused checkout journeys.</p>
+        </div>
+        <img class="bento__art" src="assets/img/service-ecommerce.svg" alt=""
+             width="360" height="230" loading="lazy" decoding="async">
+        <svg class="bento__arrow" aria-hidden="true"><use href="#i-arrow-ne"></use></svg>
+      </a>
+      <a class="bento__card" href="#contact">
+        <span class="bento__index meta">05</span>
+        <span class="bento__glyph" aria-hidden="true"><svg><use href="#s-landing"></use></svg></span>
+        <h3 class="bento__title">Landing Page Development</h3>
+        <p class="bento__desc">Capture attention and drive action with strategically designed landing pages that turn clicks into meaningful conversions.</p>
+        <svg class="bento__arrow" aria-hidden="true"><use href="#i-arrow-ne"></use></svg>
+      </a>
+      <a class="bento__card" href="#contact">
+        <span class="bento__index meta">06</span>
+        <span class="bento__glyph" aria-hidden="true"><svg><use href="#s-cms"></use></svg></span>
+        <h3 class="bento__title">CMS Development</h3>
+        <p class="bento__desc">Take control of your digital content with flexible, intuitive content management systems that evolve with your business.</p>
+        <svg class="bento__arrow" aria-hidden="true"><use href="#i-arrow-ne"></use></svg>
+      </a>
+      <a class="bento__card" href="#contact">
+        <span class="bento__index meta">07</span>
+        <span class="bento__glyph" aria-hidden="true"><svg><use href="#s-maintain"></use></svg></span>
+        <h3 class="bento__title">Website Maintenance</h3>
+        <p class="bento__desc">Keep your website secure, updated and performing at its best with proactive monitoring, regular updates and reliable technical support.</p>
+        <svg class="bento__arrow" aria-hidden="true"><use href="#i-arrow-ne"></use></svg>
+      </a>
+      <a class="bento__card" href="#contact">
+        <span class="bento__index meta">08</span>
+        <span class="bento__glyph" aria-hidden="true"><svg><use href="#s-responsive"></use></svg></span>
+        <h3 class="bento__title">Responsive Web Design</h3>
+        <p class="bento__desc">Deliver a seamless browsing experience across every screen, with adaptive layouts that look beautiful and function effortlessly.</p>
+        <svg class="bento__arrow" aria-hidden="true"><use href="#i-arrow-ne"></use></svg>
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ 04 · WORK ══ -->
+<section class="section section--tint" id="work">
+  <div class="container">
+
+    <div class="section__head">
+      <p class="section__eyebrow meta reveal">04 — Selected Work</p>
+      <h2 class="section__title display-l reveal" style="--d:1">
+        Selected <em class="serif">work</em>
+      </h2>
+      <p class="section__intro lead reveal" style="--d:2">
+        Each of these started with a business goal rather than a layout. Every
+        item below is currently a concept project — labelled honestly.
+      </p>
+    </div>
+
+    <!-- No `.reveal` here: gsap-work.js owns the per-item entrance, and
+         leaving the items un-hidden means a blocked CDN shows four readable
+         projects rather than four blank gaps. -->
+    <div class="work__grid">
+      <!-- Artwork is in. The "Concept project" tag stays until these are
+           genuine client work - see the honesty note at the top of this file. -->
+      <a class="work__item" href="#contact">
+        <div class="work__frame">
+          <img src="assets/img/work11.webp" alt="TechNova — concept storefront for a consumer electronics retailer, shown on a laptop" width="1536" height="1024" loading="lazy" decoding="async">
+        </div>
+        <div class="work__meta">
+          <h3 class="work__name">TechNova</h3>
+          <span class="meta">eCommerce</span>
+        </div>
+        <p class="work__desc">A modern electronics storefront built around effortless product discovery, engaging visuals and conversion-focused design.</p>
+        <span class="tag">Concept project</span>
+      </a>
+
+      <a class="work__item" href="#contact">
+        <div class="work__frame">
+          <img src="assets/img/work33.webp" alt="Pearl Dental Care — concept site for a dental practice, shown on a laptop" width="1536" height="1024" loading="lazy" decoding="async">
+        </div>
+        <div class="work__meta">
+          <h3 class="work__name">Pearl Dental Care</h3>
+          <span class="meta">Healthcare</span>
+        </div>
+        <p class="work__desc">A trust-driven healthcare website that combines modern design, clear service navigation and an intuitive appointment booking experience.</p>
+        <span class="tag">Concept project</span>
+      </a>
+
+      <a class="work__item" href="#contact">
+        <div class="work__frame">
+          <img src="assets/img/project11.webp" alt="Zelora — concept storefront for a women’s fashion and jewellery label, shown on a laptop" width="1536" height="1024" loading="lazy" decoding="async">
+        </div>
+        <div class="work__meta">
+          <h3 class="work__name">Zelora Fashion</h3>
+          <span class="meta">Fashion eCommerce</span>
+        </div>
+        <p class="work__desc">A sophisticated fashion storefront blending editorial elegance with intuitive navigation and a refined shopping experience.</p>
+        <span class="tag">Concept project</span>
+      </a>
+    <a class="work__item" href="#contact">
+        <div class="work__frame">
+          <img src="assets/img/work22.webp" alt="Elixir Salon — concept site for a hair and skincare salon, shown on a laptop" width="1536" height="1024" loading="lazy" decoding="async">
+        </div>
+        <div class="work__meta">
+          <h3 class="work__name">Elixir Salon</h3>
+          <span class="meta">Salon &amp; spa</span>
+        </div>
+        <p class="work__desc">A luxury beauty and wellness website crafted to elevate brand identity, showcase services and inspire consultation bookings.</p>
+        <span class="tag">Concept project</span>
+      </a>
+
+      </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════ 05 · CTA ══ -->
+<section class="section section--ink cta" id="cta">
+  <!-- Wave field. Inline markup, not generated, so it still renders with no
+       JS at all - gsap-cta.js only moves it. Each layer repeats ONE curve
+       from <defs> with <use> at a stepped offset: shifting x per copy is a
+       phase shift, which is what twists a stack of parallel lines into a
+       ribbon. Three base curves at non-matching frequencies, so the layers
+       never trace the same shape.
+
+       It sits under .cta__glow, and a radial mask in the stylesheet keeps
+       it clear of the centre column - bold navy behind navy copy would be a
+       contrast failure, not a style choice. -->
+  <div class="cta__waves" aria-hidden="true">
+    <svg class="cta__waves-defs" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="cta-wave-grad" x1="0" y1="0" x2="1" y2="0.35">
+          <stop offset="0%" stop-color="#1fb4cc"/>
+          <stop offset="26%" stop-color="#7fe6f5"/>
+          <stop offset="52%" stop-color="#3fc9df"/>
+          <stop offset="78%" stop-color="#1fb4cc"/>
+          <stop offset="100%" stop-color="#0c6e80"/>
+        </linearGradient>
+        <path id="cta-w1" d="M-1956 502.1 L-1930 491.0 L-1904 478.2 L-1878 463.8 L-1852 448.3 L-1826 431.9 L-1800 414.8 L-1774 397.5 L-1748 380.2 L-1722 363.3 L-1696 347.1 L-1670 331.9 L-1644 317.9 L-1618 305.6 L-1592 295.0 L-1566 286.4 L-1540 280.0 L-1514 275.9 L-1488 274.1 L-1462 274.7 L-1436 277.6 L-1410 282.9 L-1384 290.5 L-1358 300.0 L-1332 311.5 L-1306 324.7 L-1280 339.3 L-1254 355.0 L-1228 371.6 L-1202 388.8 L-1176 406.1 L-1150 423.4 L-1124 440.2 L-1098 456.2 L-1072 471.1 L-1046 484.8 L-1020 496.8 L-994 506.9 L-968 515.1 L-942 521.0 L-916 524.7 L-890 526.0 L-864 524.9 L-838 521.4 L-812 515.7 L-786 507.7 L-760 497.7 L-734 485.9 L-708 472.4 L-682 457.5 L-656 441.6 L-630 424.8 L-604 407.6 L-578 390.3 L-552 373.1 L-526 356.4 L-500 340.6 L-474 325.9 L-448 312.6 L-422 301.0 L-396 291.2 L-370 283.5 L-344 278.0 L-318 274.8 L-292 274.0 L-266 275.6 L-240 279.6 L-214 285.8 L-188 294.2 L-162 304.6 L-136 316.8 L-110 330.6 L-84 345.7 L-58 361.9 L-32 378.7 L-6 396.0 L20 413.3 L46 430.4 L72 446.9 L98 462.6 L124 477.0 L150 490.0 L176 501.2 L202 510.6 L228 517.8 L254 522.8 L280 525.5 L306 525.8 L332 523.7 L358 519.3 L384 512.6 L410 503.8 L436 493.0 L462 480.4 L488 466.3 L514 451.0 L540 434.7 L566 417.7 L592 400.4 L618 383.1 L644 366.1 L670 349.7 L696 334.3 L722 320.2 L748 307.5 L774 296.7 L800 287.7 L826 280.9 L852 276.4 L878 274.2 L904 274.4 L930 277.0 L956 281.9 L982 289.0 L1008 298.3 L1034 309.5 L1060 322.4 L1086 336.8 L1112 352.3 L1138 368.8 L1164 385.9 L1190 403.2 L1216 420.5 L1242 437.4 L1268 453.6 L1294 468.7 L1320 482.6 L1346 494.9 L1372 505.4 L1398 513.9 L1424 520.2 L1450 524.2 L1476 525.9 L1502 525.3 L1528 522.2 L1554 516.8 L1580 509.2 L1606 499.5 L1632 488.0 L1658 474.7 L1684 460.1 L1710 444.3 L1736 427.7 L1762 410.5 L1788 393.2 L1814 376.0 L1840 359.2 L1866 343.2 L1892 328.3 L1918 314.7 L1944 302.8 L1970 292.7 L1996 284.6 L2022 278.8 L2048 275.2 L2074 274.0 L2100 275.2 L2126 278.7 L2152 284.6 L2178 292.6 L2204 302.7 L2230 314.7 L2256 328.2 L2282 343.1 L2308 359.1 L2334 375.9 L2360 393.1 L2386 410.4 L2412 427.6 L2438 444.2 L2464 460.0 L2490 474.7 L2516 487.9 L2542 499.5 L2568 509.2 L2594 516.8 L2620 522.2 L2646 525.2 L2672 525.9 L2698 524.3 L2724 520.2 L2750 513.9 L2776 505.4 L2802 494.9 L2828 482.7 L2854 468.8 L2880 453.6 L2906 437.5 L2932 420.6 L2958 403.3 L2984 386.0 L3010 368.9 L3036 352.4 L3062 336.8 L3088 322.5 L3114 309.6 L3140 298.4 L3166 289.1 L3192 281.9 L3218 277.0 L3244 274.4 L3270 274.2 L3296 276.4 L3322 280.9 L3348 287.7 L3374 296.6 L3400 307.5 L3426 320.1 L3452 334.2 L3478 349.6 L3504 366.0"/>
+        <path id="cta-w2" d="M-1956 515.9 L-1930 513.8 L-1904 508.8 L-1878 501.1 L-1852 490.9 L-1826 478.5 L-1800 464.3 L-1774 448.7 L-1748 432.1 L-1722 415.2 L-1696 398.3 L-1670 382.0 L-1644 366.8 L-1618 353.1 L-1592 341.4 L-1566 332.0 L-1540 325.2 L-1514 321.1 L-1488 320.0 L-1462 321.8 L-1436 326.5 L-1410 334.0 L-1384 344.0 L-1358 356.2 L-1332 370.2 L-1306 385.7 L-1280 402.2 L-1254 419.1 L-1228 436.0 L-1202 452.4 L-1176 467.7 L-1150 481.6 L-1124 493.5 L-1098 503.2 L-1072 510.3 L-1046 514.6 L-1020 516.0 L-994 514.5 L-968 510.1 L-942 502.9 L-916 493.1 L-890 481.1 L-864 467.2 L-838 451.9 L-812 435.5 L-786 418.6 L-760 401.6 L-734 385.2 L-708 369.7 L-682 355.7 L-656 343.6 L-630 333.7 L-604 326.3 L-578 321.7 L-552 320.0 L-526 321.2 L-500 325.4 L-474 332.3 L-448 341.8 L-422 353.6 L-396 367.3 L-370 382.6 L-344 398.9 L-318 415.8 L-292 432.7 L-266 449.2 L-240 464.8 L-214 479.0 L-188 491.3 L-162 501.4 L-136 509.1 L-110 513.9 L-84 516.0 L-58 515.0 L-32 511.2 L-6 504.5 L20 495.3 L46 483.7 L72 470.1 L98 455.0 L124 438.8 L150 421.9 L176 405.0 L202 388.4 L228 372.7 L254 358.4 L280 345.8 L306 335.5 L332 327.6 L358 322.4 L384 320.1 L410 320.8 L436 324.3 L462 330.7 L488 339.7 L514 351.1 L540 364.4 L566 379.4 L592 395.6 L618 412.4 L644 429.4 L670 446.0 L696 461.8 L722 476.3 L748 489.0 L774 499.6 L800 507.7 L826 513.2 L852 515.8 L878 515.4 L904 512.2 L930 506.0 L956 497.3 L982 486.2 L1008 473.0 L1034 458.1 L1060 442.1 L1086 425.3 L1112 408.3 L1138 391.6 L1164 375.7 L1190 361.1 L1216 348.2 L1242 337.3 L1268 328.9 L1294 323.2 L1320 320.3 L1346 320.4 L1372 323.4 L1398 329.2 L1424 337.7 L1450 348.6 L1476 361.6 L1502 376.3 L1528 392.3 L1554 409.0 L1580 426.0 L1606 442.7 L1632 458.7 L1658 473.5 L1684 486.6 L1710 497.7 L1736 506.3 L1762 512.3 L1788 515.5 L1814 515.7 L1840 513.0 L1866 507.5 L1892 499.2 L1918 488.5 L1944 475.7 L1970 461.2 L1996 445.4 L2022 428.7 L2048 411.7 L2074 394.9 L2100 378.8 L2126 363.9 L2152 350.6 L2178 339.3 L2204 330.4 L2230 324.1 L2256 320.7 L2282 320.2 L2308 322.6 L2334 327.8 L2360 335.8 L2386 346.3 L2412 358.9 L2438 373.3 L2464 389.0 L2490 405.6 L2516 422.6 L2542 439.4 L2568 455.6 L2594 470.7 L2620 484.2 L2646 495.7 L2672 504.8 L2698 511.4 L2724 515.1 L2750 515.9 L2776 513.8 L2802 508.8 L2828 501.1 L2854 490.9 L2880 478.4 L2906 464.2 L2932 448.6 L2958 432.1 L2984 415.1 L3010 398.2 L3036 381.9 L3062 366.7 L3088 353.1 L3114 341.4 L3140 332.0 L3166 325.2 L3192 321.1 L3218 320.0 L3244 321.9 L3270 326.6 L3296 334.0 L3322 344.0 L3348 356.2 L3374 370.3 L3400 385.8 L3426 402.3 L3452 419.2 L3478 436.1 L3504 452.5"/>
+        <path id="cta-w3" d="M-1956 503.7 L-1930 494.0 L-1904 483.2 L-1878 471.3 L-1852 458.5 L-1826 444.9 L-1800 430.7 L-1774 416.1 L-1748 401.2 L-1722 386.2 L-1696 371.3 L-1670 356.6 L-1644 342.3 L-1618 328.6 L-1592 315.6 L-1566 303.5 L-1540 292.4 L-1514 282.4 L-1488 273.7 L-1462 266.4 L-1436 260.5 L-1410 256.1 L-1384 253.3 L-1358 252.1 L-1332 252.4 L-1306 254.4 L-1280 258.0 L-1254 263.1 L-1228 269.6 L-1202 277.6 L-1176 286.9 L-1150 297.4 L-1124 309.0 L-1098 321.5 L-1072 334.9 L-1046 348.9 L-1020 363.4 L-994 378.2 L-968 393.2 L-942 408.2 L-916 423.0 L-890 437.4 L-864 451.3 L-838 464.5 L-812 476.9 L-786 488.4 L-760 498.7 L-734 507.8 L-708 515.5 L-682 521.9 L-656 526.7 L-630 530.0 L-604 531.7 L-578 531.9 L-552 530.4 L-526 527.3 L-500 522.7 L-474 516.5 L-448 509.0 L-422 500.0 L-396 489.9 L-370 478.6 L-344 466.4 L-318 453.2 L-292 439.4 L-266 425.1 L-240 410.3 L-214 395.4 L-188 380.4 L-162 365.5 L-136 350.9 L-110 336.9 L-84 323.4 L-58 310.7 L-32 299.0 L-6 288.3 L20 278.9 L46 270.7 L72 263.9 L98 258.6 L124 254.8 L150 252.6 L176 252.0 L202 253.0 L228 255.6 L254 259.8 L280 265.5 L306 272.6 L332 281.1 L358 290.9 L384 301.8 L410 313.8 L436 326.7 L462 340.3 L488 354.5 L514 369.2 L540 384.1 L566 399.1 L592 414.0 L618 428.7 L644 442.9 L670 456.6 L696 469.5 L722 481.5 L748 492.5 L774 502.4 L800 511.0 L826 518.2 L852 523.9 L878 528.2 L904 530.9 L930 532.0 L956 531.5 L982 529.3 L1008 525.6 L1034 520.4 L1060 513.7 L1086 505.6 L1112 496.2 L1138 485.6 L1164 473.9 L1190 461.3 L1216 447.9 L1242 433.9 L1268 419.3 L1294 404.5 L1320 389.5 L1346 374.5 L1372 359.7 L1398 345.4 L1424 331.5 L1450 318.3 L1476 306.0 L1502 294.7 L1528 284.5 L1554 275.5 L1580 267.9 L1606 261.7 L1632 256.9 L1658 253.8 L1684 252.2 L1710 252.2 L1736 253.8 L1762 257.1 L1788 261.8 L1814 268.1 L1840 275.8 L1866 284.8 L1892 295.0 L1918 306.4 L1944 318.8 L1970 331.9 L1996 345.8 L2022 360.2 L2048 375.0 L2074 390.0 L2100 405.0 L2126 419.8 L2152 434.3 L2178 448.4 L2204 461.7 L2230 474.3 L2256 486.0 L2282 496.5 L2308 505.9 L2334 514.0 L2360 520.6 L2386 525.8 L2412 529.4 L2438 531.5 L2464 532.0 L2490 530.8 L2516 528.1 L2542 523.8 L2568 518.0 L2594 510.7 L2620 502.1 L2646 492.2 L2672 481.2 L2698 469.1 L2724 456.1 L2750 442.5 L2776 428.2 L2802 413.5 L2828 398.6 L2854 383.6 L2880 368.7 L2906 354.1 L2932 339.9 L2958 326.3 L2984 313.4 L3010 301.5 L3036 290.6 L3062 280.8 L3088 272.3 L3114 265.3 L3140 259.6 L3166 255.5 L3192 253.0 L3218 252.0 L3244 252.7 L3270 254.9 L3296 258.7 L3322 264.1 L3348 270.9 L3374 279.2 L3400 288.7 L3426 299.4 L3452 311.1 L3478 323.8 L3504 337.3"/>
+      </defs>
+    </svg>
+
+    <div class="cta__wave cta__wave--glow">
+      <svg viewBox="0 0 1600 800" preserveAspectRatio="none"
+           opacity="0.10" stroke-width="6.0" aria-hidden="true" focusable="false">
+        <use href="#cta-w1" x="0.0" y="-0.0"/><use href="#cta-w1" x="9.8" y="-15.0"/><use href="#cta-w1" x="19.5" y="-30.0"/><use href="#cta-w1" x="29.3" y="-45.0"/>
+        <use href="#cta-w1" x="39.1" y="-60.0"/><use href="#cta-w1" x="48.8" y="-75.0"/><use href="#cta-w1" x="58.6" y="-90.0"/><use href="#cta-w1" x="68.3" y="-105.0"/>
+        <use href="#cta-w1" x="78.1" y="-120.0"/><use href="#cta-w1" x="87.9" y="-135.0"/><use href="#cta-w1" x="97.6" y="-150.0"/><use href="#cta-w1" x="107.4" y="-165.0"/>
+        <use href="#cta-w1" x="117.2" y="-180.0"/>
+      </svg>
+    </div>
+    <div class="cta__wave cta__wave--a">
+      <svg viewBox="0 0 1600 800" preserveAspectRatio="none"
+           opacity="0.70" stroke-width="1.5" aria-hidden="true" focusable="false">
+        <use href="#cta-w1" x="0.0" y="-0.0"/><use href="#cta-w1" x="9.8" y="-15.0"/><use href="#cta-w1" x="19.5" y="-30.0"/><use href="#cta-w1" x="29.3" y="-45.0"/>
+        <use href="#cta-w1" x="39.1" y="-60.0"/><use href="#cta-w1" x="48.8" y="-75.0"/><use href="#cta-w1" x="58.6" y="-90.0"/><use href="#cta-w1" x="68.3" y="-105.0"/>
+        <use href="#cta-w1" x="78.1" y="-120.0"/><use href="#cta-w1" x="87.9" y="-135.0"/><use href="#cta-w1" x="97.6" y="-150.0"/><use href="#cta-w1" x="107.4" y="-165.0"/>
+        <use href="#cta-w1" x="117.2" y="-180.0"/>
+      </svg>
+    </div>
+    <div class="cta__wave cta__wave--b">
+      <svg viewBox="0 0 1600 800" preserveAspectRatio="none"
+           opacity="0.58" stroke-width="1.3" aria-hidden="true" focusable="false">
+        <use href="#cta-w2" x="-0.0" y="0.0"/><use href="#cta-w2" x="-9.3" y="14.0"/><use href="#cta-w2" x="-18.6" y="28.0"/><use href="#cta-w2" x="-27.9" y="42.0"/>
+        <use href="#cta-w2" x="-37.2" y="56.0"/><use href="#cta-w2" x="-46.5" y="70.0"/><use href="#cta-w2" x="-55.8" y="84.0"/><use href="#cta-w2" x="-65.1" y="98.0"/>
+        <use href="#cta-w2" x="-74.4" y="112.0"/><use href="#cta-w2" x="-83.7" y="126.0"/><use href="#cta-w2" x="-93.0" y="140.0"/><use href="#cta-w2" x="-102.3" y="154.0"/>
+      </svg>
+    </div>
+    <div class="cta__wave cta__wave--c">
+      <svg viewBox="0 0 1600 800" preserveAspectRatio="none"
+           opacity="0.42" stroke-width="1.2" aria-hidden="true" focusable="false">
+        <use href="#cta-w3" x="0.0" y="-0.0"/><use href="#cta-w3" x="12.1" y="-16.0"/><use href="#cta-w3" x="24.1" y="-32.0"/><use href="#cta-w3" x="36.2" y="-48.0"/>
+        <use href="#cta-w3" x="48.2" y="-64.0"/><use href="#cta-w3" x="60.3" y="-80.0"/><use href="#cta-w3" x="72.3" y="-96.0"/><use href="#cta-w3" x="84.4" y="-112.0"/>
+        <use href="#cta-w3" x="96.4" y="-128.0"/><use href="#cta-w3" x="108.5" y="-144.0"/><use href="#cta-w3" x="120.5" y="-160.0"/><use href="#cta-w3" x="132.6" y="-176.0"/>
+      </svg>
+    </div>
+    <div class="cta__wave cta__wave--d">
+      <svg viewBox="0 0 1600 800" preserveAspectRatio="none"
+           opacity="0.38" stroke-width="1.1" aria-hidden="true" focusable="false">
+        <use href="#cta-w1" x="-0.0" y="0.0"/><use href="#cta-w1" x="-10.4" y="16.0"/><use href="#cta-w1" x="-20.8" y="32.0"/><use href="#cta-w1" x="-31.2" y="48.0"/>
+        <use href="#cta-w1" x="-41.7" y="64.0"/><use href="#cta-w1" x="-52.1" y="80.0"/><use href="#cta-w1" x="-62.5" y="96.0"/><use href="#cta-w1" x="-72.9" y="112.0"/>
+        <use href="#cta-w1" x="-83.3" y="128.0"/><use href="#cta-w1" x="-93.7" y="144.0"/>
+      </svg>
+    </div>
+  </div>
+  <div class="cta__glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="cta__inner">
+      <p class="meta meta--accent reveal">05 — Let's begin</p>
+      <h2 class="cta__title reveal" style="--d:1">
+        Let's build the site your business <em class="serif">deserves.</em>
+      </h2>
+      <p class="lead cta__lead reveal" style="--d:2">
+        Tell us what you are trying to achieve. We will tell you honestly
+        whether we are the right fit — and what it would take.
+      </p>
+      <div class="btn-row reveal" style="--d:3; justify-content:center">
+        <a class="btn btn--accent btn--lg" href="#contact">
+          Start a project
+          <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+        </a>
+        <!-- TODO: real WhatsApp number, digits only with country code -->
+        <a class="btn btn--ghost btn--lg" href="https://wa.me/919972110042" target="_blank" rel="noopener">
+          <svg class="btn__arrow" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+          Message on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════ 06 · PROCESS ══ -->
+<section class="section" id="process">
+  <div class="container">
+
+    <div class="section__head">
+      <p class="section__eyebrow meta reveal">06 — Process</p>
+      <h2 class="section__title display-l reveal" style="--d:1">
+        How a project <em class="serif">runs</em>
+      </h2>
+      <p class="section__intro lead reveal" style="--d:2">
+        Five stages, no surprises. You see progress and approve the direction
+        before each stage begins.
+      </p>
+    </div>
+
+    <div class="process__rail" id="processRail">
+      <div class="process__track" aria-hidden="true"></div>
+      <div class="process__progress" id="processProgress" aria-hidden="true"></div>
+
+      <ol class="process__steps">
+        <li class="step reveal" data-step>
+          <span class="step__dot" aria-hidden="true"></span>
+          <span class="step__num" aria-hidden="true">01</span>
+          <h3 class="step__title">Discover</h3>
+          <p class="step__text">We learn your business, your customers, and what the site actually has to achieve.</p>
+        </li>
+        <li class="step reveal" style="--d:1" data-step>
+          <span class="step__dot" aria-hidden="true"></span>
+          <span class="step__num" aria-hidden="true">02</span>
+          <h3 class="step__title">Plan</h3>
+          <p class="step__text">Sitemap, page structure and content priorities — all agreed before any design starts.</p>
+        </li>
+        <li class="step reveal" style="--d:2" data-step>
+          <span class="step__dot" aria-hidden="true"></span>
+          <span class="step__num" aria-hidden="true">03</span>
+          <h3 class="step__title">Design</h3>
+          <p class="step__text">A visual direction built for your brand, presented for feedback and refined with you.</p>
+        </li>
+        <li class="step reveal" style="--d:3" data-step>
+          <span class="step__dot" aria-hidden="true"></span>
+          <span class="step__num" aria-hidden="true">04</span>
+          <h3 class="step__title">Build</h3>
+          <p class="step__text">Clean, fast, responsive code — tested on real devices, not just a resized browser.</p>
+        </li>
+        <li class="step reveal" style="--d:4" data-step>
+          <span class="step__dot" aria-hidden="true"></span>
+          <span class="step__num" aria-hidden="true">05</span>
+          <h3 class="step__title">Launch</h3>
+          <p class="step__text">We deploy, check everything, then hand over with training and documentation.</p>
+        </li>
+      </ol>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════ 07 · FAQ ══ -->
+<section class="section section--tint" id="faq">
+  <div class="container">
+
+    <div class="section__head">
+      <p class="section__eyebrow meta reveal">07 — FAQ</p>
+      <h2 class="section__title display-l reveal" style="--d:1">
+        Questions, <em class="serif">answered</em>
+      </h2>
+    </div>
+
+    <div class="faq__layout">
+      <aside class="faq__aside reveal">
+        <p class="lead">Still unsure about something? Ask us directly — a question is not a commitment.</p>
+        <a class="btn btn--ghost" href="#contact">
+          Ask a question
+          <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+        </a>
+      </aside>
+
+      <div class="faq__list accordion reveal" style="--d:1">
+        <details class="accordion__item">
+          <summary>
+            How do you calculate the cost of website development?
+            <span class="accordion__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="accordion__answer">
+            <p>The project cost is calculated after analysing the functional requirements, number of pages, features, integrations, and estimated development effort. Based on this assessment, we provide a clear and detailed pricing proposal for the project.</p>
+          </div>
+        </details>
+
+        <details class="accordion__item">
+          <summary>
+            How long does it take to develop a website?
+            <span class="accordion__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="accordion__answer">
+            <p>A basic business website with fewer pages and standard features typically requires less time, while more complex websites such as eCommerce platforms or booking portals require additional development time. The final timeline is influenced by the number of pages, required functionalities, third-party integrations, and the timely availability of content and approvals from the client.</p>
+          </div>
+        </details>
+
+        <details class="accordion__item">
+          <summary>
+            What do you need from me to start?
+            <span class="accordion__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="accordion__answer">
+            <p>Your goals, anything you already have brand-wise, and two or three sites whose feel you like. That is enough for a first conversation — we will guide you through the rest during discovery.</p>
+          </div>
+        </details>
+
+        <details class="accordion__item">
+          <summary>
+            Will I be able to manage the website content on my own?
+            <span class="accordion__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="accordion__answer">
+            <p>Yes. Depending on the platform and project scope, we provide access to a custom-built admin panel or a content management system (CMS). This allows you to manage and update website content such as products, categories, blogs, galleries, pages, and other custom sections without requiring technical expertise.</p>
+          </div>
+        </details>
+
+        <details class="accordion__item">
+          <summary>
+            Who owns the website when it is finished?
+            <span class="accordion__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="accordion__answer">
+            <p>You do, completely. The domain, the hosting account, the code and the content are all registered in your name. There is no licence to renew and no fee required to keep your own site online.</p>
+          </div>
+        </details>
+
+        <details class="accordion__item">
+          <summary>
+            What is included during the source code handover?
+            <span class="accordion__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="accordion__answer">
+            <p>The source code handover includes all developed files, database structures, configuration details, and deployment-related information associated with the agreed scope of work.</p>
+          </div>
+        </details>
+
+        <details class="accordion__item">
+          <summary>
+            Do you provide support after the website is completed?
+            <span class="accordion__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="accordion__answer">
+            <p>Yes. We provide post-launch support after project completion to help ensure the website continues to function smoothly. Support coverage and duration may vary depending on the project scope and agreed terms.</p>
+          </div>
+        </details>
+      </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════ 08 · CONTACT ══ -->
+<section class="section" id="contact">
+  <div class="container">
+
+    <div class="section__head">
+      <p class="section__eyebrow meta reveal">08 — Contact</p>
+      <h2 class="section__title display-l reveal" style="--d:1">
+        Start a <em class="serif">project</em>
+      </h2>
+      <p class="section__intro lead reveal" style="--d:2">
+        Tell us a little about your business and what you need. We reply to
+        every enquiry within 48 hours.
+      </p>
+    </div>
+
+    <div class="contact__layout">
+
+      <aside class="contact__aside reveal">
+        <div class="channels">
+          <a class="channel" href="mailto:info@abonex.in">
+            <span class="meta">Email</span>
+            <span class="channel__value">info@abonex.in</span>
+          </a>
+          <a class="channel" href="tel:+919972110042">
+            <span class="meta">Phone</span>
+            <span class="channel__value">+91 99721 10042</span>
+          </a>
+        </div>
+
+      </aside>
+
+      <div class="contact__form reveal" style="--d:1">
+        <form class="form" id="contactForm" novalidate>
+          <!-- Honeypot for Web3Forms. Hidden from people and from assistive
+               tech; a script that fills every input will tick it and have the
+               submission discarded. Must stay inside the form. -->
+          <label class="visually-hidden" aria-hidden="true">
+            Leave this field empty
+            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
+          </label>
+
+          <div class="form__row form__row--2">
+            <div class="field">
+              <label class="field__label" for="f-name">Your name <span class="req">*</span></label>
+              <div class="field__control">
+                <input id="f-name" name="name" type="text" autocomplete="name"
+                       required
+                       aria-describedby="e-name">
+              </div>
+              <p class="field__error" id="e-name" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="f-email">Email <span class="req">*</span></label>
+              <div class="field__control">
+                <input id="f-email" name="email" type="email" autocomplete="email"
+                       required
+                       aria-describedby="e-email">
+              </div>
+              <p class="field__error" id="e-email" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="form__row form__row--2">
+            <div class="field">
+              <label class="field__label" for="f-phone">Phone <span class="req">*</span></label>
+              <div class="field__control">
+                <input id="f-phone" name="phone" type="tel" autocomplete="tel"
+                       required
+                       aria-describedby="e-phone">
+              </div>
+              <p class="field__error" id="e-phone" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="f-business">Business name <span class="req">*</span></label>
+              <div class="field__control">
+                <input id="f-business" name="business" type="text" autocomplete="organization"
+                       required
+                       aria-describedby="e-business">
+              </div>
+              <p class="field__error" id="e-business" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="f-message">What do you need? <span class="req">*</span></label>
+            <div class="field__control">
+              <textarea id="f-message" name="message" rows="3" required
+                        aria-describedby="e-message"></textarea>
+            </div>
+            <p class="field__error" id="e-message" role="alert"></p>
+          </div>
+
+          <p class="form__status" id="formStatus" role="status" aria-live="polite" hidden></p>
+
+          <div class="form__foot">
+            <button class="btn btn--primary btn--lg" type="submit" id="formSubmit">
+              Send enquiry
+              <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </button>
+            <p class="form__note">We use your details to reply to this enquiry and nothing else.</p>
+          </div>
+        </form>
+
+        <div class="form-success" id="formSuccess" role="status" aria-live="polite" hidden>
+          <span class="form-success__mark" aria-hidden="true">
+            <svg width="20" height="20" aria-hidden="true"><use href="#i-check"></use></svg>
+          </span>
+          <h3 class="display-s">Thank you — your message is on its way.</h3>
+          <p class="body-muted">We read every enquiry personally and will reply within 48 hours. If it is urgent, WhatsApp is the fastest way to reach us.</p>
+          <!-- TODO: real WhatsApp number -->
+          <div class="btn-row">
+            <a class="btn btn--ghost" href="https://wa.me/919972110042" target="_blank" rel="noopener">
+              <svg class="btn__arrow" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+              Message on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ══════════════════════════════════════════════════════════ FOOTER ══ -->
+<!-- The footer reads as the close of the contact section: paper ground, with
+     an inset ink card carrying the content. It stays a body-level <footer> and
+     is NOT nested inside <section id="contact"> - a <footer> inside sectioning
+     content stops being the contentinfo landmark, and screen-reader users lose
+     the "go to footer" jump. Same picture, no a11y cost.
+
+     No client-logo strip. The reference carries "We've helped 200+ companies"
+     over Amazon, Shopify and YouTube marks; every project on this page is
+     labelled "Concept project" precisely because it is not client work, and
+     the note at the top of this file says presenting it otherwise would be a
+     false claim. That applies here with more force, not less.
+
+     No newsletter field either, for now: WEB3FORMS_KEY is still empty, so an
+     address typed into it would go nowhere. -->
+<footer class="footer on-ink">
+  <div class="container">
+    <div class="footer__card">
+
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="logo" href="#top" aria-label="ABONEX Solutions, back to top">
+            <!-- The supplied lockup, unaltered. Decorative: the <a> carries
+                 the accessible name, so the image stays out of the a11y tree. -->
+            <img class="logo__img" src="assets/img/logo.webp" alt=""
+                 width="1964" height="320" decoding="async">
+          </a>
+          <p class="footer__tagline">
+            Modern digital experiences<br>
+            <span class="footer__tagline-dim">for growing businesses.</span>
+          </p>
+          <p>Website design and development for small and medium businesses that want to be taken seriously online.</p>
+        </div>
+
+        <div class="footer__links">
+          <div class="footer__col">
+            <h3 class="meta">Navigate</h3>
+            <ul>
+              <li><a href="#about">About</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#process">Process</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__col">
+            <h3 class="meta">Services</h3>
+            <ul>
+              <li><a href="#services">Website design</a></li>
+              <li><a href="#services">Custom development</a></li>
+              <li><a href="#services">Website redesign</a></li>
+              <li><a href="#services">eCommerce</a></li>
+              <li><a href="#services">Landing pages</a></li>
+              <li><a href="#services">Maintenance</a></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <p>
+          &copy; <span id="year">2026</span> ABONEX Solutions. All rights reserved.
+          &middot; <a href="privacy.html">Privacy Policy</a>
+          &middot; <a href="terms.html">Terms &amp; Conditions</a>
+        </p>
+        <a class="to-top meta" href="#top">
+          Back to top
+          <svg aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp chat. A real link, not a script widget: it opens the
+     same wa.me conversation the CTA button does, costs nothing to load, and
+     works with JS off. Carries the site's own cyan rather than WhatsApp green
+     - the glyph is already unmistakable, and a green blob would be the only
+     thing on the page outside the palette. -->
+<a class="wa-chat" href="https://wa.me/919972110042" target="_blank" rel="noopener"
+   aria-label="Chat with ABONEX Solutions on WhatsApp">
+  <svg class="wa-chat__icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+  <span class="wa-chat__label">Chat with us</span>
+</a>
+
+<!-- GSAP + ScrollTrigger. Deferred classic scripts run in document order
+     before the deferred module below, so `gsap` is a global by the time
+     main.js boots. If either fails to load the site degrades to its own
+     hand-rolled scroll handling - nothing here is load-bearing. -->
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/SplitText.min.js"></script>
+
+<script src="assets/js/main.js?v=126" type="module"></script>
+</body>
+</html>
