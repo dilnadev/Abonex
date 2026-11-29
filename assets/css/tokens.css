@@ -57,7 +57,10 @@
   /* Feedback */
   --danger:           #b3261e;  /* 6.1:1 on --paper  AA */
   --danger-on-ink:    #ff9d94;
-  --success:          #0c6e80;
+  --success:          #15803d;  /* 4.8:1 on --paper, 5.0:1 under --paper AA
+                                   Was the teal accent and unused by anything;
+                                   a success state that is the same colour as
+                                   every other accent is not a success state. */
 
   --focus:            #1fb4cc;
   --selection-bg:     #1fb4cc;

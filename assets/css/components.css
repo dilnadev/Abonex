@@ -597,8 +597,12 @@ body.is-locked .nav .nav__cta {
   width: 48px; height: 48px;
   display: grid; place-content: center;
   border-radius: 50%;
-  background: var(--accent-hi);
-  color: var(--ink);
+  /* Green, not the brand cyan: this is the one mark on the page whose whole
+     job is to say "that worked", and it should not look like every other
+     accent. Light tick on green rather than the old dark-on-cyan - the
+     conventional success pairing, and the stronger contrast of the two. */
+  background: var(--success);
+  color: var(--paper);
 }
 
 .btn[aria-busy="true"] { opacity: .6; pointer-events: none; }
