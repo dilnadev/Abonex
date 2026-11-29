@@ -1,0 +1,10 @@
+# Nothing here belongs on a public web server. These stay in git — they are
+# just not worth serving, and _source in particular would put the design
+# masters (logo originals, full-size renders) up for public download.
+_source/
+.agents/
+.claude/
+DESIGN.md
+README.md
+bump-version.py
+skills-lock.json

@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# TODO: replace with your real domain
 Sitemap: https://abonex.in/sitemap.xml
