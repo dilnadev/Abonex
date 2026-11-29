@@ -12,13 +12,19 @@
  */
 
 /* ══════════════════════════════════════════════════════════════════════════
-   TODO: paste your Web3Forms access key here to receive enquiries by email.
-   Free, no backend required — create one at https://web3forms.com
-   Leave it empty and the form falls back to opening the visitor's mail app.
+   Web3Forms access key. Public by design: this is a static site, so the key
+   ships to the browser and anyone can read it here or in the repository.
+   That is how Web3Forms works and is not a leak - but it does mean the key
+   can be used from anywhere. Locking it to a domain is a paid feature, so on
+   the free plan the honeypot below is what actually holds spam back. Set it
+   back to '' and the form reverts to opening the visitor's mail app.
    ══════════════════════════════════════════════════════════════════════════ */
-const WEB3FORMS_KEY = '';
+const WEB3FORMS_KEY = '65904516-c180-4331-9722-e0e43aa73326';
 
-// TODO: replace with your real email — used by the mailto fallback.
+/* Used by the mailto fallback and quoted in every error message. This is the
+   address the site already publishes - structured data, the contact panel,
+   the footer, the privacy policy and the terms all point here - so the two
+   must not drift apart. */
 const FALLBACK_EMAIL = 'info@abonex.in';
 
 const ENDPOINT = 'https://api.web3forms.com/submit';
