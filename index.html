@@ -73,11 +73,11 @@
   setTimeout(function () { document.documentElement.classList.remove('nav-intro'); }, 900);
 </script>
 
-<link rel="stylesheet" href="assets/css/tokens.css?v=127">
-<link rel="stylesheet" href="assets/css/base.css?v=127">
-<link rel="stylesheet" href="assets/css/layout.css?v=127">
-<link rel="stylesheet" href="assets/css/components.css?v=127">
-<link rel="stylesheet" href="assets/css/sections.css?v=127">
+<link rel="stylesheet" href="assets/css/tokens.css?v=129">
+<link rel="stylesheet" href="assets/css/base.css?v=129">
+<link rel="stylesheet" href="assets/css/layout.css?v=129">
+<link rel="stylesheet" href="assets/css/components.css?v=129">
+<link rel="stylesheet" href="assets/css/sections.css?v=129">
 
 <script type="application/ld+json">
 {
@@ -987,9 +987,14 @@
           </span>
           <h3 class="display-s">Thank you — your message is on its way.</h3>
           <p class="body-muted">We read every enquiry personally and will reply within 48 hours. If it is urgent, WhatsApp is the fastest way to reach us.</p>
-          <!-- TODO: real WhatsApp number -->
+          <!-- form.js rewrites this href on a successful send, appending the
+               enquiry as ?text= so WhatsApp opens with it already typed. The
+               number stays here rather than in the JS: this href is the one
+               source of truth and the script reads it back off the element,
+               so the two can never drift apart. Without JS it still opens a
+               normal chat, which is the old behaviour. -->
           <div class="btn-row">
-            <a class="btn btn--ghost" href="https://wa.me/919972110042" target="_blank" rel="noopener">
+            <a class="btn btn--ghost" id="formWhatsapp" href="https://wa.me/919972110042" target="_blank" rel="noopener">
               <svg class="btn__arrow" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
               Message on WhatsApp
             </a>
@@ -1099,6 +1104,6 @@
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/SplitText.min.js"></script>
 
-<script src="assets/js/main.js?v=127" type="module"></script>
+<script src="assets/js/main.js?v=129" type="module"></script>
 </body>
 </html>

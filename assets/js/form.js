@@ -133,6 +133,40 @@ export function initForm() {
     submitBtn.removeAttribute('aria-busy');
   };
 
+  /**
+   * Load the thank-you panel's WhatsApp button with what they just wrote.
+   *
+   * Someone who has filled in five fields and pressed send should not have to
+   * type the whole thing again to follow up on WhatsApp - this is the one
+   * moment where we know exactly what they wanted to say. The message is
+   * phrased from their side, because it sends from their number.
+   *
+   * The number is read back off the href rather than repeated here: it is
+   * already in the markup, and a second copy in JS is a thing that drifts.
+   * If the element is missing the button simply stays a plain chat link.
+   */
+  const primeWhatsapp = (data) => {
+    const link = document.getElementById('formWhatsapp');
+    if (!link) return;
+
+    // Long enquiries make for an unwieldy URL, and the full text is already
+    // on its way by email - so the chat carries the gist, not everything.
+    const MAX = 800;
+    const body =
+      data.message.length > MAX ? `${data.message.slice(0, MAX).trimEnd()}…` : data.message;
+
+    const text = [
+      'Hi ABONEX — I just sent an enquiry through your website.',
+      '',
+      `Name: ${data.name}`,
+      `Business: ${data.business}`,
+      '',
+      body,
+    ].join('\n');
+
+    link.href = `${link.href.split('?')[0]}?text=${encodeURIComponent(text)}`;
+  };
+
   const succeed = () => {
     form.hidden = true;
     if (successEl) successEl.hidden = false;
@@ -214,6 +248,7 @@ export function initForm() {
       const result = await res.json().catch(() => ({}));
 
       if (res.ok && result.success) {
+        primeWhatsapp(data);
         succeed();
       } else {
         showStatus(
