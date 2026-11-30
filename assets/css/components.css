@@ -251,7 +251,11 @@ body.is-locked .nav .nav__cta {
   gap: var(--space-4);
   padding-block: var(--space-5);
   border-top: 1px solid var(--hairline);
-  font-size: clamp(1.5rem, 7vw, 2.25rem);
+  /* Eased down from clamp(1.5rem, 7vw, 2.25rem). The preferred term carries
+     the change - 6vw against 7vw is about 14% off at any width - with the
+     bounds pulled in by the same proportion so the ends do not clip the
+     curve back to the old size on very small or very large screens. */
+  font-size: clamp(1.375rem, 6vw, 2rem);
   font-weight: 500;
   letter-spacing: var(--ls-tight);
   opacity: 0;
@@ -273,7 +277,9 @@ body.is-locked .nav .nav__cta {
 @media (max-height: 760px) {
   .menu__links a {
     padding-block: var(--space-4);
-    font-size: clamp(1.25rem, 5.5vw, 1.75rem);
+    /* Stepped down by the same proportion, so a short screen stays visibly
+       tighter than a tall one rather than the two converging. */
+    font-size: clamp(1.125rem, 4.8vw, 1.5rem);
   }
   .menu__links { margin-top: var(--space-4); }
   .menu__foot  { margin-top: var(--space-6); }
