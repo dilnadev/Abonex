@@ -338,6 +338,10 @@ body.is-locked .nav .nav__cta {
 }
 .btn:hover .btn__arrow { transform: translateX(4px); }
 
+/* A leading icon stays put. The nudge reads as "onwards" on a trailing
+   arrow; on an icon sitting before the label it just shunts into the text. */
+.btn:hover .btn__arrow--lead { transform: none; }
+
 .btn--sm { min-height: 40px; padding: var(--space-2) var(--space-5); font-size: var(--fs-xs); }
 .btn--lg { min-height: 56px; padding: var(--space-4) var(--space-8); font-size: var(--fs-body); }
 

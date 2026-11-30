@@ -109,6 +109,7 @@
 
 .hero__actions { margin-bottom: clamp(var(--space-10), 5vh, var(--space-16)); }
 
+
 /* Credibility strip: four commitments on a hairline, not a logo wall */
 .hero__strip {
   border-top: 1px solid var(--hairline);
@@ -1349,13 +1350,6 @@
 }
 .footer__col a:hover { color: var(--accent-on-ink); }
 
-/* The region is the one entry in that list that is not a link. It matches the
-   others so the column reads evenly, but takes no hover - nothing happens if
-   you click a place name, and suggesting otherwise is a small lie. */
-.footer__place {
-  color: var(--on-ink-muted);
-  font-size: var(--fs-sm);
-}
 
 .footer__bottom {
   margin-top: clamp(var(--space-12), 7vw, var(--space-24));
