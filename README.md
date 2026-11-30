@@ -35,7 +35,7 @@ Appear in `index.html` in several places (nav menu, CTA, Contact, footer, JSON-L
 | ~~Email~~ | ~~`hello@abonexsolutions.com`~~ — **set to `info@abonex.in`** | done |
 | ~~Phone~~ | ~~`+91 00000 00000`~~ — **set to `+91 99721 10042`** | done |
 | ~~WhatsApp~~ | ~~`https://wa.me/910000000000`~~ — **set to `919972110042`** | done |
-| Location | `Kerala, India` | `index.html`, JSON-LD |
+| Location | `Bangalore, Karnataka, India` | `index.html`, JSON-LD |
 | Instagram | `https://instagram.com/abonexsolutions` | **JSON-LD `sameAs` only** — icon removed from the footer |
 | LinkedIn | `https://linkedin.com/company/abonexsolutions` | **JSON-LD `sameAs` only** — icon removed from the footer |
 
