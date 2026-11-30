@@ -73,11 +73,11 @@
   setTimeout(function () { document.documentElement.classList.remove('nav-intro'); }, 900);
 </script>
 
-<link rel="stylesheet" href="assets/css/tokens.css?v=142">
-<link rel="stylesheet" href="assets/css/base.css?v=142">
-<link rel="stylesheet" href="assets/css/layout.css?v=142">
-<link rel="stylesheet" href="assets/css/components.css?v=142">
-<link rel="stylesheet" href="assets/css/sections.css?v=142">
+<link rel="stylesheet" href="assets/css/tokens.css?v=146">
+<link rel="stylesheet" href="assets/css/base.css?v=146">
+<link rel="stylesheet" href="assets/css/layout.css?v=146">
+<link rel="stylesheet" href="assets/css/components.css?v=146">
+<link rel="stylesheet" href="assets/css/sections.css?v=146">
 
 <script type="application/ld+json">
 {
@@ -249,8 +249,7 @@
     <nav class="nav__links" aria-label="Primary">
       <a class="nav__link" href="#about">About</a>
       <a class="nav__link" href="#services">Services</a>
-      <a class="nav__link" href="#work">Work</a>
-      <a class="nav__link" href="#process">Process</a>
+      <a class="nav__link" href="#features">Features</a>
       <a class="nav__link" href="#faq">FAQ</a>
       <a class="nav__link" href="#contact">Contact</a>
     </nav>
@@ -273,10 +272,9 @@
   <nav class="menu__links" aria-label="Mobile">
     <a href="#about"    style="--d:0"><span class="meta">01</span> About</a>
     <a href="#services" style="--d:1"><span class="meta">02</span> Services</a>
-    <a href="#work"     style="--d:2"><span class="meta">03</span> Work</a>
-    <a href="#process"  style="--d:3"><span class="meta">04</span> Process</a>
-    <a href="#faq"      style="--d:4"><span class="meta">05</span> FAQ</a>
-    <a href="#contact"  style="--d:5"><span class="meta">06</span> Contact</a>
+    <a href="#features" style="--d:2"><span class="meta">03</span> Features</a>
+    <a href="#faq"      style="--d:3"><span class="meta">04</span> FAQ</a>
+    <a href="#contact"  style="--d:4"><span class="meta">05</span> Contact</a>
   </nav>
   <div class="menu__foot">
     <a class="btn btn--primary btn--lg" href="#contact">
@@ -569,12 +567,93 @@
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════ 04 · WORK ══ -->
+
+<!-- ═══════════════════════════════════════════════════════ 04 · FEATURES ══
+     Structure only. Every title and paragraph below is placeholder text and
+     is marked as such on the page, because inventing capability claims about
+     a business is how a site ends up promising something it cannot do.
+
+     Reuses the .reason / .why__reasons pattern from the About section rather
+     than inventing a layout: it is already a numbered list of short
+     title-plus-paragraph items, which is exactly the shape of this, and it is
+     already styled and already responsive.
+
+     Swap the six <li> blocks for real ones and delete the note above the
+     list. Fewer than six is fine - the grid does not care. -->
+<section class="section" id="features">
+  <div class="container">
+
+    <div class="section__head">
+      <p class="section__eyebrow meta reveal">04 — Features</p>
+      <h2 class="section__title display-l reveal" style="--d:1">
+        What you <em class="serif">get</em>
+      </h2>
+      <p class="section__intro lead reveal" style="--d:2">
+        PLACEHOLDER — one or two lines introducing what makes working with
+        ABONEX different. Replace this before the site goes live.
+      </p>
+    </div>
+
+    <div class="legal__note reveal" style="--d:3">
+      <p><strong>Placeholder section.</strong> The six items below are
+      examples of the shape this takes, not claims about ABONEX. Replace them
+      with the real list, then delete this note.</p>
+    </div>
+
+    <ol class="why__reasons">
+      <li class="reason reveal">
+        <span class="reason__num" aria-hidden="true">01</span>
+        <div>
+          <h3 class="reason__title">Feature one</h3>
+          <p class="reason__text">PLACEHOLDER — a sentence or two saying what this is and why it matters to the client, in the same plain voice as the rest of the site.</p>
+        </div>
+      </li>
+      <li class="reason reveal">
+        <span class="reason__num" aria-hidden="true">02</span>
+        <div>
+          <h3 class="reason__title">Feature two</h3>
+          <p class="reason__text">PLACEHOLDER — a sentence or two saying what this is and why it matters to the client.</p>
+        </div>
+      </li>
+      <li class="reason reveal">
+        <span class="reason__num" aria-hidden="true">03</span>
+        <div>
+          <h3 class="reason__title">Feature three</h3>
+          <p class="reason__text">PLACEHOLDER — a sentence or two saying what this is and why it matters to the client.</p>
+        </div>
+      </li>
+      <li class="reason reveal">
+        <span class="reason__num" aria-hidden="true">04</span>
+        <div>
+          <h3 class="reason__title">Feature four</h3>
+          <p class="reason__text">PLACEHOLDER — a sentence or two saying what this is and why it matters to the client.</p>
+        </div>
+      </li>
+      <li class="reason reveal">
+        <span class="reason__num" aria-hidden="true">05</span>
+        <div>
+          <h3 class="reason__title">Feature five</h3>
+          <p class="reason__text">PLACEHOLDER — a sentence or two saying what this is and why it matters to the client.</p>
+        </div>
+      </li>
+      <li class="reason reveal">
+        <span class="reason__num" aria-hidden="true">06</span>
+        <div>
+          <h3 class="reason__title">Feature six</h3>
+          <p class="reason__text">PLACEHOLDER — a sentence or two saying what this is and why it matters to the client.</p>
+        </div>
+      </li>
+    </ol>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ 05 · WORK ══ -->
 <section class="section section--tint" id="work">
   <div class="container">
 
     <div class="section__head">
-      <p class="section__eyebrow meta reveal">04 — Selected Work</p>
+      <p class="section__eyebrow meta reveal">05 — Selected Work</p>
       <h2 class="section__title display-l reveal" style="--d:1">
         Selected <em class="serif">work</em>
       </h2>
@@ -642,7 +721,7 @@
   </div>
 </section>
 
-<!-- ════════════════════════════════════════════════════════ 05 · CTA ══ -->
+<!-- ════════════════════════════════════════════════════════ 06 · CTA ══ -->
 <section class="section section--ink cta" id="cta">
   <!-- Wave field. Inline markup, not generated, so it still renders with no
        JS at all - gsap-cta.js only moves it. Each layer repeats ONE curve
@@ -716,7 +795,7 @@
   <div class="cta__glow" aria-hidden="true"></div>
   <div class="container">
     <div class="cta__inner">
-      <p class="meta meta--accent reveal">05 — Let's begin</p>
+      <p class="meta meta--accent reveal">06 — Let's begin</p>
       <h2 class="cta__title reveal" style="--d:1">
         Let's build the site your business <em class="serif">deserves.</em>
       </h2>
@@ -738,12 +817,12 @@
   </div>
 </section>
 
-<!-- ════════════════════════════════════════════════════ 06 · PROCESS ══ -->
+<!-- ════════════════════════════════════════════════════ 07 · PROCESS ══ -->
 <section class="section" id="process">
   <div class="container">
 
     <div class="section__head">
-      <p class="section__eyebrow meta reveal">06 — Process</p>
+      <p class="section__eyebrow meta reveal">07 — Process</p>
       <h2 class="section__title display-l reveal" style="--d:1">
         How a project <em class="serif">runs</em>
       </h2>
@@ -794,12 +873,12 @@
   </div>
 </section>
 
-<!-- ════════════════════════════════════════════════════════ 07 · FAQ ══ -->
+<!-- ════════════════════════════════════════════════════════ 08 · FAQ ══ -->
 <section class="section section--tint" id="faq">
   <div class="container">
 
     <div class="section__head">
-      <p class="section__eyebrow meta reveal">07 — FAQ</p>
+      <p class="section__eyebrow meta reveal">08 — FAQ</p>
       <h2 class="section__title display-l reveal" style="--d:1">
         Questions, <em class="serif">answered</em>
       </h2>
@@ -891,12 +970,12 @@
   </div>
 </section>
 
-<!-- ════════════════════════════════════════════════════ 08 · CONTACT ══ -->
+<!-- ════════════════════════════════════════════════════ 09 · CONTACT ══ -->
 <section class="section" id="contact">
   <div class="container">
 
     <div class="section__head">
-      <p class="section__eyebrow meta reveal">08 — Contact</p>
+      <p class="section__eyebrow meta reveal">09 — Contact</p>
       <h2 class="section__title display-l reveal" style="--d:1">
         Start a <em class="serif">project</em>
       </h2>
@@ -1063,7 +1142,7 @@
             <ul>
               <li><a href="#about">About</a></li>
               <li><a href="#services">Services</a></li>
-              <li><a href="#process">Process</a></li>
+              <li><a href="#features">Features</a></li>
               <li><a href="#faq">FAQ</a></li>
               <li><a href="#contact">Contact</a></li>
             </ul>
@@ -1133,6 +1212,6 @@
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/SplitText.min.js"></script>
 
-<script src="assets/js/main.js?v=142" type="module"></script>
+<script src="assets/js/main.js?v=146" type="module"></script>
 </body>
 </html>
