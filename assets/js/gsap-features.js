@@ -91,7 +91,7 @@ export function initFeatureDeck() {
 
   // Card one rests; the rest wait below the deck.
   cards.forEach((card, i) => {
-    gsap.set(card, { yPercent: i === 0 ? 0 : 110, scale: 1, zIndex: i + 1 });
+    gsap.set(card, { yPercent: i === 0 ? 0 : 110, scale: 1, zIndex: i + 1, filter: 'brightness(1)' });
   });
 
   const tl = gsap.timeline({
@@ -129,9 +129,12 @@ export function initFeatureDeck() {
         {
           scale: 1 - SCALE_STEP * depth,
           y: -LIFT_STEP * depth,
-          // Never fully faded: the brief asked for the pile to stay visible
-          // behind the active card.
-          opacity: Math.max(0.45, 1 - 0.18 * depth),
+          // Darkened, not faded. These cards are dark on a pale page, so
+          // dropping their opacity washes them out toward the paper and the
+          // pile gets LIGHTER the further back it goes - the opposite of
+          // depth. Brightness takes them down instead, and stops well short
+          // of black so the stack stays visible behind the active card.
+          filter: `brightness(${Math.max(0.52, 1 - 0.1 * depth).toFixed(3)})`,
           duration: 1,
         },
         step
