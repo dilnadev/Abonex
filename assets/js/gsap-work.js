@@ -19,7 +19,7 @@
  * readable projects rather than four blank gaps.
  */
 
-import { hiddenState, restState, inView, failsafe } from './gsap-entrance.js?v=131';
+import { hiddenState, restState, inView, failsafe } from './gsap-entrance.js?v=133';
 
 const GRID = '.work__grid';
 const ITEM = '.work__item';
