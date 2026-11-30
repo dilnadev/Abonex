@@ -339,7 +339,21 @@
      stranding its whitespace at the bottom. Placed explicitly rather than
      reordered in the DOM, so mobile still stacks headline → artwork →
      reasons on its own. */
-  .about__copy   { grid-column: 1 / 13; grid-row: 1; }
+  /* The intro is four paragraphs now rather than one. Left as a single 42ch
+     column across a 12-column row it reads as a thin strip with half the row
+     empty beside it, so the headline and the prose split the width the way
+     every other section head on this page already does. */
+  .about__copy {
+    grid-column: 1 / 13;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--space-8);
+    align-items: start;
+  }
+  .about__copy > .about__eyebrow { grid-column: 1 / -1; }
+  .about__copy > .about__title   { grid-column: 1 / 7; }
+  .about__copy > .about__body    { grid-column: 7 / 13; }
   .about__visual { grid-column: 1 / 6;  grid-row: 2; align-self: center; }
   .why__reasons  { grid-column: 7 / 13; grid-row: 2; }
 }
@@ -367,7 +381,27 @@
   text-wrap: balance;
 }
 
-.about__lead { margin-top: var(--space-5); max-width: 42ch; }
+/* Below the two-column break the body stacks under the headline, where the
+   42ch measure still applies; above it the column is already narrow enough
+   that capping the measure again would only make it thinner. */
+.about__body { margin-top: var(--space-5); max-width: 46ch; display: grid; gap: var(--space-4); }
+.about__lead { margin-top: 0; max-width: none; }
+
+@media (min-width: 1024px) {
+  .about__body { margin-top: 0; max-width: none; }
+}
+
+/* The closing line is the one sentence in the section that is an assertion
+   rather than an explanation, so it is set apart: heavier, in full ink
+   against the muted paragraphs above, with a rule to stop it reading as just
+   another paragraph that happens to be bold. */
+.about__closing {
+  margin-top: var(--space-2);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--hairline);
+  color: var(--type);
+  font-weight: 500;
+}
 
 .about__visual img {
   width: 100%;
