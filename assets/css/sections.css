@@ -1289,7 +1289,10 @@
      separate element - one fewer div for a 1px rule. A fourth `auto` column
      used to hold the social icons; it went with them. */
   .footer__top {
-    grid-template-columns: 1.35fr auto minmax(0, 1.25fr);
+    /* The link cell carries three lists now rather than two, so it takes a
+       larger share than the 1.25fr it had when it held Navigate and Services
+       alone. */
+    grid-template-columns: 1.05fr auto minmax(0, 1.75fr);
     gap: clamp(var(--space-8), 4vw, var(--space-16));
     align-items: start;
   }
@@ -1300,17 +1303,28 @@
   }
 }
 
-/* Two columns at every width, including the narrowest. Stacked, the two
-   short link lists pushed the copyright most of a screen further down for no
-   gain; side by side they read as one block. */
+/* Two columns at every width, including the narrowest. Stacked, the short
+   link lists pushed the copyright most of a screen further down for no gain;
+   side by side they read as one block. */
 .footer__links {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-6) var(--space-5);
 }
 
+/* Contact takes the whole row underneath the other two until there is room
+   for a third column. An email address and a formatted phone number do not
+   survive half of a 320px screen, and wrapping info@abonex.in across two
+   lines to save a row is a bad trade. */
+.footer__col--contact { grid-column: 1 / -1; }
+
 @media (min-width: 560px) {
   .footer__links { gap: var(--space-8); }
+}
+
+@media (min-width: 900px) {
+  .footer__links { grid-template-columns: repeat(3, auto); }
+  .footer__col--contact { grid-column: auto; }
 }
 
 .footer__brand { max-width: 34ch; }
@@ -1334,6 +1348,14 @@
   transition: color var(--dur-micro) var(--ease-out-quart);
 }
 .footer__col a:hover { color: var(--accent-on-ink); }
+
+/* The region is the one entry in that list that is not a link. It matches the
+   others so the column reads evenly, but takes no hover - nothing happens if
+   you click a place name, and suggesting otherwise is a small lie. */
+.footer__place {
+  color: var(--on-ink-muted);
+  font-size: var(--fs-sm);
+}
 
 .footer__bottom {
   margin-top: clamp(var(--space-12), 7vw, var(--space-24));
