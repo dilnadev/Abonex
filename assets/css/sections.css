@@ -882,6 +882,159 @@
 }
 .services__cursor.is-active { opacity: 1; }
 
+
+/* ========================================================== 04 · FEATURES
+   A deck of six cards that stack as the section is scrolled.
+
+   The layout is deliberately boring without JavaScript: a sticky column of
+   copy beside an ordinary list of cards. gsap-features.js takes the list,
+   lays the cards on top of each other and drives them from scroll. If it
+   never runs — no GSAP, reduced motion, an old browser — what is left is
+   six readable cards in document order, which is why none of them is hidden
+   here. */
+
+.features__layout { display: grid; gap: clamp(var(--space-8), 5vw, var(--space-12)); }
+
+@media (min-width: 1024px) {
+  .features__layout {
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--space-8);
+    align-items: start;
+  }
+  .features__intro { grid-column: 1 / 6; position: sticky; top: calc(var(--nav-h) + var(--space-10)); }
+  .features__deck  { grid-column: 7 / 13; }
+}
+
+/* ----------------------------------------------------------- progress */
+
+.features__progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-10);
+  color: var(--type-faint);
+}
+
+.features__progress-now { color: var(--accent); font-variant-numeric: tabular-nums; }
+.features__progress-all { font-variant-numeric: tabular-nums; }
+
+.features__progress-rule {
+  width: 56px;
+  height: 1px;
+  background: var(--hairline-strong);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Scaled from 0 to 1 by the deck, so the rule fills as the pile grows. */
+.features__progress-rule::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+}
+
+/* --------------------------------------------------------------- deck */
+
+.features__deck {
+  list-style: none;
+  display: grid;
+  gap: var(--space-5);
+}
+
+.feature-card {
+  position: relative;
+  padding: clamp(var(--space-6), 2.4vw, var(--space-8));
+  border-radius: var(--r-xl);
+  border: 1px solid var(--hairline);
+  background: var(--paper-raised, #fff);
+  box-shadow: var(--shadow-2);
+}
+
+.feature-card__glyph {
+  display: block;
+  width: 34px;
+  height: 34px;
+  color: var(--accent);
+  --glyph-accent: var(--accent-hi);
+}
+
+.feature-card__glyph svg { width: 100%; height: 100%; stroke-width: 2.1; }
+
+.feature-card__index {
+  display: block;
+  margin-top: var(--space-5);
+  color: var(--type-faint);
+}
+
+.feature-card__title {
+  margin-top: var(--space-2);
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  font-weight: 600;
+  letter-spacing: var(--ls-tight);
+  color: var(--type);
+}
+
+.feature-card__text {
+  margin-top: var(--space-3);
+  color: var(--type-muted);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  max-width: 46ch;
+}
+
+/* ------------------------------------------------- stacked (JS running)
+
+   Added by gsap-features.js only when it is actually going to drive the
+   deck. Everything that collapses the list into a pile lives behind this
+   class, so the fallback above is never touched by it. */
+
+.features__deck--stacked {
+  display: block;
+  position: relative;
+  /* Holds the pile open: the list is one card tall once they overlap, and
+     without a floor the section would collapse around it. */
+  min-height: var(--deck-h, 320px);
+  /* Cards waiting their turn sit below the deck. Without clipping they are
+     simply visible down there, and because each waiting card outranks the
+     one currently landing, they paint across its lower half. */
+  overflow: hidden;
+}
+
+.features__deck--stacked .feature-card {
+  position: absolute;
+  left: 0;
+  right: 0;
+  /* Room above the resting card for the pile to lift into. Absolute children
+     resolve against the padding box, so this cannot be padding on the deck. */
+  top: var(--lift-room, 70px);
+  /* Every card takes the tallest card's height, measured in JS. A card that
+     does not cover the one beneath it is not a stack. */
+  min-height: var(--card-h, auto);
+  /* GPU-friendly: the deck only ever writes transform and opacity. */
+  will-change: transform;
+}
+
+/* While pinned, centre the viewport on the deck rather than leaving the
+   content at the top of a full-height pin with a screen of space below it. */
+@media (min-width: 1024px) {
+  .features--stacked > .container {
+    min-height: calc(100vh - var(--nav-h));
+    display: flex;
+    align-items: center;
+  }
+  .features--stacked .features__layout { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* The deck never starts under reduced motion, but if the class were ever
+     applied the list must still read. */
+  .features__deck--stacked { display: grid; min-height: 0; }
+  .features__deck--stacked .feature-card { position: relative; inset: auto; transform: none !important; }
+}
+
 /* ============================================================== 04 · WORK */
 
 .work__grid { display: grid; gap: clamp(var(--space-10), 5vw, var(--space-20)); }

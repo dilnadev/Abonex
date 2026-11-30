@@ -73,11 +73,11 @@
   setTimeout(function () { document.documentElement.classList.remove('nav-intro'); }, 900);
 </script>
 
-<link rel="stylesheet" href="assets/css/tokens.css?v=155">
-<link rel="stylesheet" href="assets/css/base.css?v=155">
-<link rel="stylesheet" href="assets/css/layout.css?v=155">
-<link rel="stylesheet" href="assets/css/components.css?v=155">
-<link rel="stylesheet" href="assets/css/sections.css?v=155">
+<link rel="stylesheet" href="assets/css/tokens.css?v=159">
+<link rel="stylesheet" href="assets/css/base.css?v=159">
+<link rel="stylesheet" href="assets/css/layout.css?v=159">
+<link rel="stylesheet" href="assets/css/components.css?v=159">
+<link rel="stylesheet" href="assets/css/sections.css?v=159">
 
 <script type="application/ld+json">
 {
@@ -207,6 +207,44 @@
       <ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(60 24 24)"/>
       <ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(120 24 24)"/>
       <circle cx="24" cy="24" r="3.5" style="stroke:var(--glyph-accent)"/>
+    </symbol>
+    <!-- Feature deck glyphs. Same 48-box, two-tone contract as the service
+         set, so they inherit --glyph-accent and the CSS-owned stroke width. -->
+    <symbol id="f-talk" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Two bubbles overlapping: a conversation, not a broadcast. -->
+      <path d="M30 8H10a4 4 0 0 0-4 4v12a4 4 0 0 0 4 4h3v7l8-7h9a4 4 0 0 0 4-4V12a4 4 0 0 0-4-4Z"/>
+      <path d="M38 18h2a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-2v6l-7-6h-6" style="stroke:var(--glyph-accent)"/>
+    </symbol>
+    <symbol id="f-price" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <!-- An itemised note with a torn foot: the figures written down. -->
+      <path d="M10 5h28v38l-4.7-3.4L28.6 43l-4.6-3.4L19.4 43l-4.7-3.4L10 43Z"/>
+      <path d="M17 15h14M17 22h14" />
+      <path d="M17 29h8" style="stroke:var(--glyph-accent)"/>
+    </symbol>
+    <symbol id="f-palette" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <!-- A painter's palette: made for one hand, not stamped out. -->
+      <path d="M24 5C13.5 5 5 12.6 5 22c0 9.4 8.5 17 19 17 2.2 0 3.5-1.4 3.5-3 0-1.6-1.2-2.4-1.2-3.8 0-1.6 1.3-2.7 3-2.7H34c5.5 0 9-3.6 9-9C43 11.7 34.5 5 24 5Z"/>
+      <circle cx="15" cy="17" r="2.2" style="stroke:var(--glyph-accent)"/>
+      <circle cx="24" cy="13" r="2.2" style="stroke:var(--glyph-accent)"/>
+      <circle cx="33" cy="17" r="2.2" style="stroke:var(--glyph-accent)"/>
+    </symbol>
+    <symbol id="f-devices" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Desktop and handset sharing a baseline: the same site on both. -->
+      <rect x="4" y="9" width="27" height="20" rx="2.5"/>
+      <path d="M17.5 29v6M12 35h11"/>
+      <rect x="33" y="17" width="11" height="22" rx="2.5" style="stroke:var(--glyph-accent)"/>
+      <path d="M36.5 35.5h4" style="stroke:var(--glyph-accent)"/>
+    </symbol>
+    <symbol id="f-shield" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <!-- A shield with a tick: what you are handed is what was agreed. -->
+      <path d="M24 5 40 10v12c0 9.5-6.6 16.4-16 21-9.4-4.6-16-11.5-16-21V10Z"/>
+      <path d="M16.5 23.5 22 29l10-11" style="stroke:var(--glyph-accent)"/>
+    </symbol>
+    <symbol id="f-support" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <!-- A headset: somebody on the other end after launch. -->
+      <path d="M9 29v-5a15 15 0 0 1 30 0v5"/>
+      <path d="M9 26h3a2.5 2.5 0 0 1 2.5 2.5v6A2.5 2.5 0 0 1 12 37H9a3 3 0 0 1-3-3v-5a3 3 0 0 1 3-3ZM39 26h-3a2.5 2.5 0 0 0-2.5 2.5v6A2.5 2.5 0 0 0 36 37h3a3 3 0 0 0 3-3v-5a3 3 0 0 0-3-3Z"/>
+      <path d="M36 37v1.5a4.5 4.5 0 0 1-4.5 4.5H26" style="stroke:var(--glyph-accent)"/>
     </symbol>
   </defs>
 </svg>
@@ -519,82 +557,78 @@
 
 
 <!-- ═══════════════════════════════════════════════════════ 04 · FEATURES ══
-     Structure only. Every title and paragraph below is placeholder text and
-     is marked as such on the page, because inventing capability claims about
-     a business is how a site ends up promising something it cannot do.
+     A pinned card deck. The six cards sit in one grid cell on top of each
+     other; scrolling slides each one up from below and settles it on the
+     stack, with the ones underneath scaled back a little so the pile reads as
+     depth rather than as a single card changing its text.
 
-     Reuses the .reason / .why__reasons pattern from the About section rather
-     than inventing a layout: it is already a numbered list of short
-     title-plus-paragraph items, which is exactly the shape of this, and it is
-     already styled and already responsive.
-
-     Swap the six <li> blocks for real ones and delete the note above the
-     list. Fewer than six is fine - the grid does not care. -->
-<section class="section" id="features">
+     Everything here degrades to a plain list. The cards carry no inline
+     hiding, so a blocked CDN leaves six readable blocks in document order —
+     the stack is an enhancement on top of a list that already works. -->
+<section class="section features" id="features">
   <div class="container">
+    <div class="features__layout">
 
-    <div class="section__head">
-      <p class="section__eyebrow meta reveal">04 — Features</p>
-      <h2 class="section__title display-l reveal" style="--d:1">
-        What you <em class="serif">get</em>
-      </h2>
-      <p class="section__intro lead reveal" style="--d:2">
-        PLACEHOLDER — one or two lines introducing what makes working with
-        ABONEX different. Replace this before the site goes live.
-      </p>
+      <!-- Sticky on wide screens, static above the deck on narrow. -->
+      <div class="features__intro">
+        <p class="section__eyebrow meta reveal">04 — Features</p>
+        <h2 class="section__title display-l reveal" style="--d:1">
+          More Than a Website. A Partner You Can <em class="serif">Rely On.</em>
+        </h2>
+        <p class="section__intro lead reveal" style="--d:2">
+          We believe a successful website project starts with understanding your
+          business, setting clear expectations and delivering what we promise.
+        </p>
+
+        <!-- Written by JS once the deck is running. Hidden until then: a
+             counter stuck on 01 / 06 while nothing moves is worse than none. -->
+        <p class="features__progress meta" id="featuresProgress" hidden aria-hidden="true">
+          <span class="features__progress-now">01</span>
+          <span class="features__progress-rule"></span>
+          <span class="features__progress-all">06</span>
+        </p>
+      </div>
+
+      <ol class="features__deck" id="featuresDeck">
+        <li class="feature-card">
+          <span class="feature-card__glyph" aria-hidden="true"><svg><use href="#f-talk"></use></svg></span>
+          <span class="feature-card__index meta" aria-hidden="true">01</span>
+          <h3 class="feature-card__title">Direct Communication</h3>
+          <p class="feature-card__text">Work directly with the people designing and developing your website.</p>
+        </li>
+        <li class="feature-card">
+          <span class="feature-card__glyph" aria-hidden="true"><svg><use href="#f-price"></use></svg></span>
+          <span class="feature-card__index meta" aria-hidden="true">02</span>
+          <h3 class="feature-card__title">Clear Pricing</h3>
+          <p class="feature-card__text">Understand the scope, deliverables and costs before committing.</p>
+        </li>
+        <li class="feature-card">
+          <span class="feature-card__glyph" aria-hidden="true"><svg><use href="#f-palette"></use></svg></span>
+          <span class="feature-card__index meta" aria-hidden="true">03</span>
+          <h3 class="feature-card__title">Personalized Solutions</h3>
+          <p class="feature-card__text">A website built around your business, not a one-size-fits-all approach.</p>
+        </li>
+        <li class="feature-card">
+          <span class="feature-card__glyph" aria-hidden="true"><svg><use href="#f-devices"></use></svg></span>
+          <span class="feature-card__index meta" aria-hidden="true">04</span>
+          <h3 class="feature-card__title">Built for Every Device</h3>
+          <p class="feature-card__text">Give your customers a consistent experience across mobile, tablet and desktop.</p>
+        </li>
+        <li class="feature-card">
+          <span class="feature-card__glyph" aria-hidden="true"><svg><use href="#f-shield"></use></svg></span>
+          <span class="feature-card__index meta" aria-hidden="true">05</span>
+          <h3 class="feature-card__title">Ownership &amp; Transparency</h3>
+          <p class="feature-card__text">Know exactly what you receive at the end of your project.</p>
+        </li>
+        <li class="feature-card">
+          <span class="feature-card__glyph" aria-hidden="true"><svg><use href="#f-support"></use></svg></span>
+          <span class="feature-card__index meta" aria-hidden="true">06</span>
+          <h3 class="feature-card__title">Reliable Support</h3>
+          <p class="feature-card__text">Receive guidance during development and agreed support after launch.</p>
+        </li>
+      </ol>
+
     </div>
-
-    <div class="legal__note reveal" style="--d:3">
-      <p><strong>Placeholder section.</strong> The six items below are
-      examples of the shape this takes, not claims about ABONEX. Replace them
-      with the real list, then delete this note.</p>
-    </div>
-
-    <ol class="why__reasons">
-      <li class="reason reveal">
-        <span class="reason__num" aria-hidden="true">01</span>
-        <div>
-          <h3 class="reason__title">Feature one</h3>
-          <p class="reason__text">PLACEHOLDER — a sentence or two saying what this is and why it matters to the client, in the same plain voice as the rest of the site.</p>
-        </div>
-      </li>
-      <li class="reason reveal">
-        <span class="reason__num" aria-hidden="true">02</span>
-        <div>
-          <h3 class="reason__title">Feature two</h3>
-          <p class="reason__text">PLACEHOLDER — a sentence or two saying what this is and why it matters to the client.</p>
-        </div>
-      </li>
-      <li class="reason reveal">
-        <span class="reason__num" aria-hidden="true">03</span>
-        <div>
-          <h3 class="reason__title">Feature three</h3>
-          <p class="reason__text">PLACEHOLDER — a sentence or two saying what this is and why it matters to the client.</p>
-        </div>
-      </li>
-      <li class="reason reveal">
-        <span class="reason__num" aria-hidden="true">04</span>
-        <div>
-          <h3 class="reason__title">Feature four</h3>
-          <p class="reason__text">PLACEHOLDER — a sentence or two saying what this is and why it matters to the client.</p>
-        </div>
-      </li>
-      <li class="reason reveal">
-        <span class="reason__num" aria-hidden="true">05</span>
-        <div>
-          <h3 class="reason__title">Feature five</h3>
-          <p class="reason__text">PLACEHOLDER — a sentence or two saying what this is and why it matters to the client.</p>
-        </div>
-      </li>
-      <li class="reason reveal">
-        <span class="reason__num" aria-hidden="true">06</span>
-        <div>
-          <h3 class="reason__title">Feature six</h3>
-          <p class="reason__text">PLACEHOLDER — a sentence or two saying what this is and why it matters to the client.</p>
-        </div>
-      </li>
-    </ol>
-
   </div>
 </section>
 
@@ -1162,6 +1196,6 @@
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/SplitText.min.js"></script>
 
-<script src="assets/js/main.js?v=155" type="module"></script>
+<script src="assets/js/main.js?v=159" type="module"></script>
 </body>
 </html>

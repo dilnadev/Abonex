@@ -5,16 +5,17 @@
  * scroll handlers per module is the usual way these pages end up janky.
  */
 
-import { initReveal, initHeroLoad } from './reveal.js?v=155';
-import { initNav } from './nav.js?v=155';
-import { initProcess } from './process.js?v=155';
-import { initForm } from './form.js?v=155';
-import { initGsapMotion } from './gsap-motion.js?v=155';
-import { initHeroMotion } from './gsap-hero.js?v=155';
-import { initNavMotion } from './gsap-nav.js?v=155';
-import { initServicesMotion } from './gsap-services.js?v=155';
-import { initWorkMotion } from './gsap-work.js?v=155';
-import { initCtaWaves } from './gsap-cta.js?v=155';
+import { initReveal, initHeroLoad } from './reveal.js?v=159';
+import { initNav } from './nav.js?v=159';
+import { initProcess } from './process.js?v=159';
+import { initForm } from './form.js?v=159';
+import { initGsapMotion } from './gsap-motion.js?v=159';
+import { initHeroMotion } from './gsap-hero.js?v=159';
+import { initNavMotion } from './gsap-nav.js?v=159';
+import { initServicesMotion } from './gsap-services.js?v=159';
+import { initWorkMotion } from './gsap-work.js?v=159';
+import { initFeatureDeck } from './gsap-features.js?v=159';
+import { initCtaWaves } from './gsap-cta.js?v=159';
 
 /* ------------------------------------------------------------ scroll bar */
 
@@ -62,6 +63,9 @@ function boot() {
   initServicesMotion();
   // Same contract: the work grid carries no `.reveal` of its own.
   initWorkMotion();
+  // The feature deck collapses its own list before driving it, so it must
+  // not run twice and must not run at all under reduced motion.
+  initFeatureDeck();
   // The CTA wave field is inline SVG; this only sets it moving.
   initCtaWaves();
   const syncProcess = gsapHandled ? null : initProcess();
