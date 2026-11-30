@@ -427,6 +427,16 @@
   }
   .bento__card--feature { grid-column: span 2; grid-row: span 2; }
   .bento__card--wide    { grid-column: span 2; }
+
+  /* Six cards do not tile a four-column grid the way eight did. The feature
+     takes four cells and the wide two, which leaves the last row holding two
+     single cards in its left half and a hole in its right. The two closing
+     cards widen to take that row instead.
+
+     Scoped to the last two children rather than named classes, so the rule
+     follows the grid if a card is ever added or removed. Only above the
+     four-column break: at two columns six cards already tile exactly. */
+  .bento__card:nth-last-child(-n+2) { grid-column: span 2; }
 }
 
 .bento__card {
@@ -631,6 +641,33 @@
 }
 
 /* ---- the featured tile: sharp photo, copy on frosted glass ---- */
+
+/* The note that closes the services grid. Not a bento tile on purpose: a
+   seventh card in that grid would read as a seventh service, and this is the
+   opposite of a service - it is for the reader who could not pick one.
+
+   Row on wide screens, stack on narrow, and the text takes a measure rather
+   than running the full width of a four-column grid. */
+.services__aside {
+  margin-top: clamp(var(--space-8), 3vw, var(--space-12));
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--hairline);
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.services__aside-text {
+  max-width: 54ch;
+  color: var(--type-muted);
+}
+
+@media (min-width: 768px) {
+  .services__aside {
+    grid-template-columns: 1fr auto;
+    gap: var(--space-10);
+  }
+}
 
 .bento__card--feature {
   /* Lifted off the artwork's own near-black (its empty areas sample at

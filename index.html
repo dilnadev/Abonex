@@ -73,11 +73,11 @@
   setTimeout(function () { document.documentElement.classList.remove('nav-intro'); }, 900);
 </script>
 
-<link rel="stylesheet" href="assets/css/tokens.css?v=149">
-<link rel="stylesheet" href="assets/css/base.css?v=149">
-<link rel="stylesheet" href="assets/css/layout.css?v=149">
-<link rel="stylesheet" href="assets/css/components.css?v=149">
-<link rel="stylesheet" href="assets/css/sections.css?v=149">
+<link rel="stylesheet" href="assets/css/tokens.css?v=152">
+<link rel="stylesheet" href="assets/css/base.css?v=152">
+<link rel="stylesheet" href="assets/css/layout.css?v=152">
+<link rel="stylesheet" href="assets/css/components.css?v=152">
+<link rel="stylesheet" href="assets/css/sections.css?v=152">
 
 <script type="application/ld+json">
 {
@@ -171,27 +171,11 @@
       <rect x="18" y="26" width="12" height="7" rx="2" style="stroke:var(--glyph-accent)"/>
       <path d="M18 38h12"/>
     </symbol>
-    <symbol id="s-cms" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      <!-- A page with a text caret resting at the end of the copy: content
-           you edit yourself. A database cylinder described the plumbing. -->
-      <rect x="5" y="8" width="38" height="32" rx="3"/>
-      <path d="M5 16h38"/>
-      <path d="M12 24h14M12 31h18"/>
-      <path d="M30 20v15M27 20h6M27 35h6" style="stroke:var(--glyph-accent)"/>
-    </symbol>
     <symbol id="s-maintain" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
       <!-- A shield with a live pulse through it: monitoring and uptime,
            which is what the service actually is. A wrench implied breakage. -->
       <path d="M24 5 40 10v12c0 9.5-6.6 16.4-16 21-9.4-4.6-16-11.5-16-21V10Z"/>
       <path d="M14 23h5l3-5 4 10 2.5-5H34" style="stroke:var(--glyph-accent)"/>
-    </symbol>
-    <symbol id="s-responsive" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      <!-- Desktop and handset sharing one baseline, the phone in cyan: the
-           same layout, landing well on both. -->
-      <rect x="4" y="11" width="26" height="19" rx="2.5"/>
-      <path d="M17 30v5M13 35h8"/>
-      <rect x="33" y="17" width="11" height="18" rx="2.5" style="stroke:var(--glyph-accent)"/>
-      <path d="M36.5 31.5h4" style="stroke:var(--glyph-accent)"/>
     </symbol>
 
     <!-- Hero floating tiles: the same 48-box, two-tone contract as the
@@ -436,15 +420,15 @@
         What we <em class="serif">do</em>
       </h2>
       <p class="section__intro lead reveal" style="--d:2">
-        From your first website to your next digital transformation, we create
-        purposeful web experiences that strengthen your brand, engage your
-        audience and drive business growth.
+        Whether you’re starting from scratch or improving your existing online
+        presence, we provide the design, development and technical solutions
+        your business needs to move forward.
       </p>
     </div>
 
     <!-- No `.reveal` here: GSAP owns the per-card entrance, and leaving the
          grid un-hidden means a blocked CDN shows a complete section rather
-         than eight invisible tiles. -->
+         than six invisible tiles. -->
     <div class="bento" id="servicesGrid">
 
       <a class="bento__card bento__card--feature" href="#contact">
@@ -455,68 +439,73 @@
           <span class="bento__index meta">01</span>
           <h3 class="bento__title">Website Design &amp; Development</h3>
           <p class="bento__desc">
-            Build a powerful digital presence with visually compelling,
-            high-performing websites designed to engage users, build trust and
-            turn visitors into customers.
+            Establish a professional online presence with a website tailored to
+            your brand. We combine modern design, responsive layouts and reliable
+            development to help customers discover, understand and connect with
+            your business.
           </p>
         </div>
         <svg class="bento__arrow" aria-hidden="true"><use href="#i-arrow-ne"></use></svg>
       </a>
 
-      <a class="bento__card" href="#contact">
-        <span class="bento__index meta">02</span>
-        <span class="bento__glyph" aria-hidden="true"><svg><use href="#s-design"></use></svg></span>
-        <h3 class="bento__title">Custom Website Design</h3>
-        <p class="bento__desc">Stand out with a distinctive website tailored to your brand, business goals and audience. No generic templates, just purposeful design.</p>
-        <svg class="bento__arrow" aria-hidden="true"><use href="#i-arrow-ne"></use></svg>
-      </a>
-      <a class="bento__card" href="#contact">
-        <span class="bento__index meta">03</span>
-        <span class="bento__glyph" aria-hidden="true"><svg><use href="#s-redesign"></use></svg></span>
-        <h3 class="bento__title">Website Redesign</h3>
-        <p class="bento__desc">Transform your outdated website into a modern, intuitive digital experience that enhances usability, performance and brand credibility.</p>
-        <svg class="bento__arrow" aria-hidden="true"><use href="#i-arrow-ne"></use></svg>
-      </a>
       <a class="bento__card  bento__card--wide" href="#contact">
         <div class="bento__body">
-          <span class="bento__index meta">04</span>
+          <span class="bento__index meta">02</span>
           <span class="bento__glyph" aria-hidden="true"><svg><use href="#s-commerce"></use></svg></span>
-          <h3 class="bento__title">eCommerce Development</h3>
-          <p class="bento__desc">Turn browsers into buyers with seamless online shopping experiences, intuitive product discovery and secure, conversion-focused checkout journeys.</p>
+          <h3 class="bento__title">eCommerce Website Development</h3>
+          <p class="bento__desc">Take your products online with an intuitive shopping experience. We build online stores with organized product displays, user-friendly navigation and payment integration options based on your requirements.</p>
         </div>
         <img class="bento__art" src="assets/img/service-ecommerce.svg" alt=""
              width="360" height="230" loading="lazy" decoding="async">
         <svg class="bento__arrow" aria-hidden="true"><use href="#i-arrow-ne"></use></svg>
       </a>
+
       <a class="bento__card" href="#contact">
-        <span class="bento__index meta">05</span>
-        <span class="bento__glyph" aria-hidden="true"><svg><use href="#s-landing"></use></svg></span>
-        <h3 class="bento__title">Landing Page Development</h3>
-        <p class="bento__desc">Capture attention and drive action with strategically designed landing pages that turn clicks into meaningful conversions.</p>
-        <svg class="bento__arrow" aria-hidden="true"><use href="#i-arrow-ne"></use></svg>
-      </a>
-      <a class="bento__card" href="#contact">
-        <span class="bento__index meta">06</span>
-        <span class="bento__glyph" aria-hidden="true"><svg><use href="#s-cms"></use></svg></span>
-        <h3 class="bento__title">CMS Development</h3>
-        <p class="bento__desc">Take control of your digital content with flexible, intuitive content management systems that evolve with your business.</p>
-        <svg class="bento__arrow" aria-hidden="true"><use href="#i-arrow-ne"></use></svg>
-      </a>
-      <a class="bento__card" href="#contact">
-        <span class="bento__index meta">07</span>
-        <span class="bento__glyph" aria-hidden="true"><svg><use href="#s-maintain"></use></svg></span>
-        <h3 class="bento__title">Website Maintenance</h3>
-        <p class="bento__desc">Keep your website secure, updated and performing at its best with proactive monitoring, regular updates and reliable technical support.</p>
-        <svg class="bento__arrow" aria-hidden="true"><use href="#i-arrow-ne"></use></svg>
-      </a>
-      <a class="bento__card" href="#contact">
-        <span class="bento__index meta">08</span>
-        <span class="bento__glyph" aria-hidden="true"><svg><use href="#s-responsive"></use></svg></span>
-        <h3 class="bento__title">Responsive Web Design</h3>
-        <p class="bento__desc">Deliver a seamless browsing experience across every screen, with adaptive layouts that look beautiful and function effortlessly.</p>
+        <span class="bento__index meta">03</span>
+        <span class="bento__glyph" aria-hidden="true"><svg><use href="#s-redesign"></use></svg></span>
+        <h3 class="bento__title">Website Redesign</h3>
+        <p class="bento__desc">Give your outdated website a fresh start. We improve its appearance, usability, mobile experience and performance to better reflect your business and meet your customers’ expectations.</p>
         <svg class="bento__arrow" aria-hidden="true"><use href="#i-arrow-ne"></use></svg>
       </a>
 
+      <a class="bento__card" href="#contact">
+        <span class="bento__index meta">04</span>
+        <span class="bento__glyph" aria-hidden="true"><svg><use href="#s-landing"></use></svg></span>
+        <h3 class="bento__title">Landing Page Development</h3>
+        <p class="bento__desc">Make your marketing efforts more effective with focused landing pages that communicate your offer clearly and encourage visitors to take action, whether it’s an enquiry, booking or purchase.</p>
+        <svg class="bento__arrow" aria-hidden="true"><use href="#i-arrow-ne"></use></svg>
+      </a>
+
+      <a class="bento__card" href="#contact">
+        <span class="bento__index meta">05</span>
+        <span class="bento__glyph" aria-hidden="true"><svg><use href="#s-design"></use></svg></span>
+        <h3 class="bento__title">Custom Web Development</h3>
+        <p class="bento__desc">Bring your unique business requirements to life with flexible web solutions. Using modern technologies like React and Node.js, we develop functionality tailored to your project.</p>
+        <svg class="bento__arrow" aria-hidden="true"><use href="#i-arrow-ne"></use></svg>
+      </a>
+
+      <a class="bento__card" href="#contact">
+        <span class="bento__index meta">06</span>
+        <span class="bento__glyph" aria-hidden="true"><svg><use href="#s-maintain"></use></svg></span>
+        <h3 class="bento__title">Website Maintenance &amp; Support</h3>
+        <p class="bento__desc">Keep your online presence running smoothly with technical assistance, hosting setup, business email configuration and ongoing website maintenance options.</p>
+        <svg class="bento__arrow" aria-hidden="true"><use href="#i-arrow-ne"></use></svg>
+      </a>
+
+    </div>
+
+    <!-- Closes the section for anyone who read six cards and still is not
+         sure which one they need. Deliberately not a bento tile: a seventh
+         card would read as a seventh service. -->
+    <div class="services__aside reveal">
+      <p class="services__aside-text">
+        Not sure which solution is right for your business? Let’s discuss your
+        requirements and find the right approach together.
+      </p>
+      <a class="btn btn--primary" href="#contact">
+        Talk To Us
+        <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+      </a>
     </div>
 
   </div>
@@ -1167,6 +1156,6 @@
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/SplitText.min.js"></script>
 
-<script src="assets/js/main.js?v=149" type="module"></script>
+<script src="assets/js/main.js?v=152" type="module"></script>
 </body>
 </html>

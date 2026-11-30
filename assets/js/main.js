@@ -5,16 +5,16 @@
  * scroll handlers per module is the usual way these pages end up janky.
  */
 
-import { initReveal, initHeroLoad } from './reveal.js?v=149';
-import { initNav } from './nav.js?v=149';
-import { initProcess } from './process.js?v=149';
-import { initForm } from './form.js?v=149';
-import { initGsapMotion } from './gsap-motion.js?v=149';
-import { initHeroMotion } from './gsap-hero.js?v=149';
-import { initNavMotion } from './gsap-nav.js?v=149';
-import { initServicesMotion } from './gsap-services.js?v=149';
-import { initWorkMotion } from './gsap-work.js?v=149';
-import { initCtaWaves } from './gsap-cta.js?v=149';
+import { initReveal, initHeroLoad } from './reveal.js?v=152';
+import { initNav } from './nav.js?v=152';
+import { initProcess } from './process.js?v=152';
+import { initForm } from './form.js?v=152';
+import { initGsapMotion } from './gsap-motion.js?v=152';
+import { initHeroMotion } from './gsap-hero.js?v=152';
+import { initNavMotion } from './gsap-nav.js?v=152';
+import { initServicesMotion } from './gsap-services.js?v=152';
+import { initWorkMotion } from './gsap-work.js?v=152';
+import { initCtaWaves } from './gsap-cta.js?v=152';
 
 /* ------------------------------------------------------------ scroll bar */
 
