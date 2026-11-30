@@ -20,8 +20,8 @@
  * tiles.
  */
 
-import { createCursorLabel } from './services-cursor.js?v=152';
-import { EASE, hiddenState, restState, inView, failsafe } from './gsap-entrance.js?v=152';
+import { createCursorLabel } from './services-cursor.js?v=155';
+import { EASE, hiddenState, restState, inView, failsafe } from './gsap-entrance.js?v=155';
 
 const GRID = '#servicesGrid';
 const CARD = '.bento__card';
@@ -32,7 +32,8 @@ const CARD = '.bento__card';
  * Inner pieces in reading order. Each one cascades after its own card has
  * landed, so a tile fills itself in rather than arriving pre-assembled.
  */
-const CONTENT = ['.bento__index', '.bento__glyph', '.bento__title', '.bento__desc', '.bento__arrow'];
+const CONTENT = ['.bento__index', '.bento__glyph', '.bento__title', '.bento__desc',
+                 '.bento__tags', '.bento__arrow'];
 
 /** Artwork that settles out of a slight over-scale behind the copy. */
 const MEDIA = '.bento__media, .bento__art';

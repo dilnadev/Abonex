@@ -557,6 +557,33 @@
   max-width: 44ch;
 }
 
+/* The keyword line under each description. Separators are drawn by CSS
+   rather than typed into the markup, so a screen reader reads three phrases
+   instead of "Business websites middle dot Responsive design".
+
+   Faint and small: this is a scanning aid under the sentence that already
+   says it properly, and it should never compete with the title. */
+.bento__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  margin-top: var(--space-3);
+  color: var(--type-faint);
+  font-size: var(--fs-xs);
+  line-height: 1.6;
+}
+
+/* The separator trails the word it follows rather than leading the next
+   one. As a ::before it belonged to the following span and wrapped with
+   it, so a three-keyword line breaking in two started the second line
+   with a dot. */
+.bento__tags span:not(:last-child)::after {
+  content: "·";
+  margin-left: var(--space-3);
+}
+
+.bento__card--feature .bento__tags { color: #9FB2C7; }
+
 .bento__arrow {
   position: absolute;
   top: clamp(var(--space-5), 2vw, var(--space-7));
