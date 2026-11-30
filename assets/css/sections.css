@@ -339,23 +339,16 @@
      stranding its whitespace at the bottom. Placed explicitly rather than
      reordered in the DOM, so mobile still stacks headline → artwork →
      reasons on its own. */
-  /* The intro is four paragraphs now rather than one. Left as a single 42ch
-     column across a 12-column row it reads as a thin strip with half the row
-     empty beside it, so the headline and the prose split the width the way
-     every other section head on this page already does. */
-  .about__copy {
-    grid-column: 1 / 13;
-    grid-row: 1;
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    column-gap: var(--space-8);
-    align-items: start;
-  }
-  .about__copy > .about__eyebrow { grid-column: 1 / -1; }
-  .about__copy > .about__title   { grid-column: 1 / 7; }
-  .about__copy > .about__body    { grid-column: 7 / 13; }
-  .about__visual { grid-column: 1 / 6;  grid-row: 2; align-self: center; }
-  .why__reasons  { grid-column: 7 / 13; grid-row: 2; }
+  /* Artwork and copy side by side on one row. This was three blocks over two
+     rows while the five reasons lived here; with those gone, the old
+     arrangement left the whole right half of the second row empty under the
+     text. Image left, words right is the plainer shape and has no hole in it.
+
+     The copy is a straight stack again rather than its own nested split - in
+     a six-column cell, dividing it further would give two columns too narrow
+     to read. */
+  .about__copy   { grid-column: 7 / 13; grid-row: 1; }
+  .about__visual { grid-column: 1 / 6;  grid-row: 1; align-self: center; }
 }
 
 .about__eyebrow {
@@ -388,7 +381,7 @@
 .about__lead { margin-top: 0; max-width: none; }
 
 @media (min-width: 1024px) {
-  .about__body { margin-top: 0; max-width: none; }
+  .about__body { margin-top: var(--space-5); }
 }
 
 /* The closing line is the one sentence in the section that is an assertion
