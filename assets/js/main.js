@@ -5,17 +5,17 @@
  * scroll handlers per module is the usual way these pages end up janky.
  */
 
-import { initReveal, initHeroLoad } from './reveal.js?v=167';
-import { initNav } from './nav.js?v=167';
-import { initProcess } from './process.js?v=167';
-import { initForm } from './form.js?v=167';
-import { initGsapMotion } from './gsap-motion.js?v=167';
-import { initHeroMotion } from './gsap-hero.js?v=167';
-import { initNavMotion } from './gsap-nav.js?v=167';
-import { initServicesMotion } from './gsap-services.js?v=167';
-import { initWorkMotion } from './gsap-work.js?v=167';
-import { initFeatureDeck } from './gsap-features.js?v=167';
-import { initCtaWaves } from './gsap-cta.js?v=167';
+import { initReveal, initHeroLoad } from './reveal.js?v=173';
+import { initNav } from './nav.js?v=173';
+import { initProcess } from './process.js?v=173';
+import { initForm } from './form.js?v=173';
+import { initGsapMotion } from './gsap-motion.js?v=173';
+import { initHeroMotion } from './gsap-hero.js?v=173';
+import { initNavMotion } from './gsap-nav.js?v=173';
+import { initServicesMotion } from './gsap-services.js?v=173';
+import { initWorkMotion } from './gsap-work.js?v=173';
+import { initFeatureDeck } from './gsap-features.js?v=173';
+import { initCtaWaves } from './gsap-cta.js?v=173';
 
 /* ------------------------------------------------------------ scroll bar */
 

@@ -918,6 +918,18 @@
 
 .features__layout { display: grid; gap: clamp(var(--space-8), 5vw, var(--space-12)); }
 
+/* Mobile: tighter than the section default. The editorial heading and its
+   italic cyan accent are kept; only the scale and the gaps change, so the
+   column reads as one block rather than four widely spaced ones. */
+@media (max-width: 767px) {
+  .features__layout { gap: var(--space-6); }
+  .features .section__title { font-size: clamp(1.875rem, 8.2vw, 2.125rem); }
+  .features .section__intro { font-size: .9375rem; line-height: 1.6; margin-top: var(--space-4); }
+  .features__intro { display: grid; gap: var(--space-3); }
+  /* The brief's 24-32px between the indicator and the deck. */
+  .features__progress { margin-top: var(--space-6); margin-bottom: var(--space-2); }
+}
+
 @media (min-width: 1024px) {
   .features__layout {
     grid-template-columns: repeat(12, 1fr);
@@ -980,39 +992,45 @@
 /* The deck's palette is declared on the card rather than added to tokens.css.
    These are near-duplicates of brand tokens - #0B192C beside --ink #101d2b,
    #19ABC3 beside --accent-hi #1fb4cc - and promoting them would leave the
-   site carrying two almost-navies and two almost-cyans. Scoped here they
-   dress one component without splitting the palette. */
+   site carrying two almost-navies and two almost-cyans. */
 .feature-card {
   --fc-cyan: #19ABC3;
-  --fc-body: #E3EEF4;
+  --fc-body: #EAF4F8;
 
   position: relative;
   isolation: isolate;
 
   display: flex;
   flex-direction: column;
-  /* The brief's 320-380px, with the floor only applying where there is room
-     for it. A fixed 320px box on a 360px phone is mostly empty. */
-  min-height: clamp(260px, 26vw, 360px);
-  padding: clamp(var(--space-6), 2.6vw, 40px);
-  border-radius: 24px;
+  /* Mobile first: the brief's 280-320px. */
+  min-height: clamp(280px, 78vw, 320px);
+  padding: 24px;
+  border-radius: 20px;
 
-  background: linear-gradient(135deg, #0B192C 0%, #12536D 48%, #19ABC3 100%);
-  border: 1px solid rgba(255, 255, 255, .16);
-  /* Diffused and dark rather than cyan: a tinted shadow under six stacked
-     cards is where this tips into neon. */
-  box-shadow: 0 24px 60px -28px rgba(6, 20, 34, .7);
+  background: linear-gradient(135deg, #0B192C 0%, #12536D 40%, #19ABC3 100%);
+  border: 1px solid rgba(255, 255, 255, .18);
+  /* Diffused and tinted toward the card's own blue rather than black: a hard
+     black shadow under a bright gradient reads as grime beneath it. */
+  box-shadow: 0 18px 44px -26px rgba(10, 42, 62, .55);
 }
 
-/* Text scrim.
+@media (min-width: 768px) {
+  .feature-card {
+    min-height: clamp(300px, 26vw, 360px);
+    padding: clamp(28px, 2.6vw, 40px);
+    border-radius: 24px;
+  }
+}
 
-   The gradient is the one the brief asked for, and it is bright: white runs
-   17.7:1 at the navy corner but 2.7:1 at the cyan one, so type drifting into
-   the lower right would fail outright. This darkens only the side the words
-   live on and clears entirely by 72%, which leaves the cyan corner, the
-   number and the arcs at full strength. The alternative - pulling the cyan
-   back until text was safe everywhere - would have meant not delivering the
-   gradient that was asked for. */
+/* Text scrim, cut to the minimum that holds.
+
+   The brief asks to remove dark overlays AND to keep white text legible, and
+   on this gradient those pull apart: white runs 17.7:1 at the navy corner but
+   2.7:1 at the cyan one. This is roughly half the weight of the previous
+   version and clears by 78%, so the cyan two-thirds of the card is untouched
+   and the gradient reads as intended. The exact alphas were set by sampling
+   painted pixels under the last line of the longest description, not by eye -
+   see the note on .feature-card__text. */
 .feature-card::before {
   content: "";
   position: absolute;
@@ -1021,16 +1039,15 @@
   border-radius: inherit;
   pointer-events: none;
   background: linear-gradient(104deg,
-    rgba(7, 18, 32, .78) 0%,
-    rgba(7, 18, 32, .68) 40%,
-    rgba(7, 18, 32, .42) 62%,
-    rgba(7, 18, 32, .10) 80%,
-    rgba(7, 18, 32, 0) 92%);
+    rgba(7, 18, 32, .50) 0%,
+    rgba(7, 18, 32, .34) 42%,
+    rgba(7, 18, 32, .12) 64%,
+    rgba(7, 18, 32, 0) 78%);
 }
 
-/* Concentric arcs on the right. Masked so they fade in from the middle and
-   never cross the text, and kept at a low alpha - at a heavier weight these
-   stop reading as depth and start reading as a pattern. */
+/* Concentric arcs on the right, masked so they fade in from the middle and
+   never cross the text. Low alpha on purpose - heavier and they stop reading
+   as depth and start reading as a pattern. */
 .feature-card::after {
   content: "";
   position: absolute;
@@ -1043,48 +1060,61 @@
   pointer-events: none;
   background: repeating-radial-gradient(circle at 72% 50%,
     rgba(255, 255, 255, 0) 0 30px,
-    rgba(255, 255, 255, .10) 30px 31px);
+    rgba(255, 255, 255, .09) 30px 31px);
   -webkit-mask-image: linear-gradient(95deg, transparent 0%, #000 55%);
   mask-image: linear-gradient(95deg, transparent 0%, #000 55%);
 }
 
-/* The index, set large and faint in the corner. aria-hidden in the markup:
-   the cards are already in document order and a screen reader announcing
-   "zero one" before each title is noise. */
 .feature-card__num {
   position: absolute;
-  top: clamp(var(--space-4), 1.8vw, 28px);
-  right: clamp(var(--space-5), 2.2vw, 32px);
-  font-size: clamp(2.75rem, 4.4vw, 4rem);
+  top: 18px;
+  right: 22px;
+  font-size: clamp(2.5rem, 11vw, 3rem);
   font-weight: 600;
   line-height: 1;
   letter-spacing: var(--ls-tighter);
-  color: rgba(255, 255, 255, .16);
+  color: rgba(255, 255, 255, .17);
   font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
 
-/* The icon sits in a translucent chip rather than loose on the gradient,
-   which gives it a consistent ground to read against as the gradient moves
-   underneath it. */
+@media (min-width: 768px) {
+  .feature-card__num {
+    top: clamp(var(--space-4), 1.8vw, 28px);
+    right: clamp(var(--space-5), 2.2vw, 32px);
+    font-size: clamp(2.75rem, 4.4vw, 4rem);
+  }
+}
+
+/* A square chip, not an elongated one: the glyph sets its own aspect ratio
+   and the box follows it. */
 .feature-card__glyph {
   display: grid;
   place-items: center;
-  width: clamp(52px, 4.4vw, 62px);
-  aspect-ratio: 1;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, .10);
-  border: 1px solid rgba(255, 255, 255, .22);
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .24);
   color: #fff;
-  --glyph-accent: #9FE3F0;
+  --glyph-accent: #BCE9F3;
+}
+
+@media (min-width: 768px) {
+  .feature-card__glyph {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+  }
 }
 
 .feature-card__glyph svg { width: 54%; height: 54%; stroke-width: 2.1; }
 
 .feature-card__title {
   margin-top: auto;
-  padding-top: var(--space-6);
-  font-size: clamp(1.375rem, 2.1vw, 1.875rem);
+  padding-top: var(--space-5);
+  font-size: clamp(1.375rem, 5.6vw, 1.625rem);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: var(--ls-tight);
@@ -1092,16 +1122,35 @@
   text-wrap: balance;
 }
 
+@media (min-width: 768px) {
+  .feature-card__title {
+    padding-top: var(--space-6);
+    font-size: clamp(1.75rem, 2.1vw, 1.875rem);
+  }
+}
+
 .feature-card__text {
-  margin-top: var(--space-4);
+  margin-top: var(--space-3);
   color: var(--fc-body);
-  font-size: clamp(1rem, 1.15vw, 1.0625rem);
-  line-height: 1.65;
-  /* Holds the words off the bright corner, which is the other half of what
-     keeps them legible. Measured, not guessed: at 42ch the last line of the
-     longest description reached a painted background of rgb(22,137,162),
-     where this grey runs 3.5:1 and fails. */
-  max-width: 36ch;
+  font-size: clamp(.875rem, 3.8vw, .9375rem);
+  line-height: 1.6;
+  /* The other half of what keeps the words legible, and measured rather than
+     guessed: at 42ch the last line of the longest description sat on a
+     painted background of rgb(22,137,162), where this grey runs 3.5:1 and
+     fails. Narrowing the measure lets the scrim above stay light. */
+  max-width: 34ch;
+}
+
+@media (min-width: 768px) {
+  .feature-card__text {
+    margin-top: var(--space-4);
+    font-size: clamp(1rem, 1.15vw, 1.0625rem);
+    line-height: 1.65;
+    /* 36ch measured 4.38:1 once the card grew to 360px and pushed the text
+       lower into the gradient - under the 4.5 bar. Narrowing is the lever
+       that does not cost gradient visibility; darkening the scrim would. */
+    max-width: 32ch;
+  }
 }
 
 /* ------------------------------------------------- stacked (JS running)
@@ -1130,8 +1179,15 @@
      resolve against the padding box, so this cannot be padding on the deck. */
   top: var(--lift-room, 80px);
   /* Every card takes the tallest card's height, measured in JS. A card that
-     does not cover the one beneath it is not a stack. */
-  min-height: var(--card-h, auto);
+     does not cover the one beneath it is not a stack.
+
+     `height`, not `min-height`: this rule is two classes deep and outranks
+     the responsive min-height above it, so as min-height it won the cascade
+     and - while sizeDeck clears --card-h to take a natural measurement -
+     resolved to `auto`. The cards collapsed to their content, the measurement
+     captured that, and the 300-360px floor never applied. As height it sets
+     the size while min-height stays the floor underneath it. */
+  height: var(--card-h, auto);
   /* GPU-friendly: the deck only ever writes transform and opacity. */
   will-change: transform;
 }
