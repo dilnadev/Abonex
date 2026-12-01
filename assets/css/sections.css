@@ -1195,20 +1195,49 @@
 
 /* While pinned, centre the viewport on the deck rather than leaving the
    content at the top of a full-height pin with a screen of space below it. */
-@media (min-width: 1024px) {
-  .features--stacked > .container {
-    min-height: calc(100vh - var(--nav-h));
-    display: flex;
-    align-items: center;
-  }
-  .features--stacked .features__layout { width: 100%; }
+/* While pinned, the section is the whole screen for the length of the deck,
+   so it centres on the cards rather than sitting at the top with the slack
+   collecting underneath them - which on a phone was 112px of blank paper
+   below the last card, and more on a taller handset.
 
-  /* The container already reserves a screen while pinned, so the section's
-     own vertical padding is a second helping of the same space - it is what
-     made the pin run past one viewport and leave a dead band under the last
-     card before the next section arrived. */
-  .features--stacked { padding-block: 0; }
+   This used to be desktop-only. The padding goes for the same reason: the
+   container already reserves a screen here, and the section's own padding
+   was a second helping of the same space.
+
+   dvh after vh, not instead of it: on Android the toolbar collapses as the
+   page moves and vh keeps the taller measurement, so the reserved height
+   would no longer match the screen. Browsers without dvh keep the vh line. */
+.features--stacked > .container {
+  /* A full screen, with the nav's height taken as padding rather than
+     subtracted from the height. The section pins to the very top and the nav
+     sits over it, so reserving `100dvh - nav` and starting at y=0 left a
+     nav-height band of nothing at the bottom - the slack has to be inside
+     the box, not under it. */
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: var(--nav-h);
+  display: flex;
+  /* Start-aligned by default, centred only where there is room for it. On a
+     short screen - 568px tall and under - the heading and the deck together
+     are taller than the gap between the nav and the fold, and centring then
+     pushes the top of the heading off-screen with no way to reach it,
+     because the section is pinned. `safe center` is meant for exactly this
+     and did nothing here, so the condition is stated outright instead. */
+  align-items: flex-start;
 }
+
+@media (min-height: 620px) {
+  .features--stacked > .container { align-items: center; }
+}
+
+.features--stacked .features__layout { width: 100%; }
+/* The id selector is deliberate. The mobile rhythm rule earlier in this file
+   is keyed on #features, and an id outranks a class however late it appears,
+   so a plain .features--stacked reset lost and the section kept 40px of top
+   padding while pinned - which on a 568px screen was enough to push the deck
+   past the fold. */
+#features.features--stacked,
+.features--stacked { padding-block: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   /* The deck never starts under reduced motion, but if the class were ever

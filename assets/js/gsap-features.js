@@ -101,8 +101,14 @@ export function initFeatureDeck() {
 
   mm.add(
     {
-      isDesktop: '(min-width: 768px) and (prefers-reduced-motion: no-preference)',
-      isMobile: '(max-width: 767px) and (prefers-reduced-motion: no-preference)',
+      // The height condition is not cosmetic. Below roughly 620px the heading
+      // and the deck together are taller than the screen, and because the
+      // section pins, whatever falls past the fold cannot be scrolled to -
+      // the bottom of the active card is simply cut off. Under that, no deck:
+      // the markup is already a readable list of six cards, which is the
+      // better answer than a stack with its last line missing.
+      isDesktop: '(min-width: 768px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)',
+      isMobile: '(max-width: 767px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)',
     },
     (ctx) => {
       const cfg = ctx.conditions.isDesktop ? SETTINGS.desktop : SETTINGS.mobile;
