@@ -893,6 +893,29 @@
    six readable cards in document order, which is why none of them is hidden
    here. */
 
+/* An extremely faint cyan wash behind the deck, sized and placed to sit under
+   the cards rather than to be seen on its own. On paper this reads as the
+   page lifting slightly, not as a glow. */
+.features { position: relative; overflow: hidden; }
+
+.features::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: -6%;
+  top: 50%;
+  translate: 0 -50%;
+  width: min(900px, 62vw);
+  aspect-ratio: 1;
+  pointer-events: none;
+  background: radial-gradient(circle,
+    rgba(25, 171, 195, .09) 0%,
+    rgba(25, 171, 195, .035) 45%,
+    rgba(25, 171, 195, 0) 70%);
+}
+
+.features > .container { position: relative; z-index: 1; }
+
 .features__layout { display: grid; gap: clamp(var(--space-8), 5vw, var(--space-12)); }
 
 @media (min-width: 1024px) {
@@ -910,17 +933,27 @@
 .features__progress {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-4);
   margin-top: var(--space-10);
-  color: var(--type-faint);
+  color: var(--type-muted);
+  font-size: var(--fs-sm);
 }
 
-.features__progress-now { color: var(--accent); font-variant-numeric: tabular-nums; }
+/* The live number carries the weight - at the faint meta size it was easy to
+   miss entirely, which defeats the point of a position indicator. */
+.features__progress-now {
+  color: var(--accent);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
 .features__progress-all { font-variant-numeric: tabular-nums; }
 
 .features__progress-rule {
-  width: 56px;
-  height: 1px;
+  width: 88px;
+  height: 3px;
+  border-radius: 2px;
   background: var(--hairline-strong);
   position: relative;
   overflow: hidden;
@@ -944,85 +977,131 @@
   gap: var(--space-5);
 }
 
-/* The deck's palette is specified per card rather than added to tokens.css.
-   These four are near-duplicates of brand tokens - #0B192C beside --ink
-   #101d2b, #19ABC3 beside --accent-hi #1fb4cc - and promoting them to global
-   tokens would leave the site with two almost-navies and two almost-cyans.
-   Scoped here they dress one component without splitting the palette.
-
-   Measured against both ends of the gradient: white 17.7:1 / 11.6:1, the body
-   grey 11.5:1 / 7.6:1, cyan 6.4:1 / 4.2:1. The gradient runs navy at the top
-   so the cyan index sits on the 6.4:1 end rather than the 4.2:1 one. */
+/* The deck's palette is declared on the card rather than added to tokens.css.
+   These are near-duplicates of brand tokens - #0B192C beside --ink #101d2b,
+   #19ABC3 beside --accent-hi #1fb4cc - and promoting them would leave the
+   site carrying two almost-navies and two almost-cyans. Scoped here they
+   dress one component without splitting the palette. */
 .feature-card {
-  --fc-navy: #0B192C;
-  --fc-teal: #153D50;
   --fc-cyan: #19ABC3;
-  --fc-body: #C4D3DF;
+  --fc-body: #E3EEF4;
 
   position: relative;
-  /* Keeps the corner glow inside the radius, and keeps its negative z-index
-     inside this card rather than falling behind the section. */
-  overflow: hidden;
   isolation: isolate;
 
-  padding: clamp(var(--space-6), 2.4vw, var(--space-8));
+  display: flex;
+  flex-direction: column;
+  /* The brief's 320-380px, with the floor only applying where there is room
+     for it. A fixed 320px box on a 360px phone is mostly empty. */
+  min-height: clamp(260px, 26vw, 360px);
+  padding: clamp(var(--space-6), 2.6vw, 40px);
   border-radius: 24px;
-  background: linear-gradient(160deg, var(--fc-navy) 0%, var(--fc-teal) 100%);
-  border: 1px solid rgba(25, 171, 195, .18);
-  /* Cast dark rather than coloured. A cyan drop shadow on six stacked cards
-     is where this tips into neon. */
-  box-shadow: 0 18px 40px -22px rgba(4, 12, 22, .75);
+
+  background: linear-gradient(135deg, #0B192C 0%, #12536D 48%, #19ABC3 100%);
+  border: 1px solid rgba(255, 255, 255, .16);
+  /* Diffused and dark rather than cyan: a tinted shadow under six stacked
+     cards is where this tips into neon. */
+  box-shadow: 0 24px 60px -28px rgba(6, 20, 34, .7);
 }
 
-/* The corner glow. Wide and weak on purpose - at a tighter radius or a higher
-   alpha it stops reading as depth and starts reading as a light source. */
+/* Text scrim.
+
+   The gradient is the one the brief asked for, and it is bright: white runs
+   17.7:1 at the navy corner but 2.7:1 at the cyan one, so type drifting into
+   the lower right would fail outright. This darkens only the side the words
+   live on and clears entirely by 72%, which leaves the cyan corner, the
+   number and the arcs at full strength. The alternative - pulling the cyan
+   back until text was safe everywhere - would have meant not delivering the
+   gradient that was asked for. */
+.feature-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(104deg,
+    rgba(7, 18, 32, .78) 0%,
+    rgba(7, 18, 32, .68) 40%,
+    rgba(7, 18, 32, .42) 62%,
+    rgba(7, 18, 32, .10) 80%,
+    rgba(7, 18, 32, 0) 92%);
+}
+
+/* Concentric arcs on the right. Masked so they fade in from the middle and
+   never cross the text, and kept at a low alpha - at a heavier weight these
+   stop reading as depth and start reading as a pattern. */
 .feature-card::after {
   content: "";
   position: absolute;
   z-index: -1;
-  right: -18%;
-  bottom: -26%;
-  width: 68%;
+  right: -14%;
+  top: 50%;
+  translate: 0 -50%;
+  width: 62%;
   aspect-ratio: 1;
   pointer-events: none;
-  background: radial-gradient(circle,
-    rgba(25, 171, 195, .20) 0%,
-    rgba(25, 171, 195, .07) 45%,
-    rgba(25, 171, 195, 0) 72%);
+  background: repeating-radial-gradient(circle at 72% 50%,
+    rgba(255, 255, 255, 0) 0 30px,
+    rgba(255, 255, 255, .10) 30px 31px);
+  -webkit-mask-image: linear-gradient(95deg, transparent 0%, #000 55%);
+  mask-image: linear-gradient(95deg, transparent 0%, #000 55%);
 }
 
+/* The index, set large and faint in the corner. aria-hidden in the markup:
+   the cards are already in document order and a screen reader announcing
+   "zero one" before each title is noise. */
+.feature-card__num {
+  position: absolute;
+  top: clamp(var(--space-4), 1.8vw, 28px);
+  right: clamp(var(--space-5), 2.2vw, 32px);
+  font-size: clamp(2.75rem, 4.4vw, 4rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: var(--ls-tighter);
+  color: rgba(255, 255, 255, .16);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+/* The icon sits in a translucent chip rather than loose on the gradient,
+   which gives it a consistent ground to read against as the gradient moves
+   underneath it. */
 .feature-card__glyph {
-  display: block;
-  width: 34px;
-  height: 34px;
-  color: var(--fc-cyan);
-  /* Both tones cyan: the two-tone split that works on paper turns the accent
-     stroke invisible against this ground. */
-  --glyph-accent: #7FD4E4;
+  display: grid;
+  place-items: center;
+  width: clamp(52px, 4.4vw, 62px);
+  aspect-ratio: 1;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .10);
+  border: 1px solid rgba(255, 255, 255, .22);
+  color: #fff;
+  --glyph-accent: #9FE3F0;
 }
 
-.feature-card__glyph svg { width: 100%; height: 100%; stroke-width: 2.1; }
-
-.feature-card__index {
-  display: block;
-  margin-top: var(--space-5);
-  color: var(--fc-cyan);
-}
+.feature-card__glyph svg { width: 54%; height: 54%; stroke-width: 2.1; }
 
 .feature-card__title {
-  margin-top: var(--space-2);
-  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  margin-top: auto;
+  padding-top: var(--space-6);
+  font-size: clamp(1.375rem, 2.1vw, 1.875rem);
   font-weight: 600;
+  line-height: 1.2;
   letter-spacing: var(--ls-tight);
   color: #fff;
+  text-wrap: balance;
 }
 
 .feature-card__text {
-  margin-top: var(--space-3);
+  margin-top: var(--space-4);
   color: var(--fc-body);
-  font-size: var(--fs-sm);
-  line-height: 1.6;
-  max-width: 46ch;
+  font-size: clamp(1rem, 1.15vw, 1.0625rem);
+  line-height: 1.65;
+  /* Holds the words off the bright corner, which is the other half of what
+     keeps them legible. Measured, not guessed: at 42ch the last line of the
+     longest description reached a painted background of rgb(22,137,162),
+     where this grey runs 3.5:1 and fails. */
+  max-width: 36ch;
 }
 
 /* ------------------------------------------------- stacked (JS running)
@@ -1037,10 +1116,10 @@
   /* Holds the pile open: the list is one card tall once they overlap, and
      without a floor the section would collapse around it. */
   min-height: var(--deck-h, 320px);
-  /* Cards waiting their turn sit below the deck. Without clipping they are
-     simply visible down there, and because each waiting card outranks the
-     one currently landing, they paint across its lower half. */
-  overflow: hidden;
+  /* No clipping. The previous build parked each waiting card a full card
+     below the deck and cut it off at the boundary, which is what made an
+     incoming card look sliced across its bottom edge. Cards now wait
+     invisible and rise a short distance, so there is nothing to clip. */
 }
 
 .features__deck--stacked .feature-card {
@@ -1049,7 +1128,7 @@
   right: 0;
   /* Room above the resting card for the pile to lift into. Absolute children
      resolve against the padding box, so this cannot be padding on the deck. */
-  top: var(--lift-room, 70px);
+  top: var(--lift-room, 80px);
   /* Every card takes the tallest card's height, measured in JS. A card that
      does not cover the one beneath it is not a stack. */
   min-height: var(--card-h, auto);
@@ -1066,6 +1145,12 @@
     align-items: center;
   }
   .features--stacked .features__layout { width: 100%; }
+
+  /* The container already reserves a screen while pinned, so the section's
+     own vertical padding is a second helping of the same space - it is what
+     made the pin run past one viewport and leave a dead band under the last
+     card before the next section arrived. */
+  .features--stacked { padding-block: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

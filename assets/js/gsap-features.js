@@ -28,17 +28,26 @@ const DECK = '#featuresDeck';
 const CARD = '.feature-card';
 const PROGRESS = '#featuresProgress';
 
-/* How far each card is scaled back per card resting on top of it, and how far
-   it lifts. Small on purpose: the brief asked for depth, and a deck that
-   shrinks hard looks like it is falling away rather than stacking. */
-const SCALE_STEP = 0.04;
-const LIFT_STEP = 14;
-/* Viewport heights of scrolling spent per card. Shorter on a phone: five
-   steps at the desktop rate is nearly three screens of scrolling to get past
-   one section, which on a small screen reads as the page having stuck. */
-const PER_CARD = 0.55;
-const PER_CARD_NARROW = 0.38;
+/* Stack geometry. The offset is what stays visible of each resting card, and
+   the scale step is deliberately small - the brief asked for 0.96 to 0.98
+   across the whole pile, which is barely a nudge per card and is exactly why
+   it reads as a deck rather than as cards falling away. */
+const STACK_OFFSET = 14;
+const SCALE_FLOOR = 0.96;
+
+/* How far an incoming card travels. Short on purpose: the old build started
+   each card a full card-height below the deck, which needed clipping to hide
+   it, and clipping is what sliced the incoming card across its bottom edge.
+   It now fades up from just below its resting place, so nothing is ever cut. */
+const RISE = 64;
+
+/* Scroll spent per card, split between the move and a hold. The hold is what
+   gives someone time to actually read a card before the next one covers it. */
+const PER_CARD = 0.54;
+const PER_CARD_NARROW = 0.46;
 const perCard = () => (window.innerWidth < 1024 ? PER_CARD_NARROW : PER_CARD);
+const MOVE = 1;
+const HOLD = 0.55;
 
 /**
  * The deck needs a fixed height to hold itself open: once the cards overlap,
@@ -46,20 +55,13 @@ const perCard = () => (window.innerWidth < 1024 ? PER_CARD_NARROW : PER_CARD);
  * rather than assumed, because the copy is not the same length in each.
  */
 function sizeDeck(deck, cards) {
-  // Measure with any forced height removed, or every refresh would re-measure
-  // its own previous answer and the deck would creep taller.
   deck.style.removeProperty('--card-h');
   const tallest = cards.reduce((h, c) => Math.max(h, c.offsetHeight), 0);
 
-  // Every card is given the tallest card's height. Without this a short card
+  // Every card takes the tallest card's height. Without this a short card
   // landing on a taller one leaves the lower card's text sticking out below
-  // it, and the pile reads as a mess rather than as a deck - cards only look
-  // stacked if the one on top actually covers the one underneath.
-  // Headroom for the pile to rise into. The deepest card lifts by one step
-  // per card above it, and the deck is tall enough to hold that plus one
-  // card - so a lifted card stays inside the clip and a waiting one, parked
-  // a full card-height below its rest position, falls outside it.
-  const lift = LIFT_STEP * (cards.length - 1);
+  // it, and the pile reads as a mess rather than as a deck.
+  const lift = STACK_OFFSET * (cards.length - 1);
   deck.style.setProperty('--card-h', `${Math.ceil(tallest)}px`);
   deck.style.setProperty('--lift-room', `${lift}px`);
   deck.style.setProperty('--deck-h', `${Math.ceil(tallest + lift)}px`);
@@ -89,9 +91,15 @@ export function initFeatureDeck() {
   sizeDeck(deck, cards);
   if (progress) progress.hidden = false;
 
-  // Card one rests; the rest wait below the deck.
+  const bits = (card) =>
+    ['.feature-card__glyph', '.feature-card__title', '.feature-card__text']
+      .map((sel) => card.querySelector(sel))
+      .filter(Boolean);
+
+  // Card one rests; the rest wait in place, invisible, a short way below.
   cards.forEach((card, i) => {
-    gsap.set(card, { yPercent: i === 0 ? 0 : 110, scale: 1, zIndex: i + 1, filter: 'brightness(1)' });
+    gsap.set(card, { y: i === 0 ? 0 : RISE, autoAlpha: i === 0 ? 1 : 0, scale: 1, zIndex: i + 1 });
+    if (i !== 0) gsap.set(bits(card), { autoAlpha: 0, y: 12 });
   });
 
   const tl = gsap.timeline({
@@ -101,45 +109,58 @@ export function initFeatureDeck() {
       start: 'top top',
       end: () => `+=${window.innerHeight * perCard() * (cards.length - 1)}`,
       pin: true,
-      // Without this the pinned section jumps a pixel as the spacer is
-      // inserted; it also keeps the nav's own sticky behaviour intact.
       pinSpacing: true,
       anticipatePin: 1,
       scrub: 1,
       invalidateOnRefresh: true,
       onUpdate: (self) => {
         if (!progress) return;
-        const n = Math.min(cards.length, 1 + Math.round(self.progress * (cards.length - 1)));
+        const n = Math.min(cards.length, 1 + Math.floor(self.progress * cards.length * 0.999));
         if (now) now.textContent = String(n).padStart(2, '0');
         if (rule) rule.style.setProperty('--p', self.progress.toFixed(3));
       },
     },
   });
 
-  // One step per card after the first. Each step brings a card up and pushes
-  // everything already resting one notch further back.
+  // One step per card after the first: the card rises and fades in, the pile
+  // underneath settles back a notch, then everything holds while it is read.
   cards.slice(1).forEach((card, i) => {
-    const step = i;
-    tl.to(card, { yPercent: 0, duration: 1 }, step);
+    const at = i * (MOVE + HOLD);
 
+    // Opacity resolves in the first third of the travel, not across all of
+    // it. A card held at half alpha for its whole rise lets the card beneath
+    // read straight through it, and two sets of type on top of each other
+    // looks like a double exposure rather than a card arriving.
+    tl.to(card, { y: 0, duration: MOVE, ease: 'power2.out' }, at);
+    tl.to(card, { autoAlpha: 1, duration: MOVE * 0.34, ease: 'power1.out' }, at);
+
+    // Icon, then title, then text - a short cascade inside the card so it
+    // assembles rather than appearing all at once.
+    bits(card).forEach((el, k) => {
+      tl.to(el, { autoAlpha: 1, y: 0, duration: MOVE * 0.7, ease: 'power2.out' }, at + 0.18 + k * 0.1);
+    });
+
+    // Everything already resting drops one notch further back. Scale is
+    // clamped so the deepest card never goes below the brief's floor,
+    // however many cards there are.
     cards.slice(0, i + 1).forEach((under, j) => {
       const depth = i + 1 - j;
+      const step = (1 - SCALE_FLOOR) / Math.max(1, cards.length - 1);
       tl.to(
         under,
         {
-          scale: 1 - SCALE_STEP * depth,
-          y: -LIFT_STEP * depth,
-          // Darkened, not faded. These cards are dark on a pale page, so
-          // dropping their opacity washes them out toward the paper and the
-          // pile gets LIGHTER the further back it goes - the opposite of
-          // depth. Brightness takes them down instead, and stops well short
-          // of black so the stack stays visible behind the active card.
-          filter: `brightness(${Math.max(0.52, 1 - 0.1 * depth).toFixed(3)})`,
-          duration: 1,
+          scale: Math.max(SCALE_FLOOR, 1 - step * depth),
+          y: -STACK_OFFSET * depth,
+          duration: MOVE,
+          ease: 'power2.out',
         },
-        step
+        at
       );
     });
+
+    // The hold. Nothing moves; it exists so the card stays put long enough
+    // to be read before the next one covers it.
+    if (HOLD) tl.to({}, { duration: HOLD }, at + MOVE);
   });
 
   // A resize changes both the card heights and the scroll distance per card.
