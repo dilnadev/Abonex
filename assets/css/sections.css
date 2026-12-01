@@ -1089,6 +1089,11 @@
 
 .feature-card__text {
   margin-top: var(--space-3);
+  /* Lifts the title and this paragraph off the bottom edge. The title above
+     carries margin-top:auto, so the free space in the card collects above it
+     and anything added here raises the pair together rather than just
+     padding the card out. */
+  margin-bottom: var(--space-3);
   color: var(--fc-body);
   font-size: clamp(.875rem, 3.8vw, .9375rem);
   line-height: 1.6;
@@ -1102,6 +1107,7 @@
 @media (min-width: 768px) {
   .feature-card__text {
     margin-top: var(--space-4);
+    margin-bottom: var(--space-5);
     font-size: clamp(1rem, 1.15vw, 1.0625rem);
     line-height: 1.65;
     /* 36ch measured 4.38:1 once the card grew to 360px and pushed the text
