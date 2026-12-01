@@ -933,6 +933,24 @@
 
 .features__layout { display: grid; gap: clamp(var(--space-8), 5vw, var(--space-12)); }
 
+/* Every other section heading sits in .section__head, which is a grid and
+   supplies the gap between eyebrow, title and lead. This column is a
+   different wrapper, so without the same rule its three children had nothing
+   between them at all and the lead ran straight into the headline. Same gap,
+   so the two read identically. */
+.features__intro {
+  display: grid;
+  gap: var(--space-6);
+  align-content: start;
+}
+
+/* .section__title and .section__intro are placed into columns 1/8 and 8/13
+   by layout.css, and those rules are not scoped to .section__head - they
+   match wherever the classes appear. This column is one track wide, so once
+   it became a grid both children were placed into the same cell and sat on
+   top of each other. They span the single track instead. */
+.features__intro > * { grid-column: 1 / -1; }
+
 /* Mobile: tighter than the section default. The editorial heading and its
    italic cyan accent are kept; only the scale and the gaps change, so the
    column reads as one block rather than four widely spaced ones. */
@@ -941,7 +959,6 @@
      section head on the page uses - scaling them here made this one section
      read in a different voice from the rest of the site. */
   .features__layout { gap: var(--space-6); }
-  .features__intro { display: grid; gap: var(--space-3); }
 }
 
 @media (min-width: 1024px) {
