@@ -15,8 +15,10 @@
    still separates them from what follows, and every other seam on the page
    keeps the rhythm it already had. */
 @media (max-width: 767px) {
-  #services,
-  #features { padding-top: clamp(var(--space-10), 5.5vh, var(--space-12)); }
+  /* Features sets its own top padding further down this file; this is
+     Services only now, or the two rules would trade places depending on
+     which came last. */
+  #services { padding-top: clamp(var(--space-10), 5.5vh, var(--space-12)); }
 }
 
 /* ============================================================== 01 · HERO */
@@ -1172,6 +1174,15 @@
      invisible and rise a short distance, so there is nothing to clip. */
 }
 
+/* The deck reserves headroom above the resting card for the pile to lift
+   into, so the first card sits that far below the top of its column. Pulling
+   the deck up by the same amount puts the card back level with the heading on
+   desktop, and leaves the heading-to-card distance on a phone equal to the
+   layout gap rather than the gap plus the headroom.
+
+   Only while stacked: the fallback list has no headroom to compensate for. */
+.features__deck--stacked { margin-top: calc(-1 * var(--lift-room, 0px)); }
+
 .features__deck--stacked .feature-card {
   position: absolute;
   left: 0;
@@ -1195,49 +1206,38 @@
 
 /* While pinned, centre the viewport on the deck rather than leaving the
    content at the top of a full-height pin with a screen of space below it. */
-/* While pinned, the section is the whole screen for the length of the deck,
-   so it centres on the cards rather than sitting at the top with the slack
-   collecting underneath them - which on a phone was 112px of blank paper
-   below the last card, and more on a taller handset.
+/* Spacing while pinned.
 
-   This used to be desktop-only. The padding goes for the same reason: the
-   container already reserves a screen here, and the section's own padding
-   was a second helping of the same space.
+   An earlier build gave this a 100dvh container with its content centred, to
+   stop the slack pooling under the last card. It worked while pinned and was
+   wrong on the way in: half a screen of nothing sat above the heading, and at
+   1440 the eyebrow entered 77% of the way down the viewport.
 
-   dvh after vh, not instead of it: on Android the toolbar collapses as the
-   page moves and vh keeps the taller measurement, so the reserved height
-   would no longer match the screen. Browsers without dvh keep the vh line. */
-.features--stacked > .container {
-  /* A full screen, with the nav's height taken as padding rather than
-     subtracted from the height. The section pins to the very top and the nav
-     sits over it, so reserving `100dvh - nav` and starting at y=0 left a
-     nav-height band of nothing at the bottom - the slack has to be inside
-     the box, not under it. */
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding-top: var(--nav-h);
-  display: flex;
-  /* Start-aligned by default, centred only where there is room for it. On a
-     short screen - 568px tall and under - the heading and the deck together
-     are taller than the gap between the nav and the fold, and centring then
-     pushes the top of the heading off-screen with no way to reach it,
-     because the section is pinned. `safe center` is meant for exactly this
-     and did nothing here, so the condition is stated outright instead. */
-  align-items: flex-start;
-}
-
-@media (min-height: 620px) {
-  .features--stacked > .container { align-items: center; }
-}
-
+   The height is gone. The section is as tall as its content plus the padding
+   below, and the balance while pinned comes from the trigger starting at
+   `center center` instead - the section settles mid-screen with the slack
+   split above and below, rather than being stretched to fill. */
 .features--stacked .features__layout { width: 100%; }
-/* The id selector is deliberate. The mobile rhythm rule earlier in this file
-   is keyed on #features, and an id outranks a class however late it appears,
-   so a plain .features--stacked reset lost and the section kept 40px of top
-   padding while pinned - which on a 568px screen was enough to push the deck
-   past the fold. */
-#features.features--stacked,
-.features--stacked { padding-block: 0; }
+
+#features { padding-top: 100px; }
+
+@media (max-width: 1023px) { #features { padding-top: 72px; } }
+@media (max-width: 767px)  { #features { padding-top: 48px; } }
+
+/* While pinned the section is the only thing on screen for the length of the
+   deck, so it has to be a screen tall - at its natural height the next
+   section would not have arrived yet and the space under it would be bare
+   page. Its own bottom padding goes for the same reason: the screen height
+   already provides that room, and keeping both stacks two helpings of it.
+
+   svh, not vh: on Android the toolbar collapses as the page moves, and vh
+   keeps the taller measurement, so the section would stand a toolbar's
+   height past the fold. */
+.features--stacked {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-bottom: 0;
+}
 
 @media (prefers-reduced-motion: reduce) {
   /* The deck never starts under reduced motion, but if the class were ever
