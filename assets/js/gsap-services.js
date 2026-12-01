@@ -20,8 +20,8 @@
  * tiles.
  */
 
-import { createCursorLabel } from './services-cursor.js?v=177';
-import { EASE, hiddenState, restState, inView, failsafe } from './gsap-entrance.js?v=177';
+import { createCursorLabel } from './services-cursor.js?v=179';
+import { EASE, hiddenState, restState, inView, failsafe } from './gsap-entrance.js?v=179';
 
 const GRID = '#servicesGrid';
 const CARD = '.bento__card';

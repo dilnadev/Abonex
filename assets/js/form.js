@@ -43,10 +43,13 @@ const RULES = {
       ? 'Please enter a valid phone number'
       : '';
   },
-  business: (v) => (v.trim().length < 2 ? 'Please enter your business name' : ''),
-  message: (v) =>
-    v.trim().length < 10 ? 'Please add a little more detail (at least 10 characters)' : '',
 };
+
+/* Business name and the message are not in RULES, and that is what makes them
+   optional: validated() walks RULES, so a field without a rule is never
+   checked and never blocks a send. Their labels carry no asterisk and their
+   inputs no `required` either - the three have to agree, or the form rejects
+   something it never said was needed. */
 
 export function initForm() {
   const form = document.getElementById('contactForm');
@@ -202,10 +205,14 @@ export function initForm() {
         `Name: ${data.name}`,
         `Email: ${data.email}`,
         `Phone: ${data.phone}`,
-        `Business: ${data.business}`,
+        // Optional now, so an empty one must not leave a labelled blank
+        // line in the message.
+        data.business ? `Business: ${data.business}` : '',
         '',
         data.message,
-      ].join('\n');
+      ]
+        .filter((line, k, all) => line !== '' || all[k - 1] !== '')
+        .join('\n');
 
       window.location.href =
         `mailto:${FALLBACK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
