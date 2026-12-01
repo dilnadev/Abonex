@@ -32,7 +32,6 @@
 const SECTION = '.features';
 const DECK = '#featuresDeck';
 const CARD = '.feature-card';
-const PROGRESS = '#featuresProgress';
 
 const BITS = ['.feature-card__glyph', '.feature-card__title', '.feature-card__text'];
 /* Everything that gets hidden once a card is covered. The corner number is
@@ -95,9 +94,6 @@ export function initFeatureDeck() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
   if (!gsap || !ScrollTrigger || !gsap.matchMedia) return false;
 
-  const progress = document.querySelector(PROGRESS);
-  const now = progress && progress.querySelector('.features__progress-now');
-  const rule = progress && progress.querySelector('.features__progress-rule');
   const bits = (card) => BITS.map((sel) => card.querySelector(sel)).filter(Boolean);
   const content = (card) => CONTENT.map((sel) => card.querySelector(sel)).filter(Boolean);
 
@@ -114,7 +110,6 @@ export function initFeatureDeck() {
       deck.classList.add('features__deck--stacked');
       section.classList.add('features--stacked');
       sizeDeck(deck, cards, cfg.offset, cfg.depth);
-      if (progress) progress.hidden = false;
 
       cards.forEach((card, i) => {
         gsap.set(card, {
@@ -141,12 +136,6 @@ export function initFeatureDeck() {
           anticipatePin: 1,
           scrub: 1,
           invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            if (!progress) return;
-            const n = Math.min(cards.length, 1 + Math.floor(self.progress * cards.length * 0.999));
-            if (now) now.textContent = String(n).padStart(2, '0');
-            if (rule) rule.style.setProperty('--p', self.progress.toFixed(3));
-          },
         },
       });
 
@@ -221,7 +210,6 @@ export function initFeatureDeck() {
         deck.classList.remove('features__deck--stacked');
         section.classList.remove('features--stacked');
         ['--card-h', '--lift-room', '--deck-h'].forEach((v) => deck.style.removeProperty(v));
-        if (progress) progress.hidden = true;
         gsap.set(cards, { clearProps: 'all' });
         cards.forEach((card) => gsap.set(bits(card), { clearProps: 'all' }));
       };

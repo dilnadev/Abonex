@@ -922,12 +922,11 @@
    italic cyan accent are kept; only the scale and the gaps change, so the
    column reads as one block rather than four widely spaced ones. */
 @media (max-width: 767px) {
+  /* Spacing only. The heading and the lead keep the sizes every other
+     section head on the page uses - scaling them here made this one section
+     read in a different voice from the rest of the site. */
   .features__layout { gap: var(--space-6); }
-  .features .section__title { font-size: clamp(1.875rem, 8.2vw, 2.125rem); }
-  .features .section__intro { font-size: .9375rem; line-height: 1.6; margin-top: var(--space-4); }
   .features__intro { display: grid; gap: var(--space-3); }
-  /* The brief's 24-32px between the indicator and the deck. */
-  .features__progress { margin-top: var(--space-6); margin-bottom: var(--space-2); }
 }
 
 @media (min-width: 1024px) {
@@ -938,47 +937,6 @@
   }
   .features__intro { grid-column: 1 / 6; position: sticky; top: calc(var(--nav-h) + var(--space-10)); }
   .features__deck  { grid-column: 7 / 13; }
-}
-
-/* ----------------------------------------------------------- progress */
-
-.features__progress {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  margin-top: var(--space-10);
-  color: var(--type-muted);
-  font-size: var(--fs-sm);
-}
-
-/* The live number carries the weight - at the faint meta size it was easy to
-   miss entirely, which defeats the point of a position indicator. */
-.features__progress-now {
-  color: var(--accent);
-  font-size: var(--fs-body);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.features__progress-all { font-variant-numeric: tabular-nums; }
-
-.features__progress-rule {
-  width: 88px;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--hairline-strong);
-  position: relative;
-  overflow: hidden;
-}
-
-/* Scaled from 0 to 1 by the deck, so the rule fills as the pile grows. */
-.features__progress-rule::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--accent);
-  transform: scaleX(var(--p, 0));
-  transform-origin: left;
 }
 
 /* --------------------------------------------------------------- deck */
