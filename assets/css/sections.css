@@ -4,6 +4,21 @@
    06 Process · 07 FAQ · 08 Contact · Footer
    ========================================================================== */
 
+/* ------------------------------------------------- mobile section rhythm
+
+   Services and Features open with a lot of air on a phone. --section-y is
+   101px at 390px wide, and a section seam stacks two of them - the previous
+   section's bottom padding plus the next one's top - so the painted gap above
+   each of these runs past 200px, about a quarter of the screen.
+
+   Only the top side is reduced, and only on these two: the bottom padding
+   still separates them from what follows, and every other seam on the page
+   keeps the rhythm it already had. */
+@media (max-width: 767px) {
+  #services,
+  #features { padding-top: clamp(var(--space-10), 5.5vh, var(--space-12)); }
+}
+
 /* ============================================================== 01 · HERO */
 
 .hero {
