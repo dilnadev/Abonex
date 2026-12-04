@@ -383,17 +383,41 @@
 
 .about { display: grid; gap: clamp(var(--space-8), 5vw, var(--space-16)); }
 
+/* Compacting the section.
+
+   Its own padding ran the full --section-y at both ends, and the stat row
+   below sat on a clamp that reached 80px. With a landscape image the row is
+   much shorter than it was, and that spacing was tuned for the taller one.
+
+   Scoped to #about rather than the class, because the generic mobile rhythm
+   rule earlier in this file is keyed on #services and #features by id - a
+   class here would lose to anything similar added later. */
+#about { padding-block: clamp(var(--space-10), 5vw, 56px); }
+
+/* The brief's 30px between the copy row and the figures beneath it. The row
+   carries its own top hairline and the numbers sit under it, so nothing more
+   is needed above them. */
+#about .stats { margin-top: 30px; }
+
+
 @media (min-width: 1024px) {
   .about {
     grid-template-columns: repeat(12, 1fr);
-    column-gap: clamp(var(--space-8), 4vw, var(--space-16));
+    /* 32px rather than up to 64. The copy took a column from the artwork,
+       and at the old gap that left the figure 498px wide - which at 3:2 is
+       332px tall, under the range asked for. The gap is the cheapest place
+       to find the difference back. */
+    column-gap: var(--space-8);
     align-items: center;
   }
   /* Copy left, artwork right. Centred against each other rather than
      top-aligned: the image is square and the copy is taller, so aligning
      their tops leaves the image stranded against the first paragraph. */
-  .about__copy  { grid-column: 1 / 7; }
-  .about__media { grid-column: 7 / 13; }
+  /* Seven columns to the copy, five to the artwork. They were equal halves
+     while the image was square and as tall as the text beside it; landscape
+     at 3:2 it no longer needs the width, and the prose reads better with it. */
+  .about__copy  { grid-column: 1 / 8; }
+  .about__media { grid-column: 8 / 13; }
 }
 
 /* ------------------------------------------------------------- artwork */
@@ -405,27 +429,60 @@
   isolation: isolate;
 }
 
-/* The wash behind the image. Wider than the image and well short of full
-   strength: it should read as the page lifting behind the artwork, not as a
-   light source pointed at it. */
+/* The cyan panel sits behind the artwork, offset down and right.
+
+   The offset is made with padding on this box rather than a negative inset
+   on the panel. The media column ends flush with the container's right edge,
+   so a panel hanging past the figure would hang past the page and scroll the
+   whole document sideways - which is exactly what the previous wash did. The
+   padding reserves the room inside the column instead, and the panel fills
+   it. */
+.about__media {
+  padding: 0 var(--panel-offset, 20px) var(--panel-offset, 20px) 0;
+  /* The cap lives here, not on the figure. Capping the figure and centring
+     it left this box wider than the artwork on a tablet, and the panel fills
+     this box - so it showed 73px past the image on one side and nothing on
+     another. Sized together, the offset is the offset at every width. */
+  width: min(100%, calc(570px + var(--panel-offset, 20px)));
+  margin-inline: auto;
+}
+
 .about__media::before {
   content: "";
   position: absolute;
   z-index: -1;
-  /* Bleeds left and vertically only. The media column ends flush with the
-     container's right edge, so a negative right inset here pushes the wash
-     past the page and the whole document scrolls sideways. */
-  inset: -12% 0 -14% -10%;
+  /* Starts one offset down and in from the top left, so it is hidden behind
+     the figure there, and runs to this box's edges - which is one offset
+     past the figure on the right and below. */
+  inset: var(--panel-offset, 20px) 0 0 var(--panel-offset, 20px);
+  border-radius: 26px;
   pointer-events: none;
-  background: radial-gradient(circle at 60% 45%,
-    rgba(25, 171, 195, .22) 0%,
-    rgba(25, 171, 195, .09) 42%,
+  background: linear-gradient(135deg, #D5F4F8 0%, #7DD5E3 52%, #19ABC3 100%);
+}
+
+/* The glow, behind the panel. Wide and weak - the panel is the cyan the eye
+   should land on, and a strong halo around it turns the pair into neon. */
+.about__media::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: -6% -4% -8% -4%;
+  pointer-events: none;
+  background: radial-gradient(circle at 58% 55%,
+    rgba(25, 171, 195, .26) 0%,
+    rgba(25, 171, 195, .10) 45%,
     rgba(25, 171, 195, 0) 72%);
 }
+
+@media (max-width: 1023px) { .about__media { --panel-offset: 10px; } }
 
 .about__visual {
   position: relative;
   overflow: hidden;
+  /* Landscape, cropped from the square original. The width cap is on the
+     media box above, which carries the panel with it. */
+  aspect-ratio: 3 / 2;
+  width: 100%;
   border-radius: 22px;
   border: 1px solid rgba(25, 171, 195, .28);
   box-shadow:
@@ -436,7 +493,7 @@
 .about__visual img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
   object-fit: cover;
   transition: transform 600ms var(--ease-out-quart);
 }
@@ -1787,15 +1844,22 @@
    border - it sits directly on the paper. Capped, because at full column
    width it starts competing with the form it is meant to sit beside. */
 .contact__visual {
-  margin-top: var(--space-10);
+  margin-bottom: var(--space-8);
   width: min(100%, 420px);
 }
 
 .contact__visual img { display: block; width: 100%; height: auto; }
 
-/* Stacked, the aside sits directly above the form and the artwork would be
-   a screen of decoration between someone and the thing they came to use. */
-@media (max-width: 1023px) { .contact__visual { display: none; } }
+/* Shown at every width. Stacked it sits between the heading and the contact
+   details rather than between the reader and the form, which is what made
+   hiding it the right call while it lived at the foot of this column. */
+@media (max-width: 1023px) {
+  .contact__visual {
+    width: min(100%, 320px);
+    margin-inline: auto;
+    margin-bottom: var(--space-6);
+  }
+}
 
 .channels { border-top: 1px solid var(--hairline-strong); margin-bottom: var(--space-10); }
 

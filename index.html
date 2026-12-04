@@ -73,11 +73,11 @@
   setTimeout(function () { document.documentElement.classList.remove('nav-intro'); }, 900);
 </script>
 
-<link rel="stylesheet" href="assets/css/tokens.css?v=217">
-<link rel="stylesheet" href="assets/css/base.css?v=217">
-<link rel="stylesheet" href="assets/css/layout.css?v=217">
-<link rel="stylesheet" href="assets/css/components.css?v=217">
-<link rel="stylesheet" href="assets/css/sections.css?v=217">
+<link rel="stylesheet" href="assets/css/tokens.css?v=227">
+<link rel="stylesheet" href="assets/css/base.css?v=227">
+<link rel="stylesheet" href="assets/css/layout.css?v=227">
+<link rel="stylesheet" href="assets/css/components.css?v=227">
+<link rel="stylesheet" href="assets/css/sections.css?v=227">
 
 <script type="application/ld+json">
 {
@@ -1006,6 +1006,15 @@
     <div class="contact__layout">
 
       <aside class="contact__aside reveal">
+        <!-- Opens this column, under the heading, rather than sitting at its
+             foot. Transparent artwork, so no frame or plate - the panels sit
+             on the paper. Decorative: the heading and the form already say
+             what this section is. -->
+        <figure class="contact__visual" aria-hidden="true">
+          <img src="assets/img/about-visual.webp" alt=""
+               width="1280" height="1229" loading="lazy" decoding="async">
+        </figure>
+
         <div class="channels">
           <a class="channel" href="mailto:info@abonex.in">
             <span class="meta">Email</span>
@@ -1017,14 +1026,6 @@
           </a>
         </div>
 
-        <!-- Fills the foot of this column, which carried two contact lines
-             and a screen of nothing beneath them. Transparent artwork, so no
-             frame or plate - the panels sit on the paper. Decorative: the
-             heading and the form already say what this section is. -->
-        <figure class="contact__visual" aria-hidden="true">
-          <img src="assets/img/about-visual.webp" alt=""
-               width="1280" height="1229" loading="lazy" decoding="async">
-        </figure>
 
       </aside>
 
@@ -1238,6 +1239,6 @@
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/SplitText.min.js"></script>
 
-<script src="assets/js/main.js?v=217" type="module"></script>
+<script src="assets/js/main.js?v=227" type="module"></script>
 </body>
 </html>

@@ -43,6 +43,8 @@ function scrollToHash(hash) {
   // that assigning location.hash would cause.
   if (location.hash !== hash) history.pushState(null, '', hash);
 
+
+
   /* The second half of the Android problem, and a different fault from the
      first: the URL bar collapses as the page moves, the viewport grows, and
      every vh-sized section below grows with it. The target slides down after

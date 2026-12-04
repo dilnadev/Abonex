@@ -20,6 +20,48 @@
  * chips are simply on the page.
  */
 
+/**
+ * Apply an entrance to whatever is still below the fold, and watch it with an
+ * IntersectionObserver rather than a ScrollTrigger.
+ *
+ * ScrollTrigger decides from scroll position, so a jump that teleports past a
+ * trigger never crosses its start and a `once` entrance simply never runs -
+ * tapping About in the mobile menu left the artwork and both chips at opacity
+ * 0 permanently. An observer reports visibility however it changed, including
+ * an instant jump, so there is no path that leaves content hidden. Refreshing
+ * ScrollTrigger after the jump was tried first and is worse: it re-renders
+ * the from values of any fromTo bound to a trigger, which hid more than it
+ * revealed.
+ *
+ * GSAP still runs the animation; only the thing that decides when has
+ * changed.
+ *
+ * Elements already on screen are left exactly as they are, so the worst a
+ * missed observer could do is show something without animating it.
+ */
+function enter(gsap, targets, from, to) {
+  const list = (Array.isArray(targets) ? targets : [targets]).filter(Boolean);
+  if (!list.length) return () => {};
+
+  const below = list.filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.85);
+  if (!below.length) return () => {};
+
+  gsap.set(below, from);
+
+  const io = new IntersectionObserver(
+    (entries, obs) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      gsap.to(below, to);
+      obs.disconnect();
+    },
+    // Matches the 'top 85%' these used to fire at.
+    { rootMargin: '0px 0px -15% 0px' }
+  );
+
+  below.forEach((el) => io.observe(el));
+  return () => io.disconnect();
+}
+
 const SECTION = '#about';
 const FIGURE = '.about__visual';
 const CHIP = '.about__chip';
@@ -51,74 +93,55 @@ export function initAboutMotion() {
     },
     (ctx) => {
       const { isDesktop } = ctx.conditions;
+      const stops = [];
 
       /* ------------------------------------------------------- artwork */
 
       if (figure) {
         if (isDesktop) {
-          gsap.fromTo(
-            figure,
-            { clipPath: 'inset(0 100% 0 0)' },
-            {
-              clipPath: 'inset(0 0% 0 0)',
-              duration: 1.1,
-              ease: 'power3.out',
-              scrollTrigger: { trigger: figure, start: 'top 85%', once: true },
-              // Left behind, a clip-path keeps its own stacking context and
-              // the chips that overlap the figure would be clipped by it.
-              clearProps: 'clipPath',
-            }
+          // The wipe is a clip-path, not a width: animating width would
+          // relayout the grid every frame and drag the copy with it. Only
+          // worth hiding for if the figure is still below the fold.
+          stops.push(
+            enter(
+              gsap,
+              figure,
+              { clipPath: 'inset(0 100% 0 0)' },
+              {
+                clipPath: 'inset(0 0% 0 0)',
+                duration: 1.1,
+                ease: 'power3.out',
+                // Left in place, a clip-path keeps its own stacking context
+                // and would clip the chips that overlap the figure.
+                clearProps: 'clipPath',
+              }
+            )
           );
         } else {
           // A wipe on a phone reads as the image loading in rather than as a
           // reveal, so narrow screens get the same fade-up as everything else.
-          gsap.fromTo(
-            figure,
-            { opacity: 0, y: 24 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.8,
-              ease: 'power3.out',
-              scrollTrigger: { trigger: figure, start: 'top 85%', once: true },
-            }
+          stops.push(
+            enter(gsap, figure, { opacity: 0, y: 24 },
+              { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' })
           );
         }
       }
 
       /* ---------------------------------------------------------- copy */
 
-      if (copy.length) {
-        gsap.fromTo(
-          copy,
-          { opacity: 0, y: 24 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            ease: 'power3.out',
-            stagger: 0.1,
-            scrollTrigger: { trigger: section, start: 'top 80%', once: true },
-          }
-        );
-      }
+      stops.push(
+        enter(gsap, copy, { opacity: 0, y: 24 },
+          { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.1 })
+      );
 
       /* --------------------------------------------------------- chips */
 
-      const drifts = chips.map((chip, i) => {
-        gsap.fromTo(
-          chip,
-          { opacity: 0, scale: 0.94 },
-          {
-            opacity: 1,
-            scale: 1,
-            duration: 0.7,
-            ease: 'power3.out',
-            delay: 0.45 + i * 0.12,
-            scrollTrigger: { trigger: figure || section, start: 'top 85%', once: true },
-          }
-        );
+      stops.push(
+        enter(gsap, chips, { opacity: 0, scale: 0.94 },
+          { opacity: 1, scale: 1, duration: 0.7, ease: 'power3.out', stagger: 0.12, delay: 0.45 })
+      );
 
+      const drifts = chips.map((chip, i) => {
         // Opposite phase, so the pair never rise and fall together - two
         // cards moving in lockstep read as the whole image breathing.
         return gsap.to(chip, {
@@ -141,6 +164,7 @@ export function initAboutMotion() {
 
       return () => {
         gate.kill();
+        stops.forEach((stop) => stop());
         drifts.forEach((t) => t.kill());
         gsap.set([...chips, ...copy, figure].filter(Boolean), { clearProps: 'all' });
       };
