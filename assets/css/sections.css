@@ -394,6 +394,12 @@
    class here would lose to anything similar added later. */
 #about { padding-block: clamp(var(--space-10), 5vw, 56px); }
 
+/* --container is 2100px. A bento of cards can use that; a column of prose
+   beside one picture cannot, and past about 1500px the row was just getting
+   emptier. Capped on the container, not on .about, so the stat rule below
+   keeps the same left and right edges as the copy above it. */
+#about .container { max-width: 1500px; }
+
 /* The brief's 30px between the copy row and the figures beneath it. The row
    carries its own top hairline and the numbers sit under it, so nothing more
    is needed above them. */
@@ -402,22 +408,29 @@
 
 @media (min-width: 1024px) {
   .about {
-    grid-template-columns: repeat(12, 1fr);
-    /* 32px rather than up to 64. The copy took a column from the artwork,
-       and at the old gap that left the figure 498px wide - which at 3:2 is
-       332px tall, under the range asked for. The gap is the cheapest place
-       to find the difference back. */
-    column-gap: var(--space-8);
+    /* Not a 12-column split. .about__body is capped at a 46ch measure, so a
+       fractional track can only strand the difference as empty floor between
+       the text and the artwork - and since the container grew with the
+       viewport, so did the gap: 299px of it at 1440, 525px at 1861. Sizing
+       the first track to the measure the copy actually uses means there is
+       no difference left to strand, and the artwork takes the rest.
+
+       46ch matches .about__body exactly. Both resolve against the same
+       inherited font-size, so the track is the measure - change one and
+       change the other. */
+    grid-template-columns: minmax(0, 46ch) minmax(0, 1fr);
+    column-gap: clamp(var(--space-8), 4vw, 72px);
+    /* Centred against each other rather than top-aligned: the copy is a
+       little taller than the artwork, and aligning their tops leaves the
+       image stranded against the first paragraph. */
     align-items: center;
   }
-  /* Copy left, artwork right. Centred against each other rather than
-     top-aligned: the image is square and the copy is taller, so aligning
-     their tops leaves the image stranded against the first paragraph. */
-  /* Seven columns to the copy, five to the artwork. They were equal halves
-     while the image was square and as tall as the text beside it; landscape
-     at 3:2 it no longer needs the width, and the prose reads better with it. */
-  .about__copy  { grid-column: 1 / 8; }
-  .about__media { grid-column: 8 / 13; }
+  .about__copy  { grid-column: 1; }
+  .about__media { grid-column: 2; }
+  /* Fills the track now. At 570 it capped well inside it and then centred on
+     margin-inline, which added its own slack on the left - a second gap on
+     top of the one above. */
+  .about__media { --media-max: 1100px; }
 }
 
 /* ------------------------------------------------------------- artwork */
@@ -444,7 +457,7 @@
      it left this box wider than the artwork on a tablet, and the panel fills
      this box - so it showed 73px past the image on one side and nothing on
      another. Sized together, the offset is the offset at every width. */
-  width: min(100%, calc(570px + var(--panel-offset, 20px)));
+  width: min(100%, calc(var(--media-max, 570px) + var(--panel-offset, 20px)));
   margin-inline: auto;
 }
 
