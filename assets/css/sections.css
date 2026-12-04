@@ -395,10 +395,17 @@
 #about { padding-block: clamp(var(--space-10), 5vw, 56px); }
 
 /* --container is 2100px. A bento of cards can use that; a column of prose
-   beside one picture cannot, and past about 1500px the row was just getting
-   emptier. Capped on the container, not on .about, so the stat rule below
-   keeps the same left and right edges as the copy above it. */
-#about .container { max-width: 1500px; }
+   beside one picture cannot, and past this the row was just getting emptier.
+
+   1300 is picked from the measure, not the other way round: halved, it puts
+   each column between 50ch and 64ch across the desktop range, which is the
+   span a line of this type stays readable over. Widen it and the copy has to
+   either run past 64ch or strand the difference as a gap - both of which
+   this section has already been through.
+
+   Capped on the container, not on .about, so the stat rule below keeps the
+   same left and right edges as the copy above it. */
+#about .container { max-width: 1300px; }
 
 /* The brief's 30px between the copy row and the figures beneath it. The row
    carries its own top hairline and the numbers sit under it, so nothing more
@@ -415,10 +422,13 @@
        the first track to the measure the copy actually uses means there is
        no difference left to strand, and the artwork takes the rest.
 
-       46ch matches .about__body exactly. Both resolve against the same
-       inherited font-size, so the track is the measure - change one and
-       change the other. */
-    grid-template-columns: minmax(0, 46ch) minmax(0, 1fr);
+       Equal halves rather than a measure and a remainder. Pinning the copy
+       to its measure and giving the artwork everything left over swapped one
+       imbalance for another: the figure came out 79% wider than the prose at
+       1307 and 109% wider at 1440, which reads as an image with a caption.
+       Halves hold the two at parity at every width, and the container cap
+       above is what keeps each half on a readable measure. */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: clamp(var(--space-8), 4vw, 72px);
     /* Centred against each other rather than top-aligned: the copy is a
        little taller than the artwork, and aligning their tops leaves the
@@ -554,6 +564,11 @@
 
 @media (min-width: 1024px) {
   .about__body { margin-top: var(--space-5); }
+  /* Fills its half. The 46ch below the break is for a body stacked under the
+     headline at full width; beside the artwork the half is already between
+     50ch and 64ch, so capping again only strands the difference. 64ch is the
+     ceiling, not the target - it binds only if the container cap grows. */
+  .about__body { max-width: 64ch; }
 }
 
 /* The closing line is the one sentence in the section that is an assertion
