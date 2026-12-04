@@ -479,8 +479,10 @@
 .about__visual {
   position: relative;
   overflow: hidden;
-  /* Landscape, cropped from the square original. The width cap is on the
-     media box above, which carries the panel with it. */
+  /* Landscape. The artwork is 16:9, so this trims roughly 8% off each side -
+     the laptop is centred and survives it, the outer panels lose their edges.
+     The width cap is on the media box above, which carries the panel with
+     it. */
   aspect-ratio: 3 / 2;
   width: 100%;
   border-radius: 22px;
