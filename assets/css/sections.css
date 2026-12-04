@@ -424,8 +424,9 @@
 
 .about__media {
   position: relative;
-  /* The chips hang over the edges of the figure, so the box they sit in
-     cannot be the one that clips. */
+  /* The panel and glow below are negative-z-index pseudo-elements. Without a
+     stacking context here they paint behind the section's own background
+     instead of behind the artwork. */
   isolation: isolate;
 }
 
@@ -506,81 +507,8 @@
   .about__visual:hover img { transform: scale(1.02); }
 }
 
-/* --------------------------------------------------------- glass chips */
-
-.about__chip {
-  position: absolute;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: 12px 16px;
-  border-radius: 14px;
-  /* Translucent rather than solid, so the artwork reads through it - but
-     only just. A heavier blur here turns into the glassmorphism this design
-     is meant to avoid. */
-  background: rgba(255, 255, 255, .82);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(25, 171, 195, .34);
-  box-shadow: 0 14px 34px -18px rgba(10, 42, 62, .45);
-  white-space: nowrap;
-}
-
-/* Where the blur is unsupported the panel would be see-through enough to
-   read the photo through the label. */
-@supports not ((backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px))) {
-  .about__chip { background: rgba(255, 255, 255, .95); }
-}
-
-/* The left chip can hang off its edge - there is a column gap beside it.
-   The right one cannot: that edge is the page edge, so it overlaps the
-   artwork from inside rather than overhanging it. */
-.about__chip--one { left: -6%; top: 16%; }
-.about__chip--two { right: 4%; bottom: 14%; }
-
-.about__chip-glyph {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  background: rgba(25, 171, 195, .12);
-  color: var(--accent);
-  --glyph-accent: var(--accent-hi);
-}
-
-.about__chip-glyph svg { width: 62%; height: 62%; stroke-width: 2.2; }
-
-.about__chip-text {
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  letter-spacing: var(--ls-tight);
-  color: var(--type);
-}
-
-/* Narrow screens: the chips pull inside the frame rather than hanging off
-   it, where at -6% they would reach past the page gutter. */
-@media (max-width: 639px) {
-  .about__chip { padding: 9px 12px; gap: var(--space-2); border-radius: 12px; }
-  .about__chip-text { font-size: var(--fs-xs); }
-  .about__chip-glyph { width: 26px; height: 26px; border-radius: 8px; }
-  .about__chip--one { left: 2%;  top: 10%; }
-  /* Bottom-left, not bottom-right: the WhatsApp button is fixed to that
-     corner of the viewport, and a chip there scrolls underneath it. */
-  .about__chip--two { left: 2%; right: auto; bottom: 8%; }
-}
-
-/* Between the phone rules and the two-column break the artwork runs the full
-   width, so the left chip loses the column gap it was hanging into. */
-@media (min-width: 640px) and (max-width: 1023px) {
-  .about__chip--one { left: 3%; }
-  .about__chip--two { right: 3%; }
-}
-
-/* Nothing above hides anything. If the entrance never runs, the artwork and
-   both chips are simply on the page. */
+/* Nothing above hides anything. If the entrance never runs, the artwork is
+   simply on the page. */
 
 .about__eyebrow {
   display: flex;
