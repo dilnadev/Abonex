@@ -73,11 +73,11 @@
   setTimeout(function () { document.documentElement.classList.remove('nav-intro'); }, 900);
 </script>
 
-<link rel="stylesheet" href="assets/css/tokens.css?v=211">
-<link rel="stylesheet" href="assets/css/base.css?v=211">
-<link rel="stylesheet" href="assets/css/layout.css?v=211">
-<link rel="stylesheet" href="assets/css/components.css?v=211">
-<link rel="stylesheet" href="assets/css/sections.css?v=211">
+<link rel="stylesheet" href="assets/css/tokens.css?v=215">
+<link rel="stylesheet" href="assets/css/base.css?v=215">
+<link rel="stylesheet" href="assets/css/layout.css?v=215">
+<link rel="stylesheet" href="assets/css/components.css?v=215">
+<link rel="stylesheet" href="assets/css/sections.css?v=215">
 
 <script type="application/ld+json">
 {
@@ -384,38 +384,54 @@
     <div class="about">
 
       <div class="about__copy">
-        <p class="about__eyebrow meta reveal">02 — About ABONEX</p>
-        <h2 class="about__title reveal" style="--d:1">
+        <p class="about__eyebrow meta">02 — About ABONEX</p>
+        <h2 class="about__title">
           Your Business. Your Vision. <em class="serif">Our Commitment.</em>
         </h2>
         <div class="about__body">
-          <p class="about__lead lead reveal" style="--d:2">
+          <p class="about__lead lead">
             At Abonex Solutions, we help small and medium-sized businesses establish a
             professional online presence through thoughtful design and modern web
             development.
           </p>
-          <p class="reveal" style="--d:3">
+          <p>
             We understand that building a website can feel complicated, especially when
             you’re focused on running your business. That’s why we make the process
             simple, transparent and collaborative.
           </p>
-          <p class="reveal" style="--d:4">
+          <p>
             From understanding your requirements to designing, developing and launching
             your website, we focus on creating solutions that reflect your brand, connect
             with your customers and support your business goals.
           </p>
-          <p class="about__closing reveal" style="--d:5">
+          <p class="about__closing">
             We don’t just build websites. We help you take your business online with
             confidence.
           </p>
         </div>
       </div>
 
-      <figure class="about__visual reveal" style="--d:3">
-        <img src="assets/img/about-visual.webp"
-             alt="Layered website screens showing a site's overview, features and recent work"
-             width="1280" height="1229" loading="lazy" decoding="async">
-      </figure>
+      <!-- Artwork, the cyan wash behind it, and two glass cards that overlap
+           its edges. The cards sit outside the figure rather than inside it:
+           the figure clips to its own rounded corners for the hover zoom, and
+           anything within it would be cut off exactly where it overlaps. -->
+      <div class="about__media">
+        <figure class="about__visual">
+          <img src="assets/img/about-image.jpg"
+               alt="A designer's desk with a website laid out on screen, surrounded by floating interface panels"
+               width="1024" height="1024" loading="lazy" decoding="async">
+        </figure>
+
+        <div class="about__chip about__chip--one" aria-hidden="true">
+          <span class="about__chip-glyph"><svg><use href="#s-design"></use></svg></span>
+          <span class="about__chip-text">Design with Purpose</span>
+        </div>
+
+        <div class="about__chip about__chip--two" aria-hidden="true">
+          <span class="about__chip-glyph"><svg><use href="#h-chart"></use></svg></span>
+          <span class="about__chip-text">Built for Performance</span>
+        </div>
+      </div>
 
     </div>
 
@@ -1213,6 +1229,6 @@
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/SplitText.min.js"></script>
 
-<script src="assets/js/main.js?v=211" type="module"></script>
+<script src="assets/js/main.js?v=215" type="module"></script>
 </body>
 </html>
