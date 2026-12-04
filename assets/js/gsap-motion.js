@@ -100,7 +100,7 @@ function scrubProcessRail(gsap) {
 }
 
 /**
- * Idle float on the About artwork.
+ * Idle float on the About artwork. Desktop only.
  *
  * Applied to the <img>, not the <figure>: the figure carries `.reveal`, which
  * owns its transform. Stacking a second animation on the same property is
@@ -108,6 +108,13 @@ function scrubProcessRail(gsap) {
  *
  * The period is deliberately out of step with the hero's 3.4s drift, so the
  * two never bob in lockstep as you scroll between them.
+ *
+ * Held to the pointer breakpoint by gsap.matchMedia() rather than a one-off
+ * matchMedia read, because the read happens once at boot: a window crossing
+ * 1024px afterwards would keep whichever answer it gave then, and crossing
+ * downward would strand the image wherever the loop had got to. matchMedia
+ * reverts the tween and the trigger it made when the query stops matching,
+ * so the artwork is left at rest, not frozen mid-bob.
  */
 function floatAbout(gsap, ScrollTrigger) {
   const img = document.querySelector('.about__visual img');
@@ -115,21 +122,33 @@ function floatAbout(gsap, ScrollTrigger) {
 
   if (!img || !section) return;
 
-  const drift = gsap.to(img, {
-    y: -14,
-    duration: 4.2,
-    ease: 'sine.inOut',
-    repeat: -1,
-    yoyo: true,
-  });
+  // Degrade to no float rather than throwing. This runs before the load
+  // listener below, so an exception here would take the ScrollTrigger
+  // refresh with it and leave every trigger under the fold mismeasured.
+  if (!gsap.matchMedia) return;
 
-  // An infinite tween running while the visitor reads the footer is wasted
-  // battery, so it only ticks while the section is on screen.
-  ScrollTrigger.create({
-    trigger: section,
-    start: 'top bottom',
-    end: 'bottom top',
-    onToggle: (self) => (self.isActive ? drift.play() : drift.pause()),
+  gsap.matchMedia().add('(min-width: 1024px)', () => {
+    const drift = gsap.to(img, {
+      y: -14,
+      duration: 4.2,
+      ease: 'sine.inOut',
+      repeat: -1,
+      yoyo: true,
+    });
+
+    // An infinite tween running while the visitor reads the footer is wasted
+    // battery, so it only ticks while the section is on screen.
+    const gate = ScrollTrigger.create({
+      trigger: section,
+      start: 'top bottom',
+      end: 'bottom top',
+      onToggle: (self) => (self.isActive ? drift.play() : drift.pause()),
+    });
+
+    return () => {
+      gate.kill();
+      drift.kill();
+    };
   });
 }
 
