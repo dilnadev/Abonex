@@ -73,11 +73,11 @@
   setTimeout(function () { document.documentElement.classList.remove('nav-intro'); }, 900);
 </script>
 
-<link rel="stylesheet" href="assets/css/tokens.css?v=209">
-<link rel="stylesheet" href="assets/css/base.css?v=209">
-<link rel="stylesheet" href="assets/css/layout.css?v=209">
-<link rel="stylesheet" href="assets/css/components.css?v=209">
-<link rel="stylesheet" href="assets/css/sections.css?v=209">
+<link rel="stylesheet" href="assets/css/tokens.css?v=211">
+<link rel="stylesheet" href="assets/css/base.css?v=211">
+<link rel="stylesheet" href="assets/css/layout.css?v=211">
+<link rel="stylesheet" href="assets/css/components.css?v=211">
+<link rel="stylesheet" href="assets/css/sections.css?v=211">
 
 <script type="application/ld+json">
 {
@@ -580,6 +580,15 @@
           Every detail matters. From our first conversation to your website launch
           and beyond, we focus on quality, transparency and solutions tailored to
           your business.
+        </p>
+
+        <!-- Desktop only, and written by JS as each card passes the fold.
+             Hidden until then: a counter stuck on 01 while nothing tracks it
+             is worse than no counter. -->
+        <p class="features__progress meta" id="featuresProgress" hidden aria-hidden="true">
+          <span class="features__progress-now">01</span>
+          <span class="features__progress-rule"></span>
+          <span class="features__progress-all">06</span>
         </p>
 
       </div>
@@ -1204,6 +1213,6 @@
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/SplitText.min.js"></script>
 
-<script src="assets/js/main.js?v=209" type="module"></script>
+<script src="assets/js/main.js?v=211" type="module"></script>
 </body>
 </html>

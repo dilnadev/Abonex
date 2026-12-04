@@ -1,85 +1,41 @@
 /**
- * Features: a deck of cards that stacks as the section is scrolled.
+ * Features: six cards that fade up as they reach the fold.
  *
- * The markup is an ordinary <ol> of six cards. This takes that list, lays the
- * cards on top of each other and drives them from scroll progress. Card one is
- * already resting; each later card fades up from just below its resting place
- * and settles on the pile, while the cards underneath step back a notch.
+ * The markup is an ordinary <ol>, and it stays one. Nothing here moves a card
+ * out of flow, measures a height or pins a section - an earlier build did all
+ * three to stack the cards on top of each other, and every spacing problem
+ * that followed came from the section having to be a screen tall to hold the
+ * pile. The column simply scrolls now; on desktop the heading beside it is
+ * sticky, which is CSS, not this file.
  *
- * Why the collapsing is done here rather than in CSS: a stylesheet cannot know
- * whether this script is going to run. If the stacking lived in sections.css
- * and GSAP failed to load, the six cards would sit in a heap on top of each
- * other with no way to separate them. The `--stacked` class is added here and
- * only once the deck is certain to run, so the fallback is a plain readable
- * list in every other case.
+ * What this adds is the entrance, and on desktop a counter that follows which
+ * card is level with the reader.
  *
- * Everything that differs between desktop and phone - stack offset, how many
- * card edges stay visible, how much scrolling each card gets - is a value in
- * SETTINGS, chosen by gsap.matchMedia(). matchMedia also owns the teardown:
- * it reverts every tween and ScrollTrigger created inside its callback when
- * the query stops matching, so rotating a phone rebuilds the deck at the
- * right size instead of leaving a desktop-sized one pinned to a narrow
- * screen.
+ * Desktop and phone differ only in how the cards are grouped. Side by side
+ * there is one column and the cards arrive one at a time, so a stagger would
+ * just be a delay on a single element; on a narrow screen two or three cross
+ * the line together and want staggering as a batch. gsap.matchMedia() picks
+ * between them and owns the teardown - it reverts every tween and
+ * ScrollTrigger made inside its callback when the query stops matching, so
+ * crossing the breakpoint rebuilds rather than leaving the other layout's
+ * triggers behind.
  *
- * Transform ownership: this file owns `transform` on `.feature-card` and
- * nothing else touches it. The cards carry no `.reveal`.
- *
- * Progressive by design: returns false when GSAP, ScrollTrigger or the markup
- * is missing, and does nothing at all under `prefers-reduced-motion` - where
- * six cards in document order is the correct experience, not a degraded one.
+ * Progressive by design: the cards carry no hidden state in CSS, so if GSAP
+ * never loads or reduced motion is set, six cards are simply on the page.
  */
 
 const SECTION = '.features';
 const DECK = '#featuresDeck';
 const CARD = '.feature-card';
+const PROGRESS = '#featuresProgress';
 
-const BITS = ['.feature-card__glyph', '.feature-card__title', '.feature-card__text'];
-/* Everything that gets hidden once a card is covered. The corner number is
-   here but not in BITS: it does not take part in the staggered entrance, it
-   just has to go when the card goes under. */
-const CONTENT = BITS.concat('.feature-card__num');
-
-/* Scale floor for the deepest visible card - the bottom of the brief's
-   0.96-0.98 band. Spread across the cards on show, the step per card is
-   barely a nudge, which is why the pile reads as a deck rather than as cards
-   falling away. */
-const SCALE_FLOOR = 0.96;
-
-/* How far an incoming card travels before settling. Short on purpose: an
-   earlier build started each card a full card-height below the deck, which
-   needed clipping to hide it, and that boundary is what sliced incoming
-   cards across their bottom edge. Nothing is clipped now. */
-const RISE = 56;
-
-/* Per-breakpoint settings.
- *
- * `depth` is how many resting card edges stay visible; anything further back
- * fades out. On a phone a pile of five edges above a 280px card eats the top
- * of it, and the brief asked for two or three.
- *
- * `per` is viewport heights of scrolling spent on each card, split between
- * the move and a hold. The hold is what gives someone time to read a card
- * before the next one covers it. */
-const SETTINGS = {
-  desktop: { offset: 14, depth: 5, per: 0.54, move: 1, hold: 0.55 },
-  mobile: { offset: 9, depth: 3, per: 0.5, move: 1, hold: 0.6 },
-};
-
-/**
- * The deck needs a fixed height to hold itself open: once the cards overlap,
- * the list is only as tall as one of them. Every card is also given the
- * tallest card's height - without that, a short card landing on a taller one
- * leaves the lower card's text sticking out below it.
- */
-function sizeDeck(deck, cards, offset, depth) {
-  deck.style.removeProperty('--card-h');
-  const tallest = cards.reduce((h, c) => Math.max(h, c.offsetHeight), 0);
-  const lift = offset * Math.min(depth, cards.length - 1);
-
-  deck.style.setProperty('--card-h', `${Math.ceil(tallest)}px`);
-  deck.style.setProperty('--lift-room', `${lift}px`);
-  deck.style.setProperty('--deck-h', `${Math.ceil(tallest + lift)}px`);
-}
+/* The entrance. `once` rather than a scrub: a card that re-animates every
+   time it crosses the fold draws attention to itself on the way back up,
+   which is the opposite of what an entrance is for. */
+const FROM = { opacity: 0, y: 28, scale: 0.96 };
+const TO = { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: 'power3.out' };
+const STAGGER = 0.12;
+const START = 'top 85%';
 
 export function initFeatureDeck() {
   const { gsap, ScrollTrigger } = window;
@@ -88,136 +44,83 @@ export function initFeatureDeck() {
   if (!section || !deck) return false;
 
   const cards = Array.from(deck.querySelectorAll(CARD));
-  if (cards.length < 2) return false;
+  if (!cards.length) return false;
 
-  // A plain list is the right answer here, not a lesser one.
+  // Six cards in document order is the correct experience here, not a
+  // degraded one, so reduced motion leaves the page exactly as it loaded.
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
   if (!gsap || !ScrollTrigger || !gsap.matchMedia) return false;
 
-  const bits = (card) => BITS.map((sel) => card.querySelector(sel)).filter(Boolean);
-  const content = (card) => CONTENT.map((sel) => card.querySelector(sel)).filter(Boolean);
+  const progress = document.querySelector(PROGRESS);
+  const now = progress && progress.querySelector('.features__progress-now');
+  const rule = progress && progress.querySelector('.features__progress-rule');
 
   const mm = gsap.matchMedia();
 
   mm.add(
     {
-      // The height condition is not cosmetic. Below roughly 620px the heading
-      // and the deck together are taller than the screen, and because the
-      // section pins, whatever falls past the fold cannot be scrolled to -
-      // the bottom of the active card is simply cut off. Under that, no deck:
-      // the markup is already a readable list of six cards, which is the
-      // better answer than a stack with its last line missing.
-      isDesktop: '(min-width: 768px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)',
-      isMobile: '(max-width: 767px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)',
+      isDesktop: '(min-width: 1024px) and (prefers-reduced-motion: no-preference)',
+      isMobile: '(max-width: 1023px) and (prefers-reduced-motion: no-preference)',
     },
     (ctx) => {
-      const cfg = ctx.conditions.isDesktop ? SETTINGS.desktop : SETTINGS.mobile;
+      const { isDesktop } = ctx.conditions;
 
-      deck.classList.add('features__deck--stacked');
-      section.classList.add('features--stacked');
-      sizeDeck(deck, cards, cfg.offset, cfg.depth);
+      /* ------------------------------------------------------- entrance */
 
-      cards.forEach((card, i) => {
-        gsap.set(card, {
-          y: i === 0 ? 0 : RISE,
-          autoAlpha: i === 0 ? 1 : 0,
-          scale: 1,
-          zIndex: i + 1,
+      if (isDesktop) {
+        // Each card gets its own trigger, so it arrives when it reaches the
+        // fold rather than when a neighbour does.
+        cards.forEach((card) => {
+          gsap.fromTo(card, FROM, {
+            ...TO,
+            scrollTrigger: { trigger: card, start: START, once: true },
+          });
         });
-        if (i !== 0) gsap.set(bits(card), { autoAlpha: 0, y: 12 });
-      });
-
-      const tl = gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top',
-          // window.innerHeight rather than a vh unit: on a phone the toolbar
-          // collapses as the page moves and vh does not follow it, so the pin
-          // would end at a distance measured against a viewport that is no
-          // longer the one on screen.
-          end: () => `+=${window.innerHeight * cfg.per * (cards.length - 1)}`,
-          pin: true,
-          pinSpacing: true,
-          anticipatePin: 1,
-          scrub: 1,
-          invalidateOnRefresh: true,
-        },
-      });
-
-      const step = (1 - SCALE_FLOOR) / Math.max(1, Math.min(cfg.depth, cards.length - 1));
-
-      cards.slice(1).forEach((card, i) => {
-        const at = i * (cfg.move + cfg.hold);
-
-        tl.to(card, { y: 0, duration: cfg.move, ease: 'power2.out' }, at);
-        // Opacity resolves in the first fifth of the travel, not across all
-        // of it. A card held at part alpha while it rises lets the one
-        // beneath read straight through it, and since both carry a large
-        // corner number in the same spot, the pair overlap and read as a
-        // rendering fault rather than as a card arriving. Measured over 41
-        // frames of the scroll: at a third, a translucent card was on screen
-        // for 12% of them. The card still fades in - it just stops being
-        // see-through while most of the travel is still ahead of it.
-        tl.to(card, { autoAlpha: 1, duration: cfg.move * 0.2, ease: 'power1.out' }, at);
-
-        // Icon, then title, then text: a short cascade so the card assembles
-        // rather than appearing all at once.
-        bits(card).forEach((el, k) => {
-          tl.to(
-            el,
-            { autoAlpha: 1, y: 0, duration: cfg.move * 0.7, ease: 'power2.out' },
-            at + 0.18 + k * 0.1
-          );
+      } else {
+        // Whatever crosses the line together is staggered together. batch()
+        // collects them; anything already past the fold on load is left
+        // alone rather than animating in behind the reader.
+        gsap.set(cards, FROM);
+        ScrollTrigger.batch(cards, {
+          start: START,
+          once: true,
+          onEnter: (batch) => gsap.to(batch, { ...TO, stagger: STAGGER, overwrite: true }),
         });
+      }
 
-        cards.slice(0, i + 1).forEach((under, j) => {
-          const d = i + 1 - j;
-          const capped = Math.min(d, cfg.depth);
+      /* -------------------------------------------------------- counter */
 
-          // A covered card shows only its top edge, so its contents are dead
-          // weight - and worse than that, both cards carry a large number in
-          // the same corner, so while the new one is still arriving the two
-          // sit on top of each other and read as a rendering fault. Hiding
-          // the content of whatever is going under is what actually fixes
-          // that; shortening the fade only narrows the window it happens in.
-          tl.to(
-            content(under),
-            { autoAlpha: 0, duration: cfg.move * 0.45, ease: 'power1.out' },
-            at
-          );
-          tl.to(
-            under,
-            {
-              scale: Math.max(SCALE_FLOOR, 1 - step * capped),
-              y: -cfg.offset * capped,
-              // Past the visible depth a card only adds another edge to an
-              // already busy pile, so it leaves rather than stacking forever.
-              autoAlpha: d > cfg.depth ? 0 : 1,
-              duration: cfg.move,
-              ease: 'power2.out',
-            },
-            at
-          );
-        });
+      let counter = null;
 
-        // The hold: nothing moves, so the card stays put long enough to read.
-        if (cfg.hold) tl.to({}, { duration: cfg.hold }, at + cfg.move);
-      });
+      if (isDesktop && progress) {
+        progress.hidden = false;
 
-      const resize = () => sizeDeck(deck, cards, cfg.offset, cfg.depth);
-      ScrollTrigger.addEventListener('refreshInit', resize);
+        const setTo = (n) => {
+          if (now) now.textContent = String(n).padStart(2, '0');
+          if (rule) rule.style.setProperty('--p', (n / cards.length).toFixed(3));
+        };
+        setTo(1);
 
-      // matchMedia reverts the timeline and its ScrollTrigger itself; this
-      // clears what it does not own - the listener above, the classes, and
-      // the sizing written onto the deck.
+        // One trigger per card rather than one scrubbed range: the number has
+        // to name whichever card the reader is level with, and a range over
+        // the whole column would only know how far through it they are.
+        counter = cards.map((card, i) =>
+          ScrollTrigger.create({
+            trigger: card,
+            start: 'top 60%',
+            end: 'bottom 60%',
+            onEnter: () => setTo(i + 1),
+            onEnterBack: () => setTo(i + 1),
+          })
+        );
+      }
+
+      // matchMedia reverts the tweens and triggers it created; this clears
+      // what it does not own.
       return () => {
-        ScrollTrigger.removeEventListener('refreshInit', resize);
-        deck.classList.remove('features__deck--stacked');
-        section.classList.remove('features--stacked');
-        ['--card-h', '--lift-room', '--deck-h'].forEach((v) => deck.style.removeProperty(v));
+        if (counter) counter.forEach((t) => t.kill());
+        if (progress) progress.hidden = true;
         gsap.set(cards, { clearProps: 'all' });
-        cards.forEach((card) => gsap.set(bits(card), { clearProps: 'all' }));
       };
     }
   );

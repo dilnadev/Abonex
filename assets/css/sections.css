@@ -955,16 +955,22 @@
 /* An extremely faint cyan wash behind the deck, sized and placed to sit under
    the cards rather than to be seen on its own. On paper this reads as the
    page lifting slightly, not as a glow. */
-.features { position: relative; overflow: hidden; }
+/* No overflow clip here. It was added to keep the glow below inside the
+   section, and it quietly broke the sticky heading: `position: sticky` stops
+   working the moment any ancestor between it and the scroll container has an
+   overflow other than visible. The glow is held inside by its own geometry
+   instead - it sits flush to the right edge rather than hanging 6% past it,
+   and its falloff reaches zero well before the opposite side. */
+.features { position: relative; }
 
 .features::before {
   content: "";
   position: absolute;
   z-index: 0;
-  right: -6%;
+  right: 0;
   top: 50%;
   translate: 0 -50%;
-  width: min(900px, 62vw);
+  width: min(820px, 58vw);
   aspect-ratio: 1;
   pointer-events: none;
   background: radial-gradient(circle,
@@ -1015,68 +1021,105 @@
   .features__deck  { grid-column: 7 / 13; }
 }
 
-/* --------------------------------------------------------------- deck */
+/* ----------------------------------------------------------- progress */
+
+.features__progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+  color: var(--type-muted);
+  font-size: var(--fs-sm);
+}
+
+.features__progress-now {
+  color: var(--accent);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.features__progress-all { font-variant-numeric: tabular-nums; }
+
+.features__progress-rule {
+  width: 88px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--hairline-strong);
+  position: relative;
+  overflow: hidden;
+}
+
+.features__progress-rule::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+  transition: transform var(--dur-micro) var(--ease-out-quart);
+}
+
+/* The counter is a desktop affordance: on a phone the cards are a plain
+   scrolling list and a position readout beside a list is noise. */
+@media (max-width: 1023px) { .features__progress { display: none; } }
+
+/* --------------------------------------------------------------- deck
+
+   An ordinary list. The cards used to be absolutely positioned on top of
+   each other and driven from a pinned timeline, which needed measured
+   heights, reserved headroom and a clipped container. All of that is gone:
+   the cards sit in normal flow, the column scrolls past the sticky heading,
+   and JavaScript only fades them in. */
 
 .features__deck {
   list-style: none;
   display: grid;
-  gap: var(--space-5);
+  gap: 16px;
 }
 
-/* The deck's palette is declared on the card rather than added to tokens.css.
-   These are near-duplicates of brand tokens - #0B192C beside --ink #101d2b,
-   #19ABC3 beside --accent-hi #1fb4cc - and promoting them would leave the
-   site carrying two almost-navies and two almost-cyans. */
+@media (min-width: 768px)  { .features__deck { gap: 20px; } }
+@media (min-width: 1024px) { .features__deck { gap: 28px; } }
+
 .feature-card {
   --fc-cyan: #19ABC3;
   --fc-body: #EAF4F8;
 
   position: relative;
   isolation: isolate;
-  /* The arcs behind the content are a square roughly 400px on a side, drawn
-     over a card that is now 266px tall, so without this they hang past the
-     rounded corners instead of being a detail inside the card. It mattered
-     less while the card was 360px; it does not survive the card being sized
-     to its content. */
+  /* The arcs behind the content are a square about 400px on a side, drawn
+     over a card that is shorter than that, so without this they hang past
+     the rounded corners. */
   overflow: hidden;
 
   display: flex;
   flex-direction: column;
-  /* Sized to the content rather than to a round number. At 280-320px the
-     card held about 119px more than it needed, and because the title below
-     carries the slack as an auto margin, most of that collected in one gap
-     between the icon and the heading. */
-  /* A floor, not a target. The deck gives every card the tallest card's
-     measured height anyway, so this only needs to stop a short one
-     collapsing - set near the content and the slack has nowhere to pool. */
-  min-height: 180px;
+  /* Height follows the content. Nothing measures these any more. */
   padding: 24px;
   border-radius: 20px;
 
-  background: linear-gradient(135deg, #0B192C 0%, #12536D 40%, #19ABC3 100%);
-  border: 1px solid rgba(255, 255, 255, .18);
-  /* Diffused and tinted toward the card's own blue rather than black: a hard
-     black shadow under a bright gradient reads as grime beneath it. */
+  background: linear-gradient(125deg, #0B192C 0%, #103B50 50%, #19ABC3 100%);
+  border: 1px solid rgba(25, 171, 195, .22);
   box-shadow: 0 18px 44px -26px rgba(10, 42, 62, .55);
+
+  transition:
+    transform var(--dur-micro) var(--ease-out-quart),
+    box-shadow var(--dur-micro) var(--ease-out-quart),
+    border-color var(--dur-micro) var(--ease-out-quart);
 }
 
-@media (min-width: 768px) {
-  .feature-card {
-    min-height: 225px;
-    padding: clamp(28px, 2.6vw, 40px);
-    border-radius: 24px;
-  }
+@media (min-width: 1024px) {
+  .feature-card { padding: clamp(28px, 2.2vw, 36px); border-radius: 24px; }
 }
 
-/* Text scrim, cut to the minimum that holds.
+/* Text scrim.
 
-   The brief asks to remove dark overlays AND to keep white text legible, and
-   on this gradient those pull apart: white runs 17.7:1 at the navy corner but
-   2.7:1 at the cyan one. This is roughly half the weight of the previous
-   version and clears by 78%, so the cyan two-thirds of the card is untouched
-   and the gradient reads as intended. The exact alphas were set by sampling
-   painted pixels under the last line of the longest description, not by eye -
-   see the note on .feature-card__text. */
+   The gradient is the one that was asked for, and it is bright: white runs
+   17.7:1 at the navy corner but 2.7:1 at the cyan one, so type drifting into
+   the lower right would fail outright. This darkens only the side the words
+   live on and clears by 78%, leaving the cyan corner, the number and the
+   arcs at full strength. The alphas were set by sampling painted pixels
+   under the last line of the longest description, not by eye. */
 .feature-card::before {
   content: "";
   position: absolute;
@@ -1092,8 +1135,7 @@
 }
 
 /* Concentric arcs on the right, masked so they fade in from the middle and
-   never cross the text. Low alpha on purpose - heavier and they stop reading
-   as depth and start reading as a pattern. */
+   never cross the text. */
 .feature-card::after {
   content: "";
   position: absolute;
@@ -1111,29 +1153,33 @@
   mask-image: linear-gradient(95deg, transparent 0%, #000 55%);
 }
 
+/* Desktop micro-interactions. Pointer-only: on a touch screen :hover sticks
+   after a tap and the card would stay lifted with nothing hovering it. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .feature-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(25, 171, 195, .45);
+    box-shadow:
+      0 26px 56px -28px rgba(10, 42, 62, .65),
+      0 0 0 1px rgba(25, 171, 195, .18),
+      0 0 28px -6px rgba(25, 171, 195, .25);
+  }
+  .feature-card:hover .feature-card__glyph { transform: scale(1.06); }
+}
+
 .feature-card__num {
   position: absolute;
   top: 18px;
   right: 22px;
-  font-size: clamp(2.5rem, 11vw, 3rem);
+  font-size: clamp(2.25rem, 9vw, 3.25rem);
   font-weight: 600;
   line-height: 1;
   letter-spacing: var(--ls-tighter);
-  color: rgba(255, 255, 255, .17);
+  color: rgba(255, 255, 255, .15);
   font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
 
-@media (min-width: 768px) {
-  .feature-card__num {
-    top: clamp(var(--space-4), 1.8vw, 28px);
-    right: clamp(var(--space-5), 2.2vw, 32px);
-    font-size: clamp(2.75rem, 4.4vw, 4rem);
-  }
-}
-
-/* A square chip, not an elongated one: the glyph sets its own aspect ratio
-   and the box follows it. */
 .feature-card__glyph {
   display: grid;
   place-items: center;
@@ -1145,33 +1191,27 @@
   border: 1px solid rgba(255, 255, 255, .24);
   color: #fff;
   --glyph-accent: #BCE9F3;
+  transition: transform var(--dur-micro) var(--ease-out-quart);
 }
 
-@media (min-width: 768px) {
-  .feature-card__glyph {
-    width: 58px;
-    height: 58px;
-    border-radius: 16px;
-  }
+@media (min-width: 1024px) {
+  .feature-card__glyph { width: 50px; height: 50px; border-radius: 14px; }
 }
 
 .feature-card__glyph svg { width: 54%; height: 54%; stroke-width: 2.1; }
 
 .feature-card__title {
   margin-top: var(--space-5);
-  font-size: clamp(1.375rem, 5.6vw, 1.625rem);
+  font-size: clamp(1.25rem, 4.6vw, 1.4375rem);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.25;
   letter-spacing: var(--ls-tight);
   color: #fff;
   text-wrap: balance;
 }
 
-@media (min-width: 768px) {
-  .feature-card__title {
-    margin-top: var(--space-6);
-    font-size: clamp(1.75rem, 2.1vw, 1.875rem);
-  }
+@media (min-width: 1024px) {
+  .feature-card__title { font-size: 1.5rem; }
 }
 
 .feature-card__text {
@@ -1179,114 +1219,22 @@
   color: var(--fc-body);
   font-size: clamp(.875rem, 3.8vw, .9375rem);
   line-height: 1.6;
-  /* The other half of what keeps the words legible, and measured rather than
-     guessed: at 42ch the last line of the longest description sat on a
-     painted background of rgb(22,137,162), where this grey runs 3.5:1 and
-     fails. Narrowing the measure lets the scrim above stay light. */
+  /* Holds the words off the bright corner, which is the other half of what
+     keeps them legible. */
   max-width: 34ch;
 }
 
-@media (min-width: 768px) {
-  .feature-card__text {
-    margin-top: var(--space-4);
-    font-size: clamp(1rem, 1.15vw, 1.0625rem);
-    line-height: 1.65;
-    /* 36ch measured 4.38:1 once the card grew to 360px and pushed the text
-       lower into the gradient - under the 4.5 bar. Narrowing is the lever
-       that does not cost gradient visibility; darkening the scrim would. */
-    max-width: 32ch;
-  }
+@media (min-width: 1024px) {
+  .feature-card__text { font-size: 1rem; line-height: 1.65; max-width: 36ch; }
 }
 
-/* ------------------------------------------------- stacked (JS running)
-
-   Added by gsap-features.js only when it is actually going to drive the
-   deck. Everything that collapses the list into a pile lives behind this
-   class, so the fallback above is never touched by it. */
-
-.features__deck--stacked {
-  display: block;
-  position: relative;
-  /* Holds the pile open: the list is one card tall once they overlap, and
-     without a floor the section would collapse around it. */
-  min-height: var(--deck-h, 320px);
-  /* No clipping. The previous build parked each waiting card a full card
-     below the deck and cut it off at the boundary, which is what made an
-     incoming card look sliced across its bottom edge. Cards now wait
-     invisible and rise a short distance, so there is nothing to clip. */
-}
-
-/* The deck reserves headroom above the resting card for the pile to lift
-   into, so the first card sits that far below the top of its column. Pulling
-   the deck up by the same amount puts the card back level with the heading on
-   desktop, and leaves the heading-to-card distance on a phone equal to the
-   layout gap rather than the gap plus the headroom.
-
-   Only while stacked: the fallback list has no headroom to compensate for. */
-.features__deck--stacked { margin-top: calc(-1 * var(--lift-room, 0px)); }
-
-.features__deck--stacked .feature-card {
-  position: absolute;
-  left: 0;
-  right: 0;
-  /* Room above the resting card for the pile to lift into. Absolute children
-     resolve against the padding box, so this cannot be padding on the deck. */
-  top: var(--lift-room, 80px);
-  /* Every card takes the tallest card's height, measured in JS. A card that
-     does not cover the one beneath it is not a stack.
-
-     `height`, not `min-height`: this rule is two classes deep and outranks
-     the responsive min-height above it, so as min-height it won the cascade
-     and - while sizeDeck clears --card-h to take a natural measurement -
-     resolved to `auto`. The cards collapsed to their content, the measurement
-     captured that, and the 300-360px floor never applied. As height it sets
-     the size while min-height stays the floor underneath it. */
-  height: var(--card-h, auto);
-  /* GPU-friendly: the deck only ever writes transform and opacity. */
-  will-change: transform;
-}
-
-/* While pinned, centre the viewport on the deck rather than leaving the
-   content at the top of a full-height pin with a screen of space below it. */
-/* Spacing while pinned.
-
-   An earlier build gave this a 100dvh container with its content centred, to
-   stop the slack pooling under the last card. It worked while pinned and was
-   wrong on the way in: half a screen of nothing sat above the heading, and at
-   1440 the eyebrow entered 77% of the way down the viewport.
-
-   The height is gone. The section is as tall as its content plus the padding
-   below, and the balance while pinned comes from the trigger starting at
-   `center center` instead - the section settles mid-screen with the slack
-   split above and below, rather than being stretched to fill. */
-.features--stacked .features__layout { width: 100%; }
+/* Nothing here is hidden by CSS. If the entrance never runs - no GSAP,
+   reduced motion, an old browser - six cards are simply on the page. */
 
 #features { padding-top: 100px; }
 
 @media (max-width: 1023px) { #features { padding-top: 72px; } }
 @media (max-width: 767px)  { #features { padding-top: 48px; } }
-
-/* While pinned the section is the only thing on screen for the length of the
-   deck, so it has to be a screen tall - at its natural height the next
-   section would not have arrived yet and the space under it would be bare
-   page. Its own bottom padding goes for the same reason: the screen height
-   already provides that room, and keeping both stacks two helpings of it.
-
-   svh, not vh: on Android the toolbar collapses as the page moves, and vh
-   keeps the taller measurement, so the section would stand a toolbar's
-   height past the fold. */
-.features--stacked {
-  min-height: 100vh;
-  min-height: 100svh;
-  padding-bottom: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  /* The deck never starts under reduced motion, but if the class were ever
-     applied the list must still read. */
-  .features__deck--stacked { display: grid; min-height: 0; }
-  .features__deck--stacked .feature-card { position: relative; inset: auto; transform: none !important; }
-}
 
 /* ============================================================== 04 · WORK */
 
