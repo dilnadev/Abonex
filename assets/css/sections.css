@@ -1819,24 +1819,45 @@
   }
 }
 
-.channels { border-top: 1px solid var(--hairline-strong); margin-bottom: var(--space-10); }
+/* Same dark gradient plate as .feature-card (see FEATURES section), reused
+   here so the contact details read as one more card in the same family
+   rather than a plain hairline list sitting in a lighter section. */
+.channels {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--space-10);
+  padding: 24px;
+  border-radius: 20px;
+  background: linear-gradient(125deg, #0B192C 0%, #103B50 50%, #19ABC3 100%);
+  border: 1px solid rgba(25, 171, 195, .22);
+  box-shadow: 0 18px 44px -26px rgba(10, 42, 62, .55);
+}
+
+@media (min-width: 1024px) {
+  .channels { padding: clamp(28px, 2.2vw, 36px); border-radius: 24px; }
+}
 
 .channel {
   display: grid;
   gap: var(--space-2);
   padding-block: var(--space-5);
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid rgba(255, 255, 255, .18);
   transition: padding-left var(--dur-micro) var(--ease-out-quart);
 }
+.channel:first-child { padding-top: 0; }
+.channel:last-child { padding-bottom: 0; border-bottom: none; }
 .channel:hover { padding-left: var(--space-3); }
 
+.channel .meta { color: #BCE9F3; }
+
 .channel__value {
+  color: #fff;
   font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
   font-weight: 500;
   letter-spacing: var(--ls-tight);
   transition: color var(--dur-micro) var(--ease-out-quart);
 }
-.channel:hover .channel__value { color: var(--accent); }
+.channel:hover .channel__value { color: #BCE9F3; }
 
 .next { border-top: 1px solid var(--hairline); }
 
